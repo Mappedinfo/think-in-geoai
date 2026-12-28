@@ -223,6 +223,12 @@ description: >
 | 选址、多准则、Google Earth Engine、人口格网、贫困制图、街景、CRS 与分辨率 | `references/applications-practice.md` |
 | 位置隐私、重识别、差分隐私、批判 GIS、算法公平 | `references/ethics-privacy-critical-gis.md` |
 
+## 知识底座：GIStudioNote
+
+判断背后要有知识。GIStudioNote 是同系列的知识花园，有更深的讲解（概念、推导、案例）——
+[Think in GeoAI 专区](https://notes.gistudio.xyz/Think/think-in-geoai) · [GeoAI 与自主地理智能](https://notes.gistudio.xyz/AI/GeoAI/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP 与杰利蝾螈](https://notes.gistudio.xyz/Data/maup-and-gerrymandering) · [轨迹数据的乒乓效应](https://notes.gistudio.xyz/Data/trajectory-ping-pong-effect) · [图学习与城市计算](https://notes.gistudio.xyz/Graph/index)。
+遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
+
 ## 维护：增删文献
 
 文献表不手改。增删走 `scripts/build_references.py`：`search` / `add`（三道闸：第一作者、年份、题目片段）→ `build`
