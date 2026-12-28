@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_references.py build` 从 `sources.json` 生成，请勿手改——增删文献改 `sources.json` 后重新 build。
 > 每条的作者、年份、卷期页与 DOI 取自 Crossref / DataCite 的注册记录；HTML 注释里是 DOI 或手工条目编号。
-> 共 116 条。
+> 共 119 条。
 
 Pickles, J. (Ed.). (1995). *Ground truth: The social implications of geographic information systems*. The Guilford Press.
 <!-- 1995-ground-truth-social -->
@@ -147,6 +147,9 @@ Hakimi, S. L. (1964). Optimum locations of switching centers and the absolute ce
 
 Haklay, M. (2010). How good is volunteered geographical information? A comparative study of OpenStreetMap and Ordnance Survey datasets. *Environment and Planning B: Planning and Design*, *37*(4), 682–703. https://doi.org/10.1068/b35097
 <!-- 10.1068/b35097 -->
+
+Han, C., Lu, B., Zheng, J., Yu, D., & Zheng, S. (2025). Research on multiscale OpenStreetMap in China: Data quality assessment with EWM-TOPSIS and GDP modeling. *Geo-spatial Information Science*, *28*(3), 1316–1340. https://doi.org/10.1080/10095020.2024.2356238
+<!-- 10.1080/10095020.2024.2356238 -->
 
 Hansen, W. G. (1959). How accessibility shapes land use. *Journal of the American Institute of Planners*, *25*(2), 73–76. https://doi.org/10.1080/01944365908978307
 <!-- 10.1080/01944365908978307 -->
@@ -340,6 +343,9 @@ Yu, B., Yin, H., & Zhu, Z. (2018). Spatio-temporal graph convolutional networks:
 Yuan, J., Zheng, Y., & Xie, X. (2012). Discovering regions of different functions in a city using human mobility and POIs. In *Proceedings of the 18th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 186–194). ACM. https://doi.org/10.1145/2339530.2339561
 <!-- 10.1145/2339530.2339561 -->
 
+Zhang, Y., Li, X., Wang, A., Bao, T., & Tian, S. (2015). Density and diversity of OpenStreetMap road networks in China. *Journal of Urban Management*, *4*(2), 135–146. https://doi.org/10.1016/j.jum.2015.10.001
+<!-- 10.1016/j.jum.2015.10.001 -->
+
 Zhang, J., Zheng, Y., & Qi, D. (2017). Deep spatio-temporal residual networks for citywide crowd flows prediction. *Proceedings of the AAAI Conference on Artificial Intelligence*, *31*(1), 3355–3361. https://doi.org/10.1609/aaai.v31i1.10735
 <!-- 10.1609/aaai.v31i1.10735 -->
 
@@ -348,6 +354,9 @@ Zheng, Y. (2015). Trajectory data mining: An overview. *ACM Transactions on Inte
 
 Zheng, Y., Capra, L., Wolfson, O., & Yang, H. (2014). Urban computing: Concepts, methodologies, and applications. *ACM Transactions on Intelligent Systems and Technology*, *5*(3), 1–55. https://doi.org/10.1145/2629592
 <!-- 10.1145/2629592 -->
+
+Zheng, S., & Zheng, J. (2014). Assessing the completeness and positional accuracy of OpenStreetMap in China. In *Lecture Notes in Geoinformation and Cartography* (pp. 171–189). Springer International Publishing. https://doi.org/10.1007/978-3-319-08180-9_14
+<!-- 10.1007/978-3-319-08180-9_14 -->
 
 Zhu, X. X., Tuia, D., Mou, L., Xia, G.-S., Zhang, L., Xu, F., & Fraundorfer, F. (2017). Deep learning in remote sensing: A comprehensive review and list of resources. *IEEE Geoscience and Remote Sensing Magazine*, *5*(4), 8–36. https://doi.org/10.1109/MGRS.2017.2762307
 <!-- 10.1109/MGRS.2017.2762307 -->

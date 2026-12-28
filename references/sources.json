@@ -8623,6 +8623,269 @@
       },
       "note": "从移动分析的实际问题出发提出移动模式的分类法：按移动对象自身的行为（单个对象在局部或全局范围内的移动、多个对象同时移动等）组织成层级分类，作为讨论和比较移动分析方法时的共同词汇。",
       "caveat": "概念性分类，不涉及具体的挖掘算法。要点据通识，未核全文。"
+    },
+    {
+      "id": "10.1007/978-3-319-08180-9_14",
+      "kind": "doi",
+      "theme": "众源地理数据与知识",
+      "meta": {
+        "registry": "crossref",
+        "type": "book-chapter",
+        "title": "Assessing the Completeness and Positional Accuracy of OpenStreetMap in China",
+        "container": "Lecture Notes in Geoinformation and Cartography",
+        "authors": [
+          {
+            "given": "Shudan",
+            "family": "Zheng",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jianghua",
+            "family": "Zheng",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2014,
+        "volume": "",
+        "issue": "",
+        "page": "171-189",
+        "publisher": "Springer International Publishing",
+        "isbn": "9783319081793",
+        "edition": "",
+        "doi": "10.1007/978-3-319-08180-9_14"
+      },
+      "note": "首次评估中国 OSM 数据质量：以百度地图为参照比较完整性与位置精度，2011–2013 年间全国超过 94% 的区域是要素很少或没有的“不完整区域”，北京、上海最完整；约 71% 的 OSM 数据比百度简略，平均约 66% 的数据准确。",
+      "caveat": "数据为 2011–2013 年，此后中国 OSM 已有增长；参照是百度数据而非权威测绘数据；不能把 94% 当今天的现状。"
+    },
+    {
+      "id": "10.1016/j.jum.2015.10.001",
+      "kind": "doi",
+      "theme": "众源地理数据与知识",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "Density and diversity of OpenStreetMap road networks in China",
+        "container": "Journal of Urban Management",
+        "authors": [
+          {
+            "given": "Yingjia",
+            "family": "Zhang",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xueming",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Aiming",
+            "family": "Wang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Tongliga",
+            "family": "Bao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shenzhen",
+            "family": "Tian",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2015,
+        "volume": "4",
+        "issue": "2",
+        "page": "135-146",
+        "publisher": "Elsevier BV",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1016/j.jum.2015.10.001"
+      },
+      "note": "用 2014 年 5 月中国 OSM 路网分析 340 个地级市的道路密度与类型多样性：东部整体较高、中部差异明显、西部路网密度低；道路多样性的空间格局在沿边、沿海与核心内陆城市较高，并讨论了 OSM 信息采集机制。",
+      "caveat": "只反映 2014 年 5 月的 OSM 路网；分析的是密度与类型多样性，不是与权威路网的完整性对比。"
+    },
+    {
+      "id": "10.1080/10095020.2024.2356238",
+      "kind": "doi",
+      "theme": "众源地理数据与知识",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "Research on multiscale OpenStreetMap in China: data quality assessment with EWM-TOPSIS and GDP modeling",
+        "container": "Geo-spatial Information Science",
+        "authors": [
+          {
+            "given": "Chuqiao",
+            "family": "Han",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Xinjiang University",
+                "place": [
+                  "Urumqi, China"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Binbin",
+            "family": "Lu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Xinjiang University",
+                "place": [
+                  "Urumqi, China"
+                ]
+              },
+              {
+                "name": "Wuhan University",
+                "place": [
+                  "Wuhan, China"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jianghua",
+            "family": "Zheng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Xinjiang University",
+                "place": [
+                  "Urumqi, China"
+                ]
+              },
+              {
+                "name": "Xinjiang University",
+                "place": [
+                  "Urumqi, China"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Danlin",
+            "family": "Yu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Montclair State University",
+                "place": [
+                  "Montclair, USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Shudan",
+            "family": "Zheng",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Lantmäteriet",
+                "place": [
+                  "Luleå, Sweden"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2025,
+        "volume": "28",
+        "issue": "3",
+        "page": "1316-1340",
+        "publisher": "Informa UK Limited",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1080/10095020.2024.2356238"
+      },
+      "note": "用 EWM-TOPSIS 评估 2014–2020 年中国多尺度 OSM 数据质量：全国尺度质量先升后降再趋稳，省、市尺度差异显著并受人口与地理环境影响；评价指标含路网长度完整性、道路名称属性完整度、POI 名称属性完整度、POI 更新频率等。",
+      "caveat": "评价指标与权重是作者构建的；数据到 2020 年为止，不保证今天仍相同。"
     }
   ]
 }

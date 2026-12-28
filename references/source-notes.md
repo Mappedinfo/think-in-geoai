@@ -64,7 +64,10 @@
 - **Goodchild & Li (2012)** Assuring the quality of volunteered geographic information. 讨论VGI的质量保证问题：沿袭官方地理信息的质量维度（位置精度、属性精度、完整性、逻辑一致性、现势性等），提出三条路径——与权威数据对比、依靠贡献者社群的同行评审与声誉机制、以及从贡献者的行为模式推断数据质量。 *边界*：概念性讨论；要点据摘要与通识，未核全文。
 - **Gruber (1993)** A translation approach to portable ontology specifications. 本体工程的早期方法论文献：提出“本体是对概念化的明确规格说明”这一定义，并主张用与具体表示语言无关的方式设计本体，再翻译到Ontolingua、一阶逻辑等实现语言，以保证本体可以复用和移植。这是后来地理本体与地理语义研究的基础。 *边界*：面向知识工程的一般方法论，不涉及地理信息的特殊性问题。
 - **Haklay (2010)** How good is volunteered geographical information? A comparative study of OpenStreetMap and Ordnance Survey datasets. 第一份对VGI质量的系统实证：以英格兰为例把OpenStreetMap与英国地形测量局（OS）的数据集比较，发现OSM的位置精度较高（平均与OS记录相差约6米），机动车道对象约80%重合，但完整性差异很大——四年内仅覆盖英格兰约29%，城市远好于乡村。 *边界*：基于2008年前后的英格兰数据，OSM此后已大幅完善；结论只针对被比较的道路等要素。
+- **Han et al. (2025)** Research on multiscale OpenStreetMap in China: data quality assessment with EWM-TOPSIS and GDP modeling. 用 EWM-TOPSIS 评估 2014–2020 年中国多尺度 OSM 数据质量：全国尺度质量先升后降再趋稳，省、市尺度差异显著并受人口与地理环境影响；评价指标含路网长度完整性、道路名称属性完整度、POI 名称属性完整度、POI 更新频率等。 *边界*：评价指标与权重是作者构建的；数据到 2020 年为止，不保证今天仍相同。
 - **Kuhn (2005)** Geospatial Semantics: Why, of What, and How?. 论述地理空间语义的三个基本问题：为什么需要（不同学科和社群对同一地理概念的理解不同，需要语义互操作）、关于什么（语义的对象是人头脑中的概念化，而非数据本身）、以及如何做（通过本体、概念体系和与自然语言的联系）；主张从日常语言和人类认知出发为地理信息建立语义。 *边界*：概念性综述，没有给出可操作的工程标准；要点据通识，未核全文。
+- **Zhang et al. (2015)** Density and diversity of OpenStreetMap road networks in China. 用 2014 年 5 月中国 OSM 路网分析 340 个地级市的道路密度与类型多样性：东部整体较高、中部差异明显、西部路网密度低；道路多样性的空间格局在沿边、沿海与核心内陆城市较高，并讨论了 OSM 信息采集机制。 *边界*：只反映 2014 年 5 月的 OSM 路网；分析的是密度与类型多样性，不是与权威路网的完整性对比。
+- **Zheng & Zheng (2014)** Assessing the Completeness and Positional Accuracy of OpenStreetMap in China. 首次评估中国 OSM 数据质量：以百度地图为参照比较完整性与位置精度，2011–2013 年间全国超过 94% 的区域是要素很少或没有的“不完整区域”，北京、上海最完整；约 71% 的 OSM 数据比百度简略，平均约 66% 的数据准确。 *边界*：数据为 2011–2013 年，此后中国 OSM 已有增长；参照是百度数据而非权威测绘数据；不能把 94% 当今天的现状。
 
 ## 时空预测与城市计算
 
