@@ -125,7 +125,7 @@
 ## 遥感与地理基础模型
 
 - **Cong et al. (2022)** SatMAE: Pre-Training Transformers for Temporal and Multi-Spectral Satellite Imagery. SatMAE把掩码自编码器预训练扩展到多光谱、多时相卫星影像：对不同光谱组和时间戳分别做嵌入，用更大的patch，并在预训练中加入时间顺序预测作为辅助任务；在fMoW等遥感基准上，微调后的表现优于ImageNet预训练和此前的遥感自监督方法。 *边界*：预训练以fMoW（中分辨率多光谱）为主；优势大小随下游任务和标注量而变化。要点据摘要与通识，未核全文。
-- **Deng et al. (2009)** ImageNet: A large-scale hierarchical image database. 构建了基于WordNet名词层级组织、覆盖数千个类别、含数百万张标注图像的大规模图像数据库ImageNet，用众包平台完成标注；它及其衍生的识别竞赛确立了“大规模标注数据+统一基准竞赛”驱动进展的范式，也是遥感基础模型最常用的预训练与对照来源。 *边界*：数据库论文而非方法论文；内容是日常照片而非遥感影像，其类别分布与地理偏差不适用于遥感。
+- **Deng et al. (2009)** ImageNet: A large-scale hierarchical image database. 构建了基于 WordNet 名词层级组织、覆盖上万类别（约 2.2 万类）、含数百万张标注图像的大规模图像数据库 ImageNet，用众包平台完成标注；它及其衍生的识别竞赛确立了“大规模标注数据+统一基准竞赛”驱动进展的范式，也是遥感基础模型最常用的预训练与对照来源。 *边界*：数据库论文而非方法论文；内容是日常照片而非遥感影像，其类别分布与地理偏差不适用于遥感。
 - **Hong et al. (2024)** SpectralGPT: Spectral Remote Sensing Foundation Model. SpectralGPT是面向光谱遥感影像的基础模型：用3D生成式Transformer做自监督预训练，以3D分词耦合空间与光谱、多目标重建捕捉光谱序列模式，并在约一百万幅光谱影像上渐进式训练（模型超过6亿参数）；微调后在多项下游任务上显著优于从头训练和非光谱预训练模型。 *边界*：以光学光谱数据为主；下游评估限于作者选定的任务，不等于在任意地区和传感器上可用。
 - **Jakubik et al. (2023)** Foundation Models for Generalist Geospatial Artificial Intelligence. 介绍IBM与NASA合作的Prithvi：在超过1TB的HLS（Harmonized Landsat Sentinel-2）多光谱影像上预训练的Transformer基础模型，并提出高效的预训练—微调框架；微调后用于多时相云缺口填补、洪水制图、火烧迹地分割和作物分割等任务，相比随机初始化能加快收敛，并与当时最优方法相当。 *边界*：预印本；数据为30米级HLS中分辨率影像；下游任务有限，基础模型在小样本任务上的优势并不总是成立。要点据摘要，未核全文。
 - **Lacoste et al. (2023)** GEO-Bench: Toward foundation models for Earth monitoring. GEO-Bench是为地球监测基础模型建立的标准化基准：从众多公开数据集中精选并统一为六个分类任务和六个分割任务，配有严谨的评测方法与汇总报告方式，并给出20个基线模型的结果，使不同遥感基础模型可以被可靠、可复现地比较。 *边界*：基准只覆盖分类与分割；在基准上的排名不等于在特定地区、特定产品上的实际可用性。
