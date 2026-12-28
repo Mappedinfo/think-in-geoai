@@ -229,6 +229,8 @@ description: >
 [Think in GeoAI 专区](https://notes.gistudio.xyz/think/think-in-geoai) · [GeoAI 与自主地理智能](https://notes.gistudio.xyz/ai/geoai/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP 与杰利蝾螈](https://notes.gistudio.xyz/data/maup-and-gerrymandering) · [轨迹数据的乒乓效应](https://notes.gistudio.xyz/data/trajectory-ping-pong-effect) · [图学习与城市计算](https://notes.gistudio.xyz/graph/index)。
 遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
 
+注意：GIStudioNote 为个人维护的笔记，可能存在更新不及时、解释能力有限或错误；请谨慎使用，关键论点请回到原始文献自行求证。
+
 ## 维护：增删文献
 
 文献表不手改。增删走 `scripts/build_references.py`：`search` / `add`（三道闸：第一作者、年份、题目片段）→ `build`
