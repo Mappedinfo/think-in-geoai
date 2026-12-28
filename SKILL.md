@@ -226,7 +226,7 @@ description: >
 ## 知识底座：GIStudioNote
 
 判断背后要有知识。GIStudioNote 是同系列的知识花园，有更深的讲解（概念、推导、案例）——
-[Think in GeoAI 专区](https://notes.gistudio.xyz/Think/think-in-geoai) · [GeoAI 与自主地理智能](https://notes.gistudio.xyz/AI/GeoAI/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP 与杰利蝾螈](https://notes.gistudio.xyz/Data/maup-and-gerrymandering) · [轨迹数据的乒乓效应](https://notes.gistudio.xyz/Data/trajectory-ping-pong-effect) · [图学习与城市计算](https://notes.gistudio.xyz/Graph/index)。
+[Think in GeoAI 专区](https://notes.gistudio.xyz/think/think-in-geoai) · [GeoAI 与自主地理智能](https://notes.gistudio.xyz/ai/geoai/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP 与杰利蝾螈](https://notes.gistudio.xyz/data/maup-and-gerrymandering) · [轨迹数据的乒乓效应](https://notes.gistudio.xyz/data/trajectory-ping-pong-effect) · [图学习与城市计算](https://notes.gistudio.xyz/graph/index)。
 遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
 
 ## 维护：增删文献
