@@ -12,14 +12,14 @@
 
 | 文件 | 说明 |
 |---|---|
-| `SKILL.md` | 入口：学科世界观、核心概念速查、常见误区、常见做法、回答流程、引用规则、路由表 |
-| `references/<主题>.md` | 10 个主题文件（见下） |
-| `references/references.md` | 参考文献表（116 条，APA 第 7 版，DOI 可解析） |
+| `SKILL.md` | 入口：学科世界观、研究范式与学科地图、核心概念速查、常见误区、常见做法、回答流程、引用规则、路由表 |
+| `references/<主题>.md` | 11 个主题文件（见下） |
+| `references/references.md` | 参考文献表（121 条，APA 第 7 版，DOI 可解析） |
 | `references/source-notes.md` | 要点卡：短引用 → 主张转述 → 引用边界 |
 | `references/sources.json` | 文献元数据快照（Crossref / DataCite 注册记录） |
 | `scripts/build_references.py` | 文献入库、生成与核对脚本 |
 
-主题文件：`giscience-foundations` · `spatial-statistics-uncertainty` · `spatial-machine-learning` ·
+主题文件：`research-paradigms` · `giscience-foundations` · `spatial-statistics-uncertainty` · `spatial-machine-learning` ·
 `remote-sensing-foundation-models` · `spatiotemporal-urban-computing` · `mobility-trajectory` ·
 `vgi-osm-ontology` · `geo-llm-reasoning` · `applications-practice` · `ethics-privacy-critical-gis`
 

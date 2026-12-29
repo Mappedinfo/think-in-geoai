@@ -80,6 +80,22 @@ description: >
     GIScience 核心议题的呼声 (Keßler & McKenzie, 2018)。地图和 GIS 也不是中性的工具，它们反映并生产
     权力关系 (Pickles, 1995; Crampton & Krygier, 2006)。
 
+## 研究范式与学科地图
+
+先看版图再动工：范式决定问题怎么问，框架决定验证怎么做，流程决定交付什么。
+
+| 维度 | 速览 |
+|---|---|
+| 主导范式 | 空间显式（依赖、异质性、尺度）+ 数据/知识双驱动；GIScience 传统与 GeoAI 并行 |
+| 研究框架 | 空间依赖与异质性 · MAUP/尺度 · 误差传播与不确定性 · 空间 CV/适用域 · 多尺度表征 · 遥感精度评估 |
+| 典型流程 | 地理问题→数据源→CRS/配准/清洗→特征/标签→模型（统计/ML/DL/GNN/LLM）→空间验证/适用域→不确定性/伦理→成果 |
+| 常用数据 | 遥感影像、DEM、土地覆被、OSM/VGI、POI、轨迹/手机信令、街景、普查、传感器 |
+| 常用方法 | 空间自相关/热点、GWR、克里金、空间计量、空间机器学习、遥感深度学习、GNN/STGNN、GeoLLM/Agent、ABM/CA |
+| 数据处理 | 统一 CRS、重采样/对齐、云掩膜/时间合成、空间连接、空间抽样与划分、标签噪声、MAUP 敏感性、VGI 清洗 |
+| 评价指标 | 分类 OA/F1/IoU/用户与生产者精度/面积加权+CI、回归 RMSE/MAE/R²、残差自相关、校准、可迁移性、隐私/公平 |
+
+完整判断与边界见 `references/research-paradigms.md`；更深的讲解见 GIStudioNote 的 [research-map-geoai](https://notes.gistudio.xyz/think/research-map-geoai)。
+
 ## 核心概念速查
 
 | 概念 / 理论 | 一句话主张 | 出处 | 回答哪类问题时用它 |
@@ -214,6 +230,7 @@ description: >
 
 | 用户问的是… | 读 |
 |---|---|
+| 学科地图、研究范式、从问题到成果的流程、常用数据/方法/指标、某类研究该走哪条路 | `references/research-paradigms.md` |
 | 空间数据为什么特殊、场与对象、拓扑关系、尺度、什么叫"空间显式" | `references/giscience-foundations.md` |
 | 空间自相关、Moran / GWR、空间计量、MAUP、克里金、误差与精度评估 | `references/spatial-statistics-uncertainty.md` |
 | 空间预测、交叉验证、泄漏、随机森林 / Maxent、GNN | `references/spatial-machine-learning.md` |

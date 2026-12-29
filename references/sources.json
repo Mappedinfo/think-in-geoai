@@ -8886,6 +8886,201 @@
       },
       "note": "用 EWM-TOPSIS 评估 2014–2020 年中国多尺度 OSM 数据质量：全国尺度质量先升后降再趋稳，省、市尺度差异显著并受人口与地理环境影响；评价指标含路网长度完整性、道路名称属性完整度、POI 名称属性完整度、POI 更新频率等。",
       "caveat": "评价指标与权重是作者构建的；数据到 2020 年为止，不保证今天仍相同。"
+    },
+    {
+      "id": "10.1038/s41586-019-0912-1",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "Deep learning and process understanding for data-driven Earth system science",
+        "container": "Nature",
+        "authors": [
+          {
+            "given": "Markus",
+            "family": "Reichstein",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Gustau",
+            "family": "Camps-Valls",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bjorn",
+            "family": "Stevens",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Martin",
+            "family": "Jung",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Joachim",
+            "family": "Denzler",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nuno",
+            "family": "Carvalhais",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "family": "Prabhat",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2019,
+        "volume": "566",
+        "issue": "7743",
+        "page": "195-204",
+        "publisher": "Springer Science and Business Media LLC",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1038/s41586-019-0912-1"
+      },
+      "note": "综述/观点文章：深度学习能从地球系统海量数据中学习复杂关系，但黑箱模型缺乏可解释性、难以保证物理一致性与外推；主张把过程模型与深度学习结合（混合建模），并讨论数据质量、不确定性、因果与可解释性等挑战。",
+      "caveat": "综述/观点性文章，提出议程而非系统方法比较；不能用来证明某一具体混合模型更好；面向地球系统科学，不覆盖社会与城市地理数据。"
+    },
+    {
+      "id": "10.1109/tkde.2018.2861006",
+      "kind": "doi",
+      "theme": "研究范式综述",
+      "meta": {
+        "registry": "crossref",
+        "type": "journal-article",
+        "title": "Machine Learning for the Geosciences: Challenges and Opportunities",
+        "container": "IEEE Transactions on Knowledge and Data Engineering",
+        "authors": [
+          {
+            "ORCID": "https://orcid.org/0000-0003-1647-3534",
+            "authenticated-orcid": false,
+            "given": "Anuj",
+            "family": "Karpatne",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0001-6470-1947",
+            "authenticated-orcid": false,
+            "given": "Imme",
+            "family": "Ebert-Uphoff",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Sai",
+            "family": "Ravela",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Hassan Ali",
+            "family": "Babaie",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Vipin",
+            "family": "Kumar",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "editors": [],
+        "year": 2019,
+        "volume": "31",
+        "issue": "8",
+        "page": "1544-1554",
+        "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "isbn": "",
+        "edition": "",
+        "doi": "10.1109/tkde.2018.2861006"
+      },
+      "note": "综述：介绍地球科学数据的常见类型与特性，以及这些特性为什么给机器学习带来新挑战（时空结构、尺度与异质性、数据稀缺与噪声等），并梳理地球科学问题的常见类别、跨领域研究主题以及机器学习与地球科学深度合作的必要性。",
+      "caveat": "综述/议程性文章，面向机器学习社群介绍地球科学问题；不是系统综述，不提供统一基准或方法排名；不能直接当作某一具体方法优劣的证据。"
     }
   ]
 }

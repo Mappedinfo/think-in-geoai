@@ -2,7 +2,7 @@
 
 > 本文件由 `scripts/build_references.py build` 从 `sources.json` 生成，请勿手改——增删文献改 `sources.json` 后重新 build。
 > 每条的作者、年份、卷期页与 DOI 取自 Crossref / DataCite 的注册记录；HTML 注释里是 DOI 或手工条目编号。
-> 共 119 条。
+> 共 121 条。
 
 Pickles, J. (Ed.). (1995). *Ground truth: The social implications of geographic information systems*. The Guilford Press.
 <!-- 1995-ground-truth-social -->
@@ -181,6 +181,9 @@ Jin, G., Liang, Y., Fang, Y., Shao, Z., Huang, J., Zhang, J., & Zheng, Y. (2024)
 Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, *4*(9), 100804. https://doi.org/10.1016/j.patter.2023.100804
 <!-- 10.1016/j.patter.2023.100804 -->
 
+Karpatne, A., Ebert-Uphoff, I., Ravela, S., Babaie, H. A., & Kumar, V. (2019). Machine learning for the geosciences: Challenges and opportunities. *IEEE Transactions on Knowledge and Data Engineering*, *31*(8), 1544–1554. https://doi.org/10.1109/tkde.2018.2861006
+<!-- 10.1109/tkde.2018.2861006 -->
+
 Keßler, C., & McKenzie, G. (2018). A geoprivacy manifesto. *Transactions in GIS*, *22*(1), 3–19. https://doi.org/10.1111/tgis.12305
 <!-- 10.1111/tgis.12305 -->
 
@@ -282,6 +285,9 @@ Radosavljevic, A., & Anderson, R. P. (2014). Making better Maxent models of spec
 
 Randell, D. A., Cui, Z., & Cohn, A. G. (1992). A spatial logic based on regions and connection. In *Principles of Knowledge Representation and Reasoning: Proceedings of the Third International Conference (KR'92)* (pp. 165–176). Morgan Kaufmann. https://kr.org/KR2020/page/awards
 <!-- randell-1992-spatial-logic -->
+
+Reichstein, M., Camps-Valls, G., Stevens, B., Jung, M., Denzler, J., Carvalhais, N., & Prabhat. (2019). Deep learning and process understanding for data-driven Earth system science. *Nature*, *566*(7743), 195–204. https://doi.org/10.1038/s41586-019-0912-1
+<!-- 10.1038/s41586-019-0912-1 -->
 
 Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera‐Arroita, G., Hauenstein, S., Lahoz‐Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, *40*(8), 913–929. https://doi.org/10.1111/ecog.02881
 <!-- 10.1111/ecog.02881 -->
