@@ -1,153 +1,223 @@
-# 时空预测与城市计算：交通和人流怎么预测、城市数据怎么用来发现问题
+# Spatiotemporal prediction and urban computing: How to predict traffic and human flow, and how to use urban data to find problems
 
-回答"交通 / 人流预测用什么模型、时空 GNN 的分数能不能信、轨迹挖掘与区域功能怎么做"的问题。用户做交通预测、
-网约车 / 共享单车需求、人流预测、区域功能划分、多源城市数据融合时读。个体移动规律、可达性与时间地理学在
-`mobility-trajectory.md`；空间交叉验证与泄漏的通用规则在 `spatial-machine-learning.md`；位置数据的隐私在
-`ethics-privacy-critical-gis.md`。
+Answers the question "what models to use for traffic / human flow prediction, whether spatiotemporal GNN
+scores can be trusted, and how to do trajectory mining and regional function discovery." Read this when
+the user is doing traffic prediction, ride-hailing / bike-sharing demand, human flow prediction, regional
+function delineation, or multi-source urban data fusion. Individual mobility regularities, accessibility,
+and time geography are in `mobility-trajectory.md`; general rules for spatial cross-validation and leakage
+are in `spatial-machine-learning.md`; privacy of location data is in `ethics-privacy-critical-gis.md`.
 
-## 核心观点
+## Core views
 
-1. **城市计算的核心是流与交互，不是位置本身；跨领域数据融合是它的难点。** Batty (2013) 主张城市科学以网络和
-   流而不是位置为中心：城市是由人的相互作用构成的系统，形态、规模与标度都源于这些相互作用，距离、密度、
-   通达性等测度要围绕流与连接来定义。Zheng et al. (2014) 把城市计算定义为用城市中无处不在的感知数据
-   （交通流、手机、环境监测等）解决交通、环境、能耗和城市规划等问题的过程，提出从感知、数据管理、分析到
-   应用服务的分层框架，并强调跨领域的数据融合是难点。含义：做城市预测先问"流和关系从哪来、代表谁"，再选
-   模型；只把城市数据当表格跑深度模型，不是城市计算的全部。
+1. **Urban computing is about flows and interactions, not location per se; cross-domain data fusion is its
+   hard part.** Batty (2013) argues that urban science should center on networks and flows rather than
+   location: the city is a system constituted by human interactions, and its form, size, and scaling all
+   derive from these interactions; measures such as distance, density, and accessibility should be defined
+   around flows and connections. Zheng et al. (2014) define urban computing as the process of using
+   ubiquitous urban sensing data (traffic flow, mobile phones, environmental monitoring, etc.) to solve
+   problems in transportation, environment, energy, and urban planning; they propose a layered framework
+   from sensing, data management, and analysis to application services, and stress that cross-domain data
+   fusion is the hard part. Implication: for urban prediction, first ask "where do the flows and relations
+   come from, and whom do they represent", then choose a model; treating urban data as tables and running
+   deep models on them is not the whole of urban computing.
 
-2. **时空预测的主线是"空间依赖 + 时间依赖"两块；经典模型做法不同，但都把空间关系落在规则网格或路网图上。**
-   Zhang et al. (2017) 的 ST-ResNet 用残差卷积网络端到端预测城市每个区域下一时段的进出人流，分别用级联
-   卷积建模时间上的邻近性、周期性和趋势性依赖，动态聚合三者并融合天气、节假日等外部因素。Li et al. (2017)
-   的 DCRNN 把交通预测建模为有向图上的扩散过程：双向随机游走定义的扩散图卷积捕捉空间依赖，序列到序列
-   编码器—解码器捕捉时间依赖。Yu et al. (2018) 的 STGCN 完全由交替的图卷积与门控时间卷积组成，不用循环
-   单元，参数更少、训练更快。Wu et al. (2019) 的 Graph WaveNet 结合图卷积与扩张因果卷积，用自适应邻接
-   矩阵学习节点间的隐含依赖，不依赖预先给定的图。Jin et al. (2024) 把这些归为时空图神经网络（STGNN），
-   按交通、环境、气候、公共安全、医疗等应用整理任务，并把可解释性、可扩展性、不确定性列为挑战。证据强度：
-   方法层面的共识；性能比较有争议（见第 4 条）。
+2. **The main line of spatiotemporal prediction is two blocks—spatial dependence plus temporal
+   dependence; classic models differ in approach, but all ground spatial relations in regular grids or
+   road-network graphs.** Zhang et al. (2017)'s ST-ResNet uses residual convolutional networks to predict,
+   end to end, inflow and outflow for each urban region in the next interval, modeling temporal closeness,
+   periodicity, and trend dependencies with cascaded convolutions, dynamically aggregating the three and
+   fusing external factors such as weather and holidays. Li et al. (2017)'s DCRNN models traffic
+   prediction as a diffusion process on a directed graph: diffusion graph convolution defined by
+   bidirectional random walks captures spatial dependence, and a sequence-to-sequence encoder–decoder
+   captures temporal dependence. Yu et al. (2018)'s STGCN consists entirely of alternating graph
+   convolutions and gated temporal convolutions, with no recurrent units, fewer parameters, and faster
+   training. Wu et al. (2019)'s Graph WaveNet combines graph convolution with dilated causal convolution
+   and uses an adaptive adjacency matrix to learn hidden node-to-node dependencies without relying on a
+   predefined graph. Jin et al. (2024) group these as spatiotemporal graph neural networks (STGNNs),
+   organize tasks by application—traffic, environment, climate, public safety, health care, and others—and
+   list interpretability, scalability, and uncertainty as challenges. Strength of evidence: consensus at
+   the method level; performance comparisons are contested (see item 4).
 
-3. **图从哪来决定模型在学什么：有真实图结构（路网）才用图卷积，区域网格用规则的卷积 / 残差网络。** DCRNN 与
-   STGCN 都需要预先给定的路网图 (Li et al., 2017; Yu et al., 2018)；Graph WaveNet 用自适应邻接矩阵放松了
-   这一点，但学到的邻接矩阵可解释性有限 (Wu et al., 2019)。Kipf & Welling (2016) 的图卷积沿归一化邻接
-   矩阵逐层传播节点特征，本身不含地理概念——空间关系完全由使用者构造图来引入，而且原始模型是转导式的，
-   依赖固定图和节点集。区域级人流预测则把城市划成区域，用卷积网络 (Zhang et al., 2017)。【经验】先问：
-   关系是路网、轨道这样的真实网络，还是只是"区域相邻"？只有坐标或区域相邻时用图，是把连续的空间依赖
-   离散化，图的构造假设会主导结果。
+3. **Where the graph comes from determines what the model learns: use graph convolution only when a real
+   graph structure (road network) exists; for regional grids, use regular convolutional / residual
+   networks.** DCRNN and STGCN both need a predefined road-network graph (Li et al., 2017; Yu et al.,
+   2018); Graph WaveNet relaxes this with an adaptive adjacency matrix, but the learned adjacency matrix is
+   only weakly interpretable (Wu et al., 2019). Kipf & Welling (2016)'s graph convolution propagates node
+   features layer by layer along a normalized adjacency matrix and contains no geographic concept
+   itself—spatial relations are introduced entirely by the graph the user constructs, and the original
+   model is transductive, depending on a fixed graph and node set. Region-level human flow prediction, by
+   contrast, divides the city into regions and uses convolutional networks (Zhang et al., 2017).
+   [Experience] Ask first: is the relation a real network such as roads or rail, or just "regions are
+   adjacent"? Using a graph when you only have coordinates or region adjacency discretizes continuous
+   spatial dependence, and the graph-construction assumptions will dominate the result.
 
-4. **时空预测的评估是最薄弱的一环：论文之间的分数不可比，时间 / 空间随机划分还会让分数虚高。** Jin et al.
-   (2024) 明确指出不同论文的数据集划分和预处理不一致，所引性能数字不可直接比较。交通与人流有强日周期
-   和强空间相关：按时间随机划分会让模型"用未来预测过去"，按路段 / 区域随机划分会让相邻单元同时进入
-   训练与测试 (Kapoor & Narayanan, 2023; Roberts et al., 2017)。【经验】评估至少做到：按时间前推（用过去
-   预测未来）、留出路段 / 地区、报告多个预测步长与高峰时段的表现，并和季节性朴素基线比较。边界：这些
-   做法是结构化交叉验证在预测任务上的具体化 (Roberts et al., 2017)，不是统一标准；Jin et al. (2024) 指出
-   该领域没有统一基准。
+4. **Evaluation is the weakest link in spatiotemporal prediction: scores across papers are not comparable,
+   and random temporal / spatial splits inflate scores.** Jin et al. (2024) state plainly that dataset
+   splits and preprocessing differ across papers, so the reported performance numbers cannot be compared
+   directly. Traffic and human flow have strong daily cycles and strong spatial correlation: random splits
+   by time let the model "use the future to predict the past", and random splits by road segment / region
+   put adjacent units into both training and test (Kapoor & Narayanan, 2023; Roberts et al., 2017).
+   [Experience] At a minimum, evaluate by: forward chaining in time (use the past to predict the future),
+   holding out road segments / districts, reporting performance across multiple forecast horizons and peak
+   periods, and comparing against a seasonal naive baseline. Boundaries: these practices are structured
+   cross-validation specialized to forecasting tasks (Roberts et al., 2017), not a unified standard; Jin
+   et al. (2024) note that the field has no unified benchmark.
 
-5. **区域功能可以从"人的移动 + POI"中发现，但划分粒度是研究者的选择。** Yuan et al. (2012) 把城市划分为区域
-   后，同时利用区域内的 POI 分布和区域之间的人流（出租车轨迹），把区域嵌入低维"功能空间"并聚类，从而给
-   区域赋予住宅、商业、教育等功能标签，在北京的数据上得到验证。边界：基于单一城市的出租车与 POI 数据；
-   功能划分依赖预设的区域粒度。含义：这是可塑性面积单元问题的典型场景——换网格大小或分区方式，"功能区"
-   会变 (Openshaw, 1984; Fotheringham & Wong, 1991)；结论要带粒度说明并做敏感性分析。
+5. **Regional function can be discovered from human mobility plus POI, but the unit of delineation is the
+   researcher's choice.** Yuan et al. (2012) divide the city into regions, use both the POI distribution
+   within regions and the human flows between regions (taxi trajectories), embed regions into a
+   low-dimensional "functional space" and cluster them, assigning functional labels such as residential,
+   commercial, and educational—validated on Beijing data. Boundaries: based on taxi and POI data from a
+   single city; the functional delineation depends on a preset regional granularity. Implication: this is
+   a textbook case of the modifiable areal unit problem—change the grid size or zoning and the "functional
+   zones" change (Openshaw, 1984; Fotheringham & Wong, 1991); conclusions should state the granularity and
+   include sensitivity analysis.
 
-6. **轨迹挖掘的标准流程是先提停留点、再按问题选模式方法，不要一上来就上深度模型。** Zheng (2015) 把轨迹
-   数据挖掘概括为：从 GPS 轨迹先推断停留点 / 停留区域，再做模式挖掘（聚类、同行、频繁路径）、分类、异常
-   检测和序列模式挖掘，服务于基于位置的社会网络、智能交通和城市规划。Andrienko et al. (2011) 主张从分析
-   问题（典型模式、异常、相互作用、扩散）出发组织方法，而不是从技术出发；Dodge et al. (2008) 的移动模式
-   分类法给讨论和比较方法提供共同词汇。含义：先问要回答的是"典型路径""异常""同行"还是"扩散"，再选聚类、
-   分类、可视化或序列方法【经验】。
+6. **The standard trajectory-mining workflow is to extract stops first, then pick pattern methods by
+   question—not to reach for deep models immediately.** Zheng (2015) summarizes trajectory data mining as:
+   infer stops / stay regions from GPS trajectories first, then do pattern mining (clustering, co-travel,
+   frequent paths), classification, anomaly detection, and sequential pattern mining, serving
+   location-based social networks, intelligent transportation, and urban planning. Andrienko et al. (2011)
+   argue for organizing methods around analytical questions (typical patterns, anomalies, interactions,
+   diffusion) rather than around techniques; Dodge et al. (2008)'s taxonomy of movement patterns provides
+   shared vocabulary for discussing and comparing methods. Implication: first ask whether the question is
+   "typical paths", "anomalies", "co-travel", or "diffusion", then choose clustering, classification,
+   visualization, or sequence methods [Experience].
 
-7. **人的移动高度规律，但可预测性有上限；流量预测能吃到规律，吃不到突发事件。** Song et al. (2010) 分析约
-   1000 万匿名手机用户的长时段记录：用户大部分时间在少数常去地点之间往返，信息论意义下的可预测性上限
-   平均约 93%，且与出行距离、人口密度、性别、年龄等基本无关；这是群体层面的统计上限，不是对某个人的
-   预测。González et al. (2008) 对十万用户半年记录的分析显示个体移动距离服从截断幂律、个体间高度异质，
-   可由带探索与偏好返回的随机模型再现。实践含义：短期、常态下的流量有强可预测结构；事件、极端天气、
-   政策冲击等外生因素难建模，ST-ResNet 一类区域流量模型也把外部因素单列、对突发事件和极端情况建模有限
-   (Zhang et al., 2017)。
+7. **Human mobility is highly regular, but predictability has a ceiling; flow prediction captures the
+   regularities, not sudden events.** Song et al. (2010) analyzed long-term records of about 10 million
+   anonymous mobile phone users: users spend most of their time shuttling among a few frequently visited
+   locations, with an information-theoretic predictability upper bound of about 93% on average, essentially
+   independent of travel distance, population density, gender, and age; this is a population-level
+   statistical bound, not a prediction for any individual. González et al. (2008), analyzing six months of
+   records from 100,000 users, showed that individual travel distances follow a truncated power law and
+   are highly heterogeneous across individuals, reproducible by a random model with exploration and
+   preferential return. Practical implication: short-term, normal-condition flows have a strongly
+   predictable structure; exogenous factors such as events, extreme weather, and policy shocks are hard to
+   model, and regional flow models like ST-ResNet also list external factors separately and model sudden
+   events and extremes only weakly (Zhang et al., 2017).
 
-8. **城市计算的数据既是个人数据，也是带采样偏差的数据；融合之前先问"代表谁"。** 手机、GPS 轨迹等人类移动
-   数据存在采样与测量偏差，移动模型所依据的数据多来自手机和 GPS，适用性受数据来源限制 (Barbosa et al.,
-   2018; Song et al., 2010)。而且轨迹高度独特：四个时空点（小时级精度）就能唯一刻画 95% 的个体，粗化和哈希等
-   常规匿名化挡不住重识别 (de Montjoye et al., 2013)；隐私保护要在设计阶段做，见
-   `ethics-privacy-critical-gis.md`。融合多源数据时还要警惕生态谬误：区域聚合后的相关不能推到个体
-   (Robinson, 1950)；跨领域数据融合本身就是城市计算的难点 (Zheng et al., 2014)。
+8. **Urban computing data are both personal data and data with sampling bias; before fusing them, ask
+   "whom do they represent".** Human mobility data such as mobile phone and GPS trajectories carry
+   sampling and measurement bias, and the data underlying mobility models mostly come from mobile phones
+   and GPS, so applicability is limited by the data source (Barbosa et al., 2018; Song et al., 2010).
+   Trajectories are also highly unique: four spatiotemporal points (at hourly precision) uniquely
+   characterize 95% of individuals, and conventional anonymization such as coarsening and hashing does not
+   stop re-identification (de Montjoye et al., 2013); privacy protection must be done at the design stage,
+   see `ethics-privacy-critical-gis.md`. When fusing multi-source data, also beware the ecological
+   fallacy: correlations after regional aggregation cannot be pushed down to individuals (Robinson, 1950);
+   cross-domain data fusion is itself the hard part of urban computing (Zheng et al., 2014).
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**做交通 / 人流预测**
-- 先定用途与预测步长（信号控制到分钟级、调度到小时级、规划到日 / 周级）【经验】——决定模型与验证方式，
-  用时间前推验证 (Roberts et al., 2017)。
-- 基线先放历史均值 / 季节性朴素模型；区域网格用 ST-ResNet 类模型 (Zhang et al., 2017)，路网图用 DCRNN、
-  STGCN、Graph WaveNet 类模型 (Li et al., 2017; Yu et al., 2018; Wu et al., 2019)。比不过基线就没有
-  贡献【经验】。
-- 有真实路网图 → 图卷积类；只有区域网格 → 卷积 / 残差类 (Zhang et al., 2017)。图卷积本身不含地理概念，
-  图要自己构造并交代 (Kipf & Welling, 2016)。
-- 把邻近性、周期性、趋势性分开建模，天气、节假日等外部因素单列 (Zhang et al., 2017)。
-- 预测跨地点 OD 流时，基线可用不需要拟合参数的辐射模型 (Simini et al., 2012)。
-- 报告多个预测步长、高峰时段与留出路段 / 地区的表现，不要只报一个随机划分的误差【经验】；引用论文数字
-  前核对数据划分与预处理 (Jin et al., 2024)。
+**Doing traffic / human flow prediction**
+- Fix the use and forecast horizon first (signal control at minute level, dispatch at hour level, planning
+  at day / week level) [Experience]—this decides the model and validation scheme; validate with forward
+  chaining in time (Roberts et al., 2017).
+- Put historical mean / seasonal naive models in the baseline first; use ST-ResNet-type models for
+  regional grids (Zhang et al., 2017), and DCRNN, STGCN, Graph WaveNet-type models for road-network graphs
+  (Li et al., 2017; Yu et al., 2018; Wu et al., 2019). If you cannot beat the baseline, there is no
+  contribution [Experience].
+- Real road-network graph → graph-convolution type; only regional grid → convolution / residual type
+  (Zhang et al., 2017). Graph convolution itself contains no geographic concept; construct the graph
+  yourself and explain it (Kipf & Welling, 2016).
+- Model closeness, periodicity, and trend separately, and list external factors such as weather and
+  holidays separately (Zhang et al., 2017).
+- For cross-location OD flow prediction, the radiation model, which needs no fitted parameters, can serve
+  as a baseline (Simini et al., 2012).
+- Report performance across multiple forecast horizons, peak periods, and held-out road segments /
+  districts; do not report only the error of one random split [Experience]; check data splits and
+  preprocessing before quoting numbers from papers (Jin et al., 2024).
 
-**做区域功能 / 城市结构分析**
-- 用人的移动（轨迹 / 人流）和 POI 两类数据互相补足 (Yuan et al., 2012)。
-- 先定粒度并做敏感性分析：换网格尺寸或分区方式，"功能区"会变 (Openshaw, 1984; Fotheringham & Wong, 1991)。
-- 聚类得到的功能标签是"赋名"，不是真值，要人工核验并写明依据【经验】。
-- 用手机信令或网约车替代出租车时，注意采样人群与覆盖偏差 (Barbosa et al., 2018)。
+**Doing regional function / urban structure analysis**
+- Use human mobility (trajectories / flows) and POI data to complement each other (Yuan et al., 2012).
+- Fix the granularity first and run sensitivity analysis: changing the grid size or zoning changes the
+  "functional zones" (Openshaw, 1984; Fotheringham & Wong, 1991).
+- Functional labels from clustering are "names assigned", not ground truth; verify manually and state the
+  basis [Experience].
+- When substituting mobile phone signaling or ride-hailing for taxis, mind sampling population and
+  coverage bias (Barbosa et al., 2018).
 
-**做轨迹挖掘**
-- 流程：停留点检测 → 模式挖掘 / 分类 / 异常检测 (Zheng, 2015)。
-- 从分析问题出发选方法，而不是从工具出发 (Andrienko et al., 2011; Dodge et al., 2008)。
-- 共享或发布前做隐私评估：轨迹高度独特 (de Montjoye et al., 2013)。
+**Doing trajectory mining**
+- Workflow: stop detection → pattern mining / classification / anomaly detection (Zheng, 2015).
+- Choose methods from the analytical question, not from the tool (Andrienko et al., 2011; Dodge et al.,
+  2008).
+- Do a privacy assessment before sharing or publishing: trajectories are highly unique (de Montjoye et
+  al., 2013).
 
-**多源数据融合**
-- 先对齐时空粒度、坐标系和采样机制【经验】；跨领域融合是城市计算公认的难点 (Zheng et al., 2014)。
-- 区域聚合的结论不要推到个体 (Robinson, 1950)。
-- 手机 / 轨迹数据先看隐私与伦理边界 (de Montjoye et al., 2013)。
+**Multi-source data fusion**
+- Align spatiotemporal granularity, coordinate systems, and sampling mechanisms first [Experience];
+  cross-domain fusion is a recognized hard problem of urban computing (Zheng et al., 2014).
+- Do not push regionally aggregated conclusions down to individuals (Robinson, 1950).
+- Check privacy and ethical boundaries of mobile phone / trajectory data first (de Montjoye et al., 2013).
 
-**审论文 / 看 benchmark**
-- 划分是否时间前推、预处理是否只在训练段内 (Kapoor & Narayanan, 2023)。
-- 性能数字与预处理是否可比 (Jin et al., 2024)。
-- 图是怎么构造的、有没有真实图结构 (Li et al., 2017; Yu et al., 2018; Wu et al., 2019)。
-- 外部因素（天气、节假日、事件）有没有建模 (Zhang et al., 2017)。
+**Reviewing papers / benchmark results**
+- Is the split forward-chaining in time, and does preprocessing stay within the training period only
+  (Kapoor & Narayanan, 2023)?
+- Are performance numbers and preprocessing comparable (Jin et al., 2024)?
+- How is the graph constructed, and is there a real graph structure (Li et al., 2017; Yu et al., 2018; Wu
+  et al., 2019)?
+- Are external factors (weather, holidays, events) modeled (Zhang et al., 2017)?
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 城市计算就是给城市数据跑深度模型 | 定义是用感知数据解决城市问题；跨领域融合是难点，城市是流与网络 | (Zheng et al., 2014; Batty, 2013) |
-| 交通预测随机划分训练 / 测试集就行 | 时间序列要时间前推；随机划分造成时间与空间泄漏 | (Kapoor & Narayanan, 2023; Roberts et al., 2017) |
-| 论文里误差更低就是更好的模型 | 数据集划分与预处理不一致，性能数字不可直接比较 | (Jin et al., 2024) |
-| GNN 会自己学会空间关系 | 图要使用者构造；图卷积本身不含地理概念 | (Kipf & Welling, 2016) |
-| 区域功能由规划或单一 POI 数据决定 | 可从移动 + POI 发现；但依赖预设的区域粒度 | (Yuan et al., 2012; Openshaw, 1984) |
-| 轨迹挖掘直接上聚类或深度模型 | 先提停留点，再按分析问题选模式方法 | (Zheng, 2015; Andrienko et al., 2011) |
-| 人流可以精确预测每个时段 | 人类移动规律但有可预测性上限；突发事件建模有限 | (Song et al., 2010; Zhang et al., 2017) |
-| 区域平均流量能代表个体出行 | 生态谬误：群体层面的相关不能推到个体 | (Robinson, 1950) |
-| 手机 / 轨迹数据匿名了就能用 | 轨迹高度独特，简单去标识化挡不住重识别 | (de Montjoye et al., 2013) |
-| 网格越小越好 | 粒度是观察者的选择；换分区与尺度结论会变 | (Openshaw, 1984; Fotheringham & Wong, 1991; Levin, 1992) |
+| Urban computing is running deep models on urban data | The definition is using sensing data to solve urban problems; cross-domain fusion is the hard part, and the city is flows and networks | (Zheng et al., 2014; Batty, 2013) |
+| Random training / test splits are fine for traffic prediction | Time series need forward chaining in time; random splits cause temporal and spatial leakage | (Kapoor & Narayanan, 2023; Roberts et al., 2017) |
+| Lower error in a paper means a better model | Dataset splits and preprocessing differ, so performance numbers are not directly comparable | (Jin et al., 2024) |
+| GNNs learn spatial relations on their own | The graph is constructed by the user; graph convolution itself contains no geographic concept | (Kipf & Welling, 2016) |
+| Regional function is determined by planning or a single POI dataset | It can be discovered from mobility + POI, but depends on a preset regional granularity | (Yuan et al., 2012; Openshaw, 1984) |
+| Trajectory mining goes straight to clustering or deep models | Extract stops first, then pick pattern methods by analytical question | (Zheng, 2015; Andrienko et al., 2011) |
+| Human flow can be predicted accurately for every interval | Human mobility is regular but has a predictability ceiling; sudden events are modeled only weakly | (Song et al., 2010; Zhang et al., 2017) |
+| Average regional flow represents individual travel | Ecological fallacy: group-level correlations do not transfer to individuals | (Robinson, 1950) |
+| Mobile phone / trajectory data are usable once anonymized | Trajectories are highly unique; simple de-identification does not stop re-identification | (de Montjoye et al., 2013) |
+| Smaller grids are better | Granularity is the observer's choice; conclusions change with zoning and scale | (Openshaw, 1984; Fotheringham & Wong, 1991; Levin, 1992) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **时空 GNN 的性能比较**（有争议，缺统一基准）：各论文的数据划分与预处理不一致，性能数字不可直接比较
-  (Jin et al., 2024)。模型路线上也有分歧：DCRNN、STGCN 依赖预定义路网图 (Li et al., 2017; Yu et al., 2018)，
-  Graph WaveNet 用自适应邻接矩阵学习隐含依赖，但可解释性有限 (Wu et al., 2019)。
-- **城市理论的定位**：Batty (2013) 的"流与网络"是理论视角，不涉及具体预测模型，案例多来自西方城市；它给
-  方向，不给方法。
-- **区域功能发现**（前沿，初步）：Yuan et al. (2012) 基于单一城市的出租车与 POI 数据；"功能"是聚类与赋名，
-  依赖预设粒度，换城市、换数据源需要重新验证。
-- **可解释性、可扩展性与不确定性**（前沿）：Jin et al. (2024) 把这三项列为 STGNN 的开放挑战。
-- **基础模型 / LLM 做城市预测**：本表未收录直接相关工作，不展开；用 LLM 做地理任务的证据见
-  `geo-llm-reasoning.md`。
+- **Performance comparison of spatiotemporal GNNs** (contested, no unified benchmark): dataset splits and
+  preprocessing differ across papers, so performance numbers cannot be compared directly (Jin et al.,
+  2024). Model approaches also diverge: DCRNN and STGCN rely on a predefined road-network graph (Li et
+  al., 2017; Yu et al., 2018), while Graph WaveNet learns hidden dependencies with an adaptive adjacency
+  matrix but has limited interpretability (Wu et al., 2019).
+- **The standing of urban theory**: Batty (2013)'s "flows and networks" is a theoretical perspective, not
+  about specific prediction models, and its cases mostly come from Western cities; it gives direction, not
+  methods.
+- **Regional function discovery** (frontier, preliminary): Yuan et al. (2012) is based on taxi and POI
+  data from a single city; "function" is clustering plus labeling, depends on a preset granularity, and
+  needs revalidation for a new city or data source.
+- **Interpretability, scalability, and uncertainty** (frontier): Jin et al. (2024) list these three as open
+  challenges for STGNNs.
+- **Foundation models / LLMs for urban prediction**: the reference list has no directly related work, so we
+  do not expand here; for evidence on LLMs doing geographic tasks see `geo-llm-reasoning.md`.
 
-## 引用边界
+## Citation boundaries
 
-- Batty (2013)：理论性专著，不涉及具体预测模型；案例多来自西方城市。
-- Zheng et al. (2014)：框架性综述，不涉及具体预测模型的性能；要点据通识，未核全文。
-- Zheng (2015)：综述止于 2015 年，对深度序列模型覆盖有限；要点据通识，未核全文。
-- Jin et al. (2024)：综述，不提供统一基准；所引性能数字因划分与预处理不一致而不可直接比较。
-- Zhang et al. (2017)：预测的是按区域聚合的流量，不是个体轨迹；依赖大量历史数据，对突发事件和极端情况
-  建模有限。
-- Li et al. (2017)：需要预定义路网图，长期预测精度会衰减，对事件等外生因素建模有限；按 arXiv 版注册，
-  年份写 2017。
-- Yu et al. (2018)：需要给定的图结构；对长时依赖和突发事件的处理有限。
-- Wu et al. (2019)：在北京与加州 PeMS 交通数据评测；学到的邻接矩阵可解释性有限；要点据通识，未核全文。
-- Yuan et al. (2012)：基于北京的出租车与 POI 数据；功能划分依赖预设的区域粒度。
-- Kipf & Welling (2016)：按 arXiv 版注册，年份写 2016；原始模型转导式，不含地理概念。
-- Song et al. (2010)：可预测性是群体统计上限，不等于能准确预测每个人的具体位置；数据为基站级手机记录。
-- Barbosa et al. (2018)：综述；所依据数据多来自手机和 GPS，存在采样与测量偏差。
-- de Montjoye et al. (2013)：基于单一国家的手机数据；"四个点"的结论取决于数据集的时空分辨率。
-- Robinson (1950)：讨论的是相关的量级差异；生态相关本身有其群体层面的意义，问题只在于跨层级推断。
+- Batty (2013): a theoretical monograph, no specific prediction models; cases mostly from Western cities.
+- Zheng et al. (2014): a framework review, no performance of specific prediction models; key points are
+  from general knowledge, full text not checked.
+- Zheng (2015): the review ends in 2015 and covers deep sequence models only partially; key points are
+  from general knowledge, full text not checked.
+- Jin et al. (2024): a review, no unified benchmark; quoted performance numbers cannot be compared
+  directly because splits and preprocessing differ.
+- Zhang et al. (2017): predicts flows aggregated by region, not individual trajectories; depends on large
+  amounts of historical data and models sudden events and extremes only weakly.
+- Li et al. (2017): needs a predefined road-network graph, long-horizon accuracy decays, and exogenous
+  factors such as events are modeled only weakly; registered by arXiv version with the year 2017.
+- Yu et al. (2018): needs a given graph structure; limited handling of long-term dependencies and sudden
+  events.
+- Wu et al. (2019): evaluated on Beijing and California PeMS traffic data; the learned adjacency matrix is
+  only weakly interpretable; key points are from general knowledge, full text not checked.
+- Yuan et al. (2012): based on Beijing taxi and POI data; functional delineation depends on a preset
+  regional granularity.
+- Kipf & Welling (2016): registered by arXiv version with the year 2016; the original model is
+  transductive and contains no geographic concepts.
+- Song et al. (2010): predictability is a population statistical bound, not equivalent to accurately
+  predicting each individual's specific location; the data are base-station-level mobile phone records.
+- Barbosa et al. (2018): a review; the underlying data mostly come from mobile phones and GPS, with
+  sampling and measurement bias.
+- de Montjoye et al. (2013): based on mobile phone data from a single country; the "four points"
+  conclusion depends on the dataset's spatiotemporal resolution.
+- Robinson (1950): discusses differences in the magnitude of correlation; ecological correlations have
+  group-level meaning of their own, and the problem is only cross-level inference.

@@ -1,169 +1,257 @@
-# 应用与实务：落地项目怎么做——选址、多准则、遥感制图与工程常识
+# Applications and practice: How to run a GIS / GeoAI project that holds up—location, multi-criteria, remote sensing mapping, and engineering common sense
 
-回答"一个 GIS / GeoAI 项目从方法选择到交付怎么做才站得住"的问题。用户问设施选址、适宜性评价、
-Google Earth Engine、人口格网、贫困与社会经济制图、街景分析、灾害制图，或 CRS、分辨率、地面真值等
-工程常识时读。空间验证与适用区域在 `spatial-machine-learning.md`；精度评估与误差传播在
-`spatial-statistics-uncertainty.md`；可达性的概念在 `mobility-trajectory.md`。
+Answers the question "how does a GIS / GeoAI project stand up from method choice to delivery?" Read this
+when the user asks about facility location, suitability assessment, Google Earth Engine, population grids,
+poverty and socioeconomic mapping, street-view analysis, disaster mapping, or engineering common sense
+such as CRS, resolution, and ground truth. Spatial validation and area of applicability are in
+`spatial-machine-learning.md`; accuracy assessment and error propagation are in
+`spatial-statistics-uncertainty.md`; the concept of accessibility is in `mobility-trajectory.md`.
 
-## 核心观点
+## Core views
 
-1. **选址问题先定目标，再定模型：中位、中心、覆盖是三个不同的目标，没有脱离目标函数的"最优位置"。**
-   Owen & Daskin (1998) 的综述按目标把设施选址模型分为中位（最小化总 / 平均距离）、中心（最小化最大
-   距离）和覆盖问题，再按容量、动态 / 随机 / 竞争环境分类，并讨论精确算法、启发式与实际问题的差距。
-   Hakimi (1964) 证明中位与中心问题的最优解总在网络节点上，把连续选址化为离散组合问题。推论：写清
-   目标函数与约束（需求在哪、距离怎么量、有无容量），"最优"才有意义。证据强度：运筹学共识（在模型
-   假设之内）。
+1. **For location problems, set the objective before the model: median, center, and coverage are three
+   different objectives, and there is no "optimal location" apart from the objective function.** Owen &
+   Daskin (1998)'s review groups facility location models by objective into median (minimize total / average
+   distance), center (minimize maximum distance), and covering problems, then classifies them by capacity,
+   dynamic / stochastic / competitive settings, and discusses the gap between exact algorithms, heuristics,
+   and practical problems. Hakimi (1964) proved that the optimal solutions of the median and center problems
+   always lie on network nodes, turning continuous location into a discrete combinatorial problem.
+   Implication: state the objective function and constraints clearly (where demand is, how distance is
+   measured, whether there is capacity), and "optimal" becomes meaningful. Strength of evidence:
+   operations-research consensus (within the model's assumptions).
 
-2. **资源不足以覆盖所有人时，用最大覆盖，不要用集合覆盖；覆盖半径是政策选择，不是技术参数。**
-   Toregas et al. (1971) 把应急设施选址写成等成本的集合覆盖：每个需求点须在规定时间 / 距离内被设施
-   覆盖，目标是设施数最少；线性规划求解，分数解用割约束处理，证明运筹学能直接支撑公共服务设施规划。
-   Church & ReVelle (1974) 的最大覆盖选址问题（maximal covering location problem, MCLP）把目标换成：
-   设施数（预算）给定，选位置使规定距离内被覆盖的需求最大——资源不够时这比集合覆盖更现实，成为医疗、
-   应急与公共服务选址的标准工具。边界：需求集中于点上、服务距离固定、无容量；MCLP 只计"被覆盖"，
-   忽略覆盖内的服务质量差异；覆盖标准是政策选择，模型不替你定。
+2. **When resources cannot cover everyone, use maximal covering, not set covering; the coverage radius is a
+   policy choice, not a technical parameter.** Toregas et al. (1971) formulated emergency facility location
+   as a set covering problem with equal costs: every demand point must be covered by a facility within a
+   specified time / distance, and the objective is the minimum number of facilities; they solved it by
+   linear programming, handled fractional solutions with cutting constraints, and showed that operations
+   research can directly support public facility planning. Church & ReVelle (1974)'s maximal covering
+   location problem (MCLP) changes the objective: given the number of facilities (budget), choose locations
+   that maximize the demand covered within a specified distance—when resources are insufficient this is
+   more realistic than set covering, and it became a standard tool for health care, emergency, and public
+   service location. Boundaries: demand is concentrated at points, service distance is fixed, and there is
+   no capacity; MCLP counts only "covered" and ignores differences in service quality within coverage; the
+   coverage standard is a policy choice the model does not make for you.
 
-3. **多准则决策把价值判断藏进权重和叠加规则里；没有"正确"的适宜性地图，只有一组权重的地图。**
-   Malczewski (2006) 综述 GIS 与多准则决策分析（MCDA）的结合：栅格 / 矢量图层转成准则，经过标准化、
-   加权（如层次分析法）、按叠加规则（加权线性叠加、有序加权平均、优势关系）合成适宜性地图，广泛用于
-   土地适宜性、选址与规划；方法选择与权重设定带有主观性，没有"正确"的权重和规则，必须做敏感性分析。
-   推论：报告写清权重从哪来（专家、参与式、文献）、叠加规则是什么、权重变时图怎么变——把适宜性图当
-   客观结论是误用。
+3. **Multi-criteria decision making hides value judgments in weights and combination rules; there is no
+   "correct" suitability map, only a map for a given set of weights.** Malczewski (2006) reviews the
+   combination of GIS and multi-criteria decision analysis (MCDA): raster / vector layers are turned into
+   criteria, standardized, weighted (e.g., by the analytic hierarchy process), and combined into
+   suitability maps by combination rules (weighted linear combination, ordered weighted averaging,
+   outranking relations), widely used in land suitability, site selection, and planning; method choice and
+   weight setting involve subjectivity—there are no "correct" weights and rules, so sensitivity analysis is
+   mandatory. Implication: the report should state where the weights come from (experts, participatory
+   process, literature), what the combination rule is, and how the map changes when weights change—treating
+   a suitability map as an objective conclusion is misuse.
 
-4. **人口格网与贫困制图产出的是带不确定性的估计，不是计数；卫星 + 机器学习的价值在补充稀缺的地面数据，
-   不在替代它。** Stevens et al. (2015) 用随机森林把普查单元总人口拆到约 100 米网格：普查单元作训练
-   样本，用夜间灯光、土地覆盖、建筑物等协变量估计像元相对权重，再按普查总数约束分配，留出检验优于
-   面积加权和城市生长模型，是 WorldPop 全球人口格网的基础方法。Jean et al. (2016) 用白天高分辨率影像
-   加少量调查数据预测消费与资产：夜间灯光作中间标签训练卷积神经网络，再用调查数据回归并跨国迁移，
-   在非洲五国的解释力远高于单独用夜间灯光。Burke et al. (2021) 综述：卫星指标低成本、可复现、全球
-   覆盖，但测量误差、标签稀缺、跨地区泛化与公平性仍是挑战，许多应用仍在研究阶段。边界：Jean et al.
-   预测的是调查年份的消费 / 财富指标，不是 GDP，也不是因果。
+4. **Population grids and poverty mapping produce estimates with uncertainty, not counts; the value of
+   satellites plus machine learning is to supplement scarce ground data, not to replace it.** Stevens et al.
+   (2015) used a random forest to disaggregate census-unit totals to roughly a 100 m grid: census units
+   serve as training samples, covariates such as night lights, land cover, and buildings estimate pixel
+   relative weights, which are then distributed subject to the census totals; held-out validation
+   outperformed area weighting and urban growth models, and this is the basis of the WorldPop global
+   population grid. Jean et al. (2016) used daytime high-resolution imagery plus a small amount of survey
+   data to predict consumption and assets: night lights served as intermediate labels to train a
+   convolutional neural network, which was then regressed on survey data and transferred across countries,
+   explaining far more than night lights alone in five African countries. Burke et al. (2021) review:
+   satellite indicators are low-cost, reproducible, and globally available, but measurement error, scarce
+   labels, cross-region generalization, and fairness remain challenges, and many applications are still in
+   the research stage. Boundaries: Jean et al. predict consumption / wealth indicators for the survey year,
+   not GDP, and not causally.
 
-5. **街景分析把"物理环境"变成可计算的代理变量，但它衡量的是外观与关联，不是因果，也不能推到个体。**
-   Gebru et al. (2017) 用深度学习从 5000 万张 Google 街景图像中检测汽车（车型、年份、品牌），再按汽车
-   分布与居民特征的关联推断社区社会经济属性（收入、种族、教育、投票模式）：例如城市轿车多于皮卡，
-   该市下次大选投票给民主党的概率约 88%。边界：美国城市的关联模式，不一定适用于其他国家与时期；
-   属生态相关，不能推到个体。Naik et al. (2017) 用计算机视觉按外观质量给街景打分，量化美国五城社区
-   物理环境随时间的变化：教育水平与人口密度能预测改善，初始外观好的社区改善更多（临界点理论），靠
-   市中心和宜人社区的改善更多（入侵理论）。边界：美国城市、特定时间窗；外观打分不等于真实投资与居住质量。
+5. **Street-view analysis turns the "physical environment" into computable proxies, but it measures
+   appearance and association, not causation, and cannot be pushed down to individuals.** Gebru et al.
+   (2017) used deep learning to detect cars (model, year, make) in 50 million Google Street View images,
+   then inferred neighborhood socioeconomic attributes (income, race, education, voting patterns) from the
+   association between car distribution and resident characteristics: for example, a city with more sedans
+   than pickup trucks votes Democratic in the next election with about 88% probability. Boundaries:
+   association patterns from US cities, not necessarily valid in other countries and periods; it is an
+   ecological correlation and cannot be pushed down to individuals. Naik et al. (2017) used computer vision
+   to score street-view appearance quality and quantified change over time in neighborhood physical
+   environment across five US cities: education level and population density predict improvement,
+   neighborhoods with better initial appearance improve more (tipping-point theory), and neighborhoods near
+   downtown and pleasant neighborhoods improve more (invasion theory). Boundaries: US cities, a specific
+   time window; appearance scores are not the same as real investment and living quality.
 
-6. **行星尺度分析已经可行，代价是可复现性和平台依赖成了新的工程问题。** Gorelick et al. (2017) 介绍的
-   Google Earth Engine 把数 PB 的公开卫星影像与地理数据集和谷歌的并行计算能力结合，通过 JavaScript /
-   Python 接口即可在浏览器里做全球尺度的时空分析（森林变化、地表水动态、作物分类），大幅降低行星
-   尺度分析的门槛。边界：平台论文，不涉及具体模型方法；依赖商业云平台与数据授权，长期可复现性要注意。
-   做法：影像集合、数据版本、脚本、运行日期和参数都当作结果的一部分记录；API 与数据目录会变，没有
-   可重跑脚本的全球产品很难复现。
+6. **Planetary-scale analysis is now feasible, at the cost of reproducibility and platform dependence
+   becoming new engineering problems.** Google Earth Engine, introduced by Gorelick et al. (2017),
+   combines petabytes of public satellite imagery and geospatial datasets with Google's parallel computing
+   capacity; through JavaScript / Python interfaces one can do global-scale spatiotemporal analysis (forest
+   change, surface water dynamics, crop classification) in a browser, greatly lowering the barrier to
+   planetary-scale analysis. Boundaries: a platform paper that does not cover specific model methods; it
+   depends on a commercial cloud platform and data licensing, so long-term reproducibility needs attention.
+   Practice: record image collections, data versions, scripts, run dates, and parameters as part of the
+   result; APIs and data catalogs change, and global products without rerunnable scripts are hard to
+   reproduce.
 
-7. **工程常识决定结果能不能信：CRS、分辨率、地面真值每一样都会改写结论。** 坐标系：面积、距离、缓冲
-   在等积 / 等距投影或测地线上算，Web Mercator 上量面积会系统性失真【经验】；跨源叠加先统一基准并
-   记录 EPSG 代码【经验】。分辨率与尺度：观察尺度决定看到的格局，没有唯一"正确"的尺度 (Levin, 1992)；
-   尺度的多重含义（制图比例、粒度、范围、分辨率）都要写明 (Goodchild, 2011)；换分区或换粒度结论会变
-   (Openshaw, 1984; Fotheringham & Wong, 1991)，群体相关不能推到个体 (Robinson, 1950)。地面真值：
-   参考数据要概率抽样、时空一致、类别定义一致，精度按面积加权并给置信区间 (Olofsson et al., 2014;
-   Stehman & Foody, 2019; Congalton, 1991)；输入误差经空间运算传到输出 (Heuvelink, 1998)。
+7. **Engineering common sense decides whether results can be trusted: CRS, resolution, and ground truth
+   each rewrite the conclusion.** Coordinate systems: compute area, distance, and buffers in equal-area /
+   equidistant projections or on the ellipsoid; measuring area in Web Mercator is systematically distorted
+   [Experience]; before overlaying across sources, align datums and record EPSG codes [Experience].
+   Resolution and scale: the observation scale determines the pattern you see, and there is no single
+   "correct" scale (Levin, 1992); the multiple meanings of scale (map scale, grain, extent, resolution)
+   should all be stated (Goodchild, 2011); conclusions change with zoning or grain (Openshaw, 1984;
+   Fotheringham & Wong, 1991), and group-level correlations cannot be pushed down to individuals (Robinson,
+   1950). Ground truth: reference data must be probability-sampled, spatiotemporally consistent, and
+   consistent in class definitions; accuracy should be area-weighted with confidence intervals (Olofsson
+   et al., 2014; Stehman & Foody, 2019; Congalton, 1991); input error propagates to output through spatial
+   operations (Heuvelink, 1998).
 
-8. **灾害制图是"时效 vs 可验证"的权衡：应急时用现成模型和公开影像快速出图，事后必须补概率抽样的精度
-   评估；没有误差估计的快速产品只是参考图。** 灾情窗口短、现场参考数据难拿，快速制图依赖公开影像与
-   云平台上的现成分割模型 (Gorelick et al., 2017; Jakubik et al., 2023)；决策风险高的场景恰恰要求严格
-   精度评估 (Rolf et al., 2024; Stehman & Foody, 2019)。推论：快速产品同时报告时效（用了哪天的影像）、
-   模型与训练区域、已知失效情形；灾后评估按概率抽样重做混淆矩阵 (Olofsson et al., 2014)【经验】。
+8. **Disaster mapping is a trade-off between timeliness and verifiability: during an emergency, use
+   off-the-shelf models and open imagery to produce maps quickly, but afterward you must add
+   probability-sampled accuracy assessment; a quick product without an error estimate is only a reference
+   map.** The disaster window is short and field reference data are hard to obtain, so rapid mapping relies
+   on open imagery and off-the-shelf segmentation models on cloud platforms (Gorelick et al., 2017;
+   Jakubik et al., 2023); scenarios with high decision risk are precisely those that demand rigorous
+   accuracy assessment (Rolf et al., 2024; Stehman & Foody, 2019). Implication: a rapid product should
+   report timeliness (which day's imagery it used), the model and training region, and known failure cases;
+   post-disaster assessment redoes the confusion matrix by probability sampling (Olofsson et al., 2014)
+   [Experience].
 
-9. **产品上线前按"空间预测"的规矩过一遍：空间验证、适用区域、泄漏检查，一个都不能少。** 随机交叉验证
-   会被空间自相关推高 (Roberts et al., 2017; Ploton et al., 2020)；报告模型可靠适用的区域
-   (Meyer & Pebesma, 2021)，全球产品要追问训练数据的地理分布与验证方式 (Meyer & Pebesma, 2022)；
-   先划分后预处理，防止泄漏 (Kapoor & Narayanan, 2023)；地图精度用概率抽样的参考数据估计，别拿空间
-   交叉验证的分数当地图精度 (Wadoux et al., 2021)。
+9. **Before a product ships, run it through the rules of spatial prediction: spatial validation, area of
+   applicability, and leakage checks—none can be skipped.** Random cross-validation is inflated by spatial
+   autocorrelation (Roberts et al., 2017; Ploton et al., 2020); report the area where the model is reliably
+   applicable (Meyer & Pebesma, 2021), and for global products question the geographic distribution of
+   training data and the validation scheme (Meyer & Pebesma, 2022); split before preprocessing to prevent
+   leakage (Kapoor & Narayanan, 2023); estimate map accuracy from probability-sampled reference data, and
+   do not use a spatial cross-validation score as map accuracy (Wadoux et al., 2021).
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户要做设施选址**
-- 先写目标句：最小化总距离（中位）、最小化最大距离（中心）、还是在阈值内覆盖尽可能多的需求（覆盖）(Owen & Daskin, 1998)。
-- 每个需求点都要覆盖、设施数最少 → 集合覆盖 (Toregas et al., 1971)；预算有限、覆盖尽可能多 → MCLP (Church & ReVelle, 1974)。
-- 覆盖阈值（时间 / 距离）做敏感性，画"设施数 vs 覆盖率"曲线给决策者选【经验】；标准由决策者定 (Toregas et al., 1971)。
-- 用网络距离 / 出行时间，不用欧氏距离；出行时间不确定就做情景分析【经验】；候选点先核验可用性。
-- 需求面数据有聚合误差 (Openshaw, 1984)；用手机数据推需求前先谈隐私 (de Montjoye et al., 2013)。
+**The user wants to do facility location**
+- Write the objective sentence first: minimize total distance (median), minimize maximum distance
+  (center), or cover as much demand as possible within a threshold (coverage) (Owen & Daskin, 1998).
+- Every demand point must be covered, minimum number of facilities → set covering (Toregas et al., 1971);
+  limited budget, cover as much as possible → MCLP (Church & ReVelle, 1974).
+- Run sensitivity on the coverage threshold (time / distance), and draw a "number of facilities vs.
+  coverage rate" curve for decision makers to choose [Experience]; the standard is set by decision makers
+  (Toregas et al., 1971).
+- Use network distance / travel time, not Euclidean distance; if travel time is uncertain, do scenario
+  analysis [Experience]; verify candidate sites' availability first.
+- Demand-surface data carry aggregation error (Openshaw, 1984); before using mobile phone data to infer
+  demand, discuss privacy first (de Montjoye et al., 2013).
 
-**用户要做适宜性评价 / 多准则选址**
-- 四步：准则 → 标准化 → 权重 → 叠加规则 (Malczewski, 2006)；权重来源写清楚（专家、层次分析法、参与式）。
-- 不同叠加规则对"差项能否被好项补偿"的处理不同 (Malczewski, 2006)；做权重敏感性分析，把各准则图层的误差
-  传到评价结果里看 (Heuvelink, 1998)。
-- 交付时附上"权重变了图会怎么变"和"哪些格子对权重最敏感"【经验】；把结果当假设清单去验证，不当定论。
+**The user wants to do suitability assessment / multi-criteria site selection**
+- Four steps: criteria → standardization → weights → combination rule (Malczewski, 2006); state clearly
+  where weights come from (experts, AHP, participatory process).
+- Different combination rules treat "whether a bad criterion can be compensated by a good one" differently
+  (Malczewski, 2006); run weight sensitivity analysis and propagate the error of each criterion layer into
+  the evaluation result (Heuvelink, 1998).
+- Deliver "how the map changes if the weights change" and "which cells are most sensitive to the weights"
+  alongside [Experience]; treat the result as a list of hypotheses to test, not a verdict.
 
-**用户要用卫星影像做人口 / 贫困 / 可持续发展指标**
-- 有普查总数 → 约束分配：随机森林估计像元权重、再约束到普查总数 (Stevens et al., 2015)。
-- 有少量调查数据 → 迁移：夜间灯光做中间标签预训练 CNN 特征，再用调查数据回归 (Jean et al., 2016)。
-- 输出写成估计并报不确定性（留出检验、置信区间），不要写成计数 (Stevens et al., 2015; Olofsson et al., 2014)。
-- 跨国家 / 跨地区必须重新验证：关联不自动迁移 (Burke et al., 2021; Jean et al., 2016)；低成本、全球覆盖是
-  卖点，测量误差、标签稀缺、泛化与公平性是代价 (Burke et al., 2021)。
+**The user wants to use satellite imagery for population / poverty / SDG indicators**
+- Census totals available → constrained allocation: a random forest estimates pixel weights, then
+  constrains them to census totals (Stevens et al., 2015).
+- A small amount of survey data available → transfer: night lights as intermediate labels to pretrain CNN
+  features, then regress on survey data (Jean et al., 2016).
+- Write the output as an estimate and report uncertainty (held-out validation, confidence intervals), not
+  as a count (Stevens et al., 2015; Olofsson et al., 2014).
+- Across countries / regions, revalidate: associations do not transfer automatically (Burke et al., 2021;
+  Jean et al., 2016); low cost and global coverage are the selling points, while measurement error, scarce
+  labels, generalization, and fairness are the costs (Burke et al., 2021).
 
-**用户要做街景分析**
-- 先查覆盖与时间：街景图像的城市覆盖、拍摄年份、人脸 / 车牌模糊处理因地区而异【经验】。
-- 模型从 ImageNet 预训练的骨干网络起步 (Deng et al., 2009)；报告跨城市泛化，把输出当代理变量并附效度证据：
-  汽车分布推社区属性 (Gebru et al., 2017)、外观打分推社区变化 (Naik et al., 2017) 都只在美国城市验证过。
-- 不能从社区层面推到个人（生态相关）(Gebru et al., 2017)；关注街景中人与车的隐私 (Keßler & McKenzie, 2018)。
+**The user wants to do street-view analysis**
+- Check coverage and timing first: city coverage of street-view imagery, capture year, and face /
+  license-plate blurring vary by region [Experience].
+- Start from an ImageNet-pretrained backbone (Deng et al., 2009); report cross-city generalization, treat
+  outputs as proxies, and attach validity evidence: car distributions inferring neighborhood attributes
+  (Gebru et al., 2017) and appearance scores inferring neighborhood change (Naik et al., 2017) have been
+  validated only in US cities.
+- Do not push from the neighborhood level down to individuals (ecological correlation) (Gebru et al.,
+  2017); mind the privacy of people and cars in street view (Keßler & McKenzie, 2018).
 
-**用户要用 GEE / 云平台做全球分析**
-- GEE 适合行星尺度的时空分析 (Gorelick et al., 2017)；先估算计算量与导出策略【经验】；固定影像集合与
-  数据版本，保存脚本和运行日期 (Gorelick et al., 2017)。
-- 分类产品的精度评估另做：概率抽样、面积加权、置信区间 (Olofsson et al., 2014; Stehman & Foody, 2019)；
-  不要用随机交叉验证的分数当图幅精度 (Wadoux et al., 2021)。
-- 灾害应急图：记录影像日期与时效，标注精度与已知失效情形 (Stehman & Foody, 2019; Rolf et al., 2024)。
+**The user wants to do global analysis with GEE / cloud platforms**
+- GEE suits planetary-scale spatiotemporal analysis (Gorelick et al., 2017); estimate compute and export
+  strategy first [Experience]; pin the image collection and data version, and save scripts and run dates
+  (Gorelick et al., 2017).
+- Assess the accuracy of classification products separately: probability sampling, area weighting,
+  confidence intervals (Olofsson et al., 2014; Stehman & Foody, 2019); do not use a random
+  cross-validation score as map accuracy (Wadoux et al., 2021).
+- Disaster emergency maps: record image date and timeliness, and annotate accuracy and known failure cases
+  (Stehman & Foody, 2019; Rolf et al., 2024).
 
-**用户问 CRS、分辨率、地面真值等工程常识**
-- CRS：先确认是地理坐标还是投影坐标；面积 / 距离 / 缓冲在等积或等距投影下做，或直接测地线计算；记录
-  EPSG 代码与基准【经验】。
-- 分辨率：重采样不增加信息；分类图用最近邻，连续场用双线性 / 三次卷积；混合像元与空间自相关要在精度
-  评估里处理 (Stehman & Foody, 2019)；粒度与现象的过程尺度匹配 (Levin, 1992; Goodchild, 2011)。
-- 地面真值：参考数据要概率抽样、时空一致、类别定义一致、独立于制图数据 (Olofsson et al., 2014;
-  Stehman & Foody, 2019)；误差矩阵的早期规范 (Congalton, 1991)。
-- 口径：行政边界、统计年份、类别体系对不齐是常态，交付前逐项对齐并写明数据年份【经验】。
+**The user asks about engineering common sense such as CRS, resolution, ground truth**
+- CRS: first confirm geographic vs. projected coordinates; compute area / distance / buffers in an
+  equal-area or equidistant projection, or directly on the ellipsoid; record the EPSG code and datum
+  [Experience].
+- Resolution: resampling adds no information; use nearest neighbor for categorical maps and bilinear /
+  cubic convolution for continuous fields; handle mixed pixels and spatial autocorrelation in accuracy
+  assessment (Stehman & Foody, 2019); match grain to the process scale of the phenomenon (Levin, 1992;
+  Goodchild, 2011).
+- Ground truth: reference data must be probability-sampled, spatiotemporally consistent, consistent in
+  class definitions, and independent of the mapping data (Olofsson et al., 2014; Stehman & Foody, 2019);
+  early norms for the error matrix (Congalton, 1991).
+- Definitional alignment: administrative boundaries, statistical years, and classification systems often
+  fail to line up; align them item by item before delivery and state the data year [Experience].
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 选址就是找一个"最优中心点" | 中位、中心、覆盖是三个目标，最优解随目标变 | (Hakimi, 1964; Owen & Daskin, 1998) |
-| 覆盖半径是算出来的技术参数 | 覆盖标准是政策选择，模型不替你定 | (Toregas et al., 1971; Church & ReVelle, 1974) |
-| 一个覆盖模型就够用 | 集合覆盖（全部覆盖、设施最少）与 MCLP（预算给定、覆盖最多）回答不同问题 | (Toregas et al., 1971; Church & ReVelle, 1974) |
-| 适宜性地图是客观结论 | 权重与叠加规则是主观选择，没有唯一正确的图 | (Malczewski, 2006) |
-| 人口格网就是人口计数 | 是带不确定性的估计；受普查质量与协变量分辨率限制 | (Stevens et al., 2015) |
-| 卫星影像预测的是 GDP | 预测的是调查年份的家庭消费 / 财富指标；不是 GDP，也不是因果 | (Jean et al., 2016) |
-| 街景 AI 读出的就是社区质量 | 是外观与关联的代理变量；生态相关不能推到个体 | (Gebru et al., 2017; Naik et al., 2017) |
-| 云平台算的全球产品可以直接用 | 依赖数据版本与平台；精度要另行概率抽样评估 | (Gorelick et al., 2017; Olofsson et al., 2014) |
-| 分辨率越高越好 | 观察尺度决定看到什么；换粒度结论会变 | (Levin, 1992; Openshaw, 1984) |
-| 地面真值就是"真的" | 参考数据有抽样误差与时空不一致；评估有规范 | (Olofsson et al., 2014; Stehman & Foody, 2019) |
-| 换个投影只是换底图 | 面积 / 距离在 Web Mercator 上失真；统计要在合适投影下做 | 【经验】 |
-| 全球模型可以直接搬到本地 | 跨地区泛化要重新验证；关联不迁移 | (Burke et al., 2021; Jean et al., 2016) |
+| Location is finding one "optimal center point" | Median, center, and coverage are three objectives; the optimum changes with the objective | (Hakimi, 1964; Owen & Daskin, 1998) |
+| The coverage radius is a computed technical parameter | The coverage standard is a policy choice; the model does not set it for you | (Toregas et al., 1971; Church & ReVelle, 1974) |
+| One covering model is enough | Set covering (cover all, minimize facilities) and MCLP (given budget, maximize coverage) answer different questions | (Toregas et al., 1971; Church & ReVelle, 1974) |
+| A suitability map is an objective conclusion | Weights and combination rules are subjective choices; there is no single correct map | (Malczewski, 2006) |
+| A population grid is a population count | It is an estimate with uncertainty, limited by census quality and covariate resolution | (Stevens et al., 2015) |
+| Satellite imagery predicts GDP | It predicts household consumption / wealth indicators for the survey year; not GDP, and not causal | (Jean et al., 2016) |
+| What street-view AI reads out is neighborhood quality | It is a proxy for appearance and association; ecological correlations do not push down to individuals | (Gebru et al., 2017; Naik et al., 2017) |
+| Global products computed on cloud platforms can be used directly | They depend on data versions and the platform; accuracy needs separate probability-sampled assessment | (Gorelick et al., 2017; Olofsson et al., 2014) |
+| Higher resolution is better | Observation scale determines what you see; conclusions change with grain | (Levin, 1992; Openshaw, 1984) |
+| Ground truth is "the truth" | Reference data have sampling error and spatiotemporal inconsistency; assessment has norms | (Olofsson et al., 2014; Stehman & Foody, 2019) |
+| Changing the projection just changes the basemap | Area / distance are distorted in Web Mercator; statistics should be computed in a suitable projection | [Experience] |
+| Global models can be moved straight to local use | Cross-region generalization must be revalidated; associations do not transfer | (Burke et al., 2021; Jean et al., 2016) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **选址模型的现实性**：经典模型假设需求与路径确定、服务距离固定、无容量 (Hakimi, 1964; Toregas et al., 1971;
-  Church & ReVelle, 1974)；随机需求、竞争、容量与动态选址在 Owen & Daskin (1998) 的综述里有分类，但
-  1998 年之后基于大数据 / 机器学习的选址不在文献表内。报"最优"之前先说清模型假设。
-- **MCDA 的权重主观性**：没有"正确"权重 (Malczewski, 2006)。结构化方法（层次分析法等）让权重可追溯，
-  参与式过程让利益相关者定权重——文献表只给综述，没有裁决；共同底线是敏感性分析。
-- **卫星 + ML 的减贫与可持续发展指标**（前沿）：前景明确（低成本、可复现、全球覆盖），但 Burke et al. (2021)
-  明说许多应用仍在研究阶段、距政策使用还有距离；测量误差、标签稀缺、跨地区泛化与公平性未解。
-- **街景推断的社会经济属性**：美国城市的关联能否迁移到其他国家与时期，文献表没有答案 (Gebru et al., 2017;
-  Naik et al., 2017)；把外观打分当"社区质量"是价值判断叠加测量误差。
-- **灾害制图**：快速制图与严格精度评估之间的张力 (Rolf et al., 2024; Stehman & Foody, 2019)；基础模型在
-  洪水、火烧迹地分割等任务上有初步结果 (Jakubik et al., 2023)，应急场景下的可靠性证据仍初步。
-- **云平台与可复现性**：GEE 降低了门槛 (Gorelick et al., 2017)，也带来平台依赖与数据授权问题；这更多是
-  工程与制度问题，文献只能提示风险，不能给出定论。
+- **Realism of location models**: classic models assume deterministic demand and routes, fixed service
+  distance, and no capacity (Hakimi, 1964; Toregas et al., 1971; Church & ReVelle, 1974); stochastic
+  demand, competition, capacity, and dynamic location are classified in Owen & Daskin (1998)'s review, but
+  big-data / machine-learning location after 1998 is not in the reference list. State the model assumptions
+  before claiming "optimal".
+- **Weight subjectivity in MCDA**: there are no "correct" weights (Malczewski, 2006). Structured methods
+  (AHP and others) make weights traceable, and participatory processes let stakeholders set them—the
+  reference list gives only reviews and no verdict; the shared bottom line is sensitivity analysis.
+- **Satellites + ML for poverty reduction and SDG indicators** (frontier): the prospects are clear (low
+  cost, reproducible, global coverage), but Burke et al. (2021) say plainly that many applications are
+  still in the research stage and some distance from policy use; measurement error, scarce labels,
+  cross-region generalization, and fairness remain unresolved.
+- **Socioeconomic attributes inferred from street view**: whether associations found in US cities transfer
+  to other countries and periods, the reference list has no answer (Gebru et al., 2017; Naik et al.,
+  2017); treating appearance scores as "neighborhood quality" stacks value judgments on measurement error.
+- **Disaster mapping**: the tension between rapid mapping and rigorous accuracy assessment (Rolf et al.,
+  2024; Stehman & Foody, 2019); foundation models show preliminary results on tasks such as flood and
+  burned-area segmentation (Jakubik et al., 2023), but evidence on reliability in emergency settings is
+  still preliminary.
+- **Cloud platforms and reproducibility**: GEE lowers the barrier (Gorelick et al., 2017) but also brings
+  platform dependence and data licensing issues; this is more an engineering and institutional problem,
+  and the literature can only flag the risk, not settle it.
 
-## 引用边界
+## Citation boundaries
 
-- Hakimi (1964)：需求与路径确定、网络已知；不含容量与随机需求。要点据通识，未核全文。
-- Toregas et al. (1971)、Church & ReVelle (1974)：覆盖半径 / 服务距离固定、需求点与候选点已知、出行时间
-  确定；无容量、排队与随机需求；只计"被覆盖"、忽略服务质量差异；覆盖标准本身是政策选择。
-- Owen & Daskin (1998)：1998 年的综述，不含此后的 ML / 大数据选址。要点据通识，未核全文。
-- Malczewski (2006)：综述；没有"正确"权重与决策规则，结果必须做敏感性分析。
-- Stevens et al. (2015)：输出是带不确定性的估计，不能当计数；精度受普查数据与协变量分辨率限制。
-- Jean et al. (2016)：预测的是调查年份的消费 / 财富指标，不是 GDP；受调查样本与影像分辨率限制；不是因果。
-- Burke et al. (2021)：综述 / 展望；许多应用仍处于研究阶段，距离政策使用还有距离。
-- Gebru et al. (2017)：反映美国城市的关联模式；生态相关，不能推到个体。
-- Naik et al. (2017)：基于美国五城与特定时间窗；外观打分与真实投资、居住质量不完全一致。
-- Deng et al. (2009)：数据库论文；内容是日常照片，不是遥感影像，类别分布与地理偏差不适用于遥感。
-- Gorelick et al. (2017)：平台论文，不涉及具体模型方法；依赖商业云平台与数据授权，长期可复现性需注意。
-- 其余跨文件引用见各自主题文件：空间验证 (Roberts et al., 2017; Meyer & Pebesma, 2021, 2022)；精度评估
-  (Olofsson et al., 2014; Stehman & Foody, 2019)；尺度与 MAUP (Openshaw, 1984; Fotheringham & Wong, 1991)；
-  误差传播 (Heuvelink, 1998)。
+- Hakimi (1964): deterministic demand and routes, known network; no capacity or stochastic demand. Key
+  points are from general knowledge, full text not checked.
+- Toregas et al. (1971), Church & ReVelle (1974): coverage radius / service distance fixed, demand points
+  and candidate sites known, travel time deterministic; no capacity, queues, or stochastic demand; counts
+  only "covered" and ignores service quality differences; the coverage standard itself is a policy choice.
+- Owen & Daskin (1998): a 1998 review; does not cover later ML / big-data location. Key points are from
+  general knowledge, full text not checked.
+- Malczewski (2006): a review; no "correct" weights or decision rules, so results must undergo sensitivity
+  analysis.
+- Stevens et al. (2015): the output is an estimate with uncertainty and cannot be treated as a count;
+  accuracy is limited by census data and covariate resolution.
+- Jean et al. (2016): predicts consumption / wealth indicators for the survey year, not GDP; limited by
+  survey samples and imagery resolution; not causal.
+- Burke et al. (2021): review / outlook; many applications are still in the research stage and some
+  distance from policy use.
+- Gebru et al. (2017): reflects association patterns in US cities; ecological correlation, cannot be pushed
+  down to individuals.
+- Naik et al. (2017): based on five US cities and a specific time window; appearance scores do not fully
+  match real investment and living quality.
+- Deng et al. (2009): a database paper; the content is everyday photos, not remote sensing imagery, and its
+  class distribution and geographic bias do not apply to remote sensing.
+- Gorelick et al. (2017): a platform paper that does not cover specific model methods; depends on a
+  commercial cloud platform and data licensing, so long-term reproducibility needs attention.
+- For other cross-file citations, see the respective topic files: spatial validation (Roberts et al., 2017;
+  Meyer & Pebesma, 2021, 2022); accuracy assessment (Olofsson et al., 2014; Stehman & Foody, 2019); scale
+  and MAUP (Openshaw, 1984; Fotheringham & Wong, 1991); error propagation (Heuvelink, 1998).

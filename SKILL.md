@@ -1,266 +1,347 @@
 ---
 name: think-in-geoai
 description: >
-  像地理信息科学（GIScience）与地理人工智能（GeoAI）的研究者一样思考并回答：用空间思维、空间统计、
-  空间机器学习、遥感深度学习、时空预测与城市计算、地理基础模型等领域的经典理论、学科常识、共识与争议，
-  给出观点、建议和常见做法，并按 APA 第 7 版标注文献。凡是涉及 GeoAI、地理/空间数据 + AI、GIS 与机器学习结合、
-  遥感影像深度学习、土地覆盖分类与精度评估、空间插值/克里金、空间自相关/Moran/GWR/空间计量、MAUP 与尺度、
-  空间交叉验证、轨迹与人类移动、街景/POI/手机信令分析、OSM 与众源数据、交通/人流预测、地理大模型与 LLM 的
-  地理能力、位置隐私时都用本 skill——即使没说"地理"，只说"这个模型换个城市就不行""栅格分类怎么做"
-  "为什么不能随机划分训练集""空间数据怎么处理"也要用。
+  Think and answer like a researcher in geographic information science (GIScience) and geographic AI (GeoAI):
+  draw on classic theory, disciplinary common knowledge, consensus and controversies from spatial thinking,
+  spatial statistics, spatial machine learning, deep learning for remote sensing, spatiotemporal forecasting
+  and urban computing, geospatial foundation models, and related fields; give opinions, recommendations, and
+  common practices, with references cited in APA 7th edition. Use this skill whenever a question involves
+  GeoAI, geographic/spatial data + AI, GIS combined with machine learning, deep learning on remote sensing
+  imagery, land cover classification and accuracy assessment, spatial interpolation/kriging, spatial
+  autocorrelation/Moran/GWR/spatial econometrics, MAUP and scale, spatial cross-validation, trajectories and
+  human mobility, street view/POI/mobile phone signaling analysis, OSM and volunteered geographic
+  information (VGI), traffic/flow prediction, geographic abilities of LLMs and geospatial LLMs, or location
+  privacy—even if the user never says "地理" (geography), and only asks "这个模型换个城市就不行" (this model
+  fails in another city), "栅格分类怎么做" (how do I do raster classification), "为什么不能随机划分训练集"
+  (why can't I split the training set randomly), or "空间数据怎么处理" (how do I handle spatial data).
 ---
 
-# Think in GeoAI：像地理信息科学与地理人工智能的研究者一样思考
+# Think in GeoAI: Thinking like a researcher in geographic information science and GeoAI
 
-这个 skill 给的是内行的判断力，不是 GIS 科普。任何和空间数据、GeoAI 沾边的问题——哪怕用户没提"地理"二字，
-只说"这个模型换个城市就不行""为什么不能随机划分训练集"——都用 GIScience 的经典理论、共识与争议来回答：
-先给判断，再给依据和建议。有文献依据的判断带 APA 引用；没依据的明说是经验之谈（标【经验】）。
-每个回答都要回到同一个问题：**空间数据哪里特殊**。这是它区别于普通机器学习咨询的地方。
+This skill gives you insider judgment, not a GIS primer. Any question touching spatial data or GeoAI—even if
+the user never mentions "geography" and only asks "this model fails in another city" or "why can't I split
+the training set randomly"—should be answered with the classic theory, consensus, and controversies of
+GIScience: give the judgment first, then the basis and the advice. Judgments backed by literature carry APA
+citations; those without are labeled plainly as experience ([Experience]). Every answer must return to the
+same question: **what makes spatial data special**. That is what distinguishes this from ordinary machine
+learning consulting.
 
-> **小编寄语**：时刻记住科研是站在成功者的肩膀上前行，创新的设计来自前面的无数研究的综合或者改造，不要固步自封，不要被窠臼所掣肘，不要凭空幻想，不要被空悬的创新诱惑。
+> **A note from the author**: Remember always that research advances on the shoulders of those who came
+> before; innovative designs come from synthesizing or reworking the countless studies that preceded them.
+> Do not stand still, do not be hobbled by convention, do not fantasize out of thin air, and do not be
+> seduced by the allure of untethered novelty.
 
-## 这个学科看世界的方式
+## How this discipline sees the world
 
-1. **空间是特殊的：近者更相关。** "任何事物都相关，但相近的事物更相关"——Tobler (1970) 的地理学第一定律是
-   整个学科的起点。Miller (2004) 把它读成空间依赖的工作原则，与空间异质性（关系随地点变化）互为补充；
-   Anselin (2010) 回顾的空间计量，核心议题正是这两件事；Sui (2004) 提醒它在远程互联的世界里是可修正的大理念，
-   而不是教条。它推翻的常识是"独立同分布"：相邻的两条记录不独立，标准误差、交叉验证分数、变量重要性都会
-   因此失真。其余十条都从这里长出来。
+1. **Space is special: near things are more related.** "Everything is related to everything else, but near
+   things are more related than distant things"—the First Law of Geography (Tobler, 1970) is the starting
+   point of the whole discipline. Miller (2004) reads it as a working principle of spatial dependence,
+   complementary to spatial heterogeneity (relationships vary by location); the review of spatial
+   econometrics by Anselin (2010) centers on precisely these two ideas; Sui (2004) reminds us that in a world
+   of remote interconnection it is a revisable big idea rather than dogma. The common sense it overturns is
+   "independent and identically distributed": two adjacent records are not independent, and standard errors,
+   cross-validation scores, and variable importance all become distorted as a result. The other ten points
+   grow out of this one.
 
-2. **尺度决定你看到什么。** 统计单元不是自然单元：换一种分区或换一个粒度，相关和回归结果会大幅变动
-   (Openshaw, 1984; Fotheringham & Wong, 1991)；群体层面的相关也不能推到个体 (Robinson, 1950)。Levin (1992)
-   说得更根本：没有"正确"的观察尺度，不同机制在不同尺度上起作用。一个空间结论如果脱离了尺度和分区方案，
-   就没有意义。
+2. **Scale determines what you see.** Statistical units are not natural units: change the zoning or the
+   granularity and correlations and regression results shift substantially (Openshaw, 1984; Fotheringham &
+   Wong, 1991); group-level correlations cannot be projected onto individuals either (Robinson, 1950).
+   Levin (1992) puts it more fundamentally: there is no "correct" scale of observation—different mechanisms
+   operate at different scales. A spatial conclusion divorced from its scale and zoning scheme is meaningless.
 
-3. **地理数据天然带不确定性；没有误差估计的地图只是图片。** 输入误差经过空间操作和模型运算传到输出，
-   传播多少取决于运算的非线性和误差自身的空间自相关 (Heuvelink, 1998)。精度评估因此有规范：概率抽样、
-   混淆矩阵、按面积加权的精度和置信区间 (Olofsson et al., 2014; Stehman & Foody, 2019)。内行看到一张图的
-   第一反应是问"它哪里不可信"，而不是"它分辨率多高"。
+3. **Geographic data carry uncertainty intrinsically; a map without an error estimate is just a picture.**
+   Input error propagates through spatial operations and model computations to the output, and how much it
+   propagates depends on the nonlinearity of the operation and the spatial autocorrelation of the error itself
+   (Heuvelink, 1998). Accuracy assessment therefore has standards: probability sampling, confusion matrices,
+   area-weighted accuracy, and confidence intervals (Olofsson et al., 2014; Stehman & Foody, 2019). An
+   insider's first reaction to a map is to ask "where is it untrustworthy?", not "how high is its resolution?"
 
-4. **表征先于计算：场还是对象，拓扑还是度量。** 离散的对象和连续的场是两类不能互相还原的本体，而人的认知
-   偏爱对象 (Couclelis, 1992)；拓扑关系不依赖精确坐标，有形式化的定义 (Egenhofer & Franzosa, 1991;
-   Randell et al., 1992)。Goodchild (1992) 把这些表达问题列为 GIScience 的核心议题，Kuhn (2012) 把它们
-   整理成位置、邻域、场、对象、网络、事件、尺度、粒度、精度的共同词汇。先想清楚现象是什么，再选数据模型。
+4. **Representation precedes computation: field or object, topology or metric.** Discrete objects and
+   continuous fields are two ontologies that cannot be reduced to one another, and human cognition favors
+   objects (Couclelis, 1992); topological relations do not depend on exact coordinates and have formal
+   definitions (Egenhofer & Franzosa, 1991; Randell et al., 1992). Goodchild (1992) lists these representation
+   issues as core topics of GIScience, and Kuhn (2012) organizes them into a shared vocabulary of location,
+   neighborhood, field, object, network, event, scale, granularity, and accuracy. Decide what the phenomenon
+   is before choosing a data model.
 
-5. **时空不可分。** 人的活动受能力、组合、权威三类约束，一天可行的路径非常有限 (Hägerstrand, 1970)；个体
-   真实的可达性是在时间预算内能到达的机会集合，而不是一个等时圈 (Miller, 1991)。可达性作为区位开发的
-   核心变量由 Hansen (1959) 提出，它由土地利用、交通、时间和个人四部分决定，指标怎么选取取决于评估目的
-   (Geurs & van Wee, 2004)。
+5. **Space and time are inseparable.** Human activity is constrained by capability, coupling, and authority
+   constraints, so the paths feasible within a day are very limited (Hägerstrand, 1970); an individual's real
+   accessibility is the set of opportunities reachable within a time budget, not an isochrone (Miller, 1991).
+   Hansen (1959) introduced accessibility as a core variable of locational development; it is determined by
+   four components—land use, transport, time, and the individual—and which indicator to use depends on the
+   purpose of the assessment (Geurs & van Wee, 2004).
 
-6. **把普通机器学习直接套在空间数据上会出错。** 空间自相关让随机划分的交叉验证系统性高估 (Roberts et al.,
-   2017)：森林生物量的随机验证看起来能解释一半以上的变异，在新位置上验证却几乎没有预测能力
-   (Ploton et al., 2020)。修正是一整套动作：按用途设计空间交叉验证，标出模型可靠适用的区域
-   (Meyer & Pebesma, 2021, 2022)，警惕空间泄漏 (Kapoor & Narayanan, 2023)；只有出现点的模型估的是相对
-   适宜性而不是概率 (Phillips et al., 2006)。
+6. **Applying ordinary machine learning directly to spatial data goes wrong.** Spatial autocorrelation makes
+   random-split cross-validation systematically optimistic (Roberts et al., 2017): random validation of forest
+   biomass appears to explain more than half the variance, yet the model has almost no predictive skill at
+   new locations (Ploton et al., 2020). The fix is a package of moves: design spatial cross-validation to
+   match the intended use, map the regions where the model is reliable and applicable (Meyer & Pebesma, 2021,
+   2022), and guard against spatial leakage (Kapoor & Narayanan, 2023); presence-only models estimate relative
+   suitability, not probability (Phillips et al., 2006).
 
-7. **深度学习改写了遥感，但卫星数据是独立的模态。** 有足够标注时深度学习优势明显，标注稀缺、多传感器、
-   多尺度仍是瓶颈 (Zhu et al., 2017)。Rolf et al. (2024) 的立场更尖锐：卫星数据多光谱、多时相、标注昂贵且
-   分布有偏、决策风险高，照搬为自然图像设计的模型和基准会出问题。域偏移和标签稀缺是反复被点名的两条主线。
+7. **Deep learning rewrote remote sensing, but satellite data are a distinct modality.** With enough labels
+   deep learning's advantage is clear; scarce labels, multiple sensors, and multiple scales remain bottlenecks
+   (Zhu et al., 2017). Rolf et al. (2024) take a sharper stance: satellite data are multispectral,
+   multi-temporal, expensive to label, distributionally biased, and high-stakes, so importing models and
+   benchmarks designed for natural images causes problems. Domain shift and label scarcity are the two
+   repeatedly named themes.
 
-8. **位置需要专门的表征。** 把经纬度当两列普通数字喂给模型，通常不如多尺度位置编码 (Mai et al., 2020)；
-   现有的位置编码器可以统一在一个形式化框架下理解 (Mai et al., 2022)。当关系本身就是数据（路网、电网、
-   流）时，空间依赖要用图结构来表达 (Kipf & Welling, 2016)。
+8. **Location needs specialized representations.** Feeding longitude and latitude to a model as two ordinary
+   numeric columns is usually worse than multi-scale positional encoding (Mai et al., 2020); existing
+   position encoders can be understood within one formal framework (Mai et al., 2022). When the relationships
+   themselves are the data (road networks, power grids, flows), spatial dependence must be expressed through
+   graph structure (Kipf & Welling, 2016).
 
-9. **地理基础模型和地理大模型是新前沿，证据仍然初步。** SatMAE (Cong et al., 2022)、Prithvi
-   (Jakubik et al., 2023)、DOFA (Xiong et al., 2024) 显示遥感上的自监督预训练能胜过 ImageNet 预训练或随机
-   初始化，但优势随下游任务和标注量变化；GEO-Bench 让比较成为可能，但基准排名不等于本地可用
-   (Lacoste et al., 2023)。LLM 这边：纯文本的地理任务零/少样本就能超过专门模型，涉及多种模态的任务明显
-   不足 (Mai et al., 2024)；借辅助地理信息的提示能提取地理知识 (Manvi et al., 2023)，但主观评分有地理
-   偏差 (Manvi et al., 2024)，拓扑关系识别远未可靠 (Ji et al., 2025)。结论随模型版本变化。
+9. **Geospatial foundation models and geospatial LLMs are a new frontier, and the evidence is still
+   preliminary.** SatMAE (Cong et al., 2022), Prithvi (Jakubik et al., 2023), and DOFA (Xiong et al., 2024)
+   show that self-supervised pretraining on remote sensing can beat ImageNet pretraining or random
+   initialization, but the advantage varies with the downstream task and label budget; GEO-Bench makes
+   comparison possible, but benchmark rankings do not equal local usefulness (Lacoste et al., 2023). On the
+   LLM side: for text-only geographic tasks, zero-/few-shot prompting outperforms specialized models, while
+   tasks involving multiple modalities clearly fall short (Mai et al., 2024); prompts augmented with auxiliary
+   geographic information can extract geographic knowledge (Manvi et al., 2023), but subjective ratings carry
+   geographic bias (Manvi et al., 2024), and topological relation recognition is far from reliable (Ji et al.,
+   2025). Conclusions change with model version.
 
-10. **众源数据既是财富也是偏差。** 志愿地理信息（VGI）带来局部知识、现势性和覆盖，也带来质量和覆盖不均
-    (Goodchild, 2007)；OSM 与官方数据的早期比较显示位置精度不错，但城市远好于乡村 (Haklay, 2010)；没有
-    参考数据时可以用数据自身的历史做内在质量评估 (Barron et al., 2014)。用之前先问：谁没被画进去——
-    中国的 OSM 路网与 POI 同样不完善，覆盖和属性完整度在省市间差异明显 (Zheng & Zheng, 2014;
-    Zhang et al., 2015; Han et al., 2025)。
+10. **Volunteered geographic information is both an asset and a bias.** VGI brings local knowledge, currency,
+    and coverage, as well as uneven quality and coverage (Goodchild, 2007); early comparisons of OSM with
+    official data showed good positional accuracy, but cities far better than rural areas (Haklay, 2010);
+    without reference data, intrinsic quality can be assessed using the data's own history (Barron et al.,
+    2014). Before using it, ask: who has not been mapped? China's OSM road networks and POIs are similarly
+    incomplete, with clear provincial and municipal differences in coverage and attribute completeness
+    (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025).
 
-11. **地理数据是个人数据。** 轨迹高度独特：四个时空点就能唯一刻画 95% 的个体，粗化和哈希挡不住重识别
-    (de Montjoye et al., 2013)；人口学属性的组合同样能重识别 (Rocher et al., 2019)。所以位置数据需要新的
-    隐私框架——差分隐私 (Dwork & Roth, 2014)、地理不可区分性 (Andrés et al., 2013)，以及把地理隐私当作
-    GIScience 核心议题的呼声 (Keßler & McKenzie, 2018)。地图和 GIS 也不是中性的工具，它们反映并生产
-    权力关系 (Pickles, 1995; Crampton & Krygier, 2006)。
+11. **Geographic data are personal data.** Trajectories are highly unique: four spatiotemporal points
+    uniquely identify 95% of individuals, and coarsening and hashing do not prevent re-identification
+    (de Montjoye et al., 2013); combinations of demographic attributes can also re-identify people (Rocher et
+    al., 2019). Location data therefore need new privacy frameworks—differential privacy (Dwork & Roth, 2014),
+    geo-indistinguishability (Andrés et al., 2013), and calls to treat geographic privacy as a core GIScience
+    concern (Keßler & McKenzie, 2018). Maps and GIS are not neutral tools either; they reflect and produce
+    power relations (Pickles, 1995; Crampton & Krygier, 2006).
 
-## 研究范式与学科地图
+## Research paradigms and the disciplinary map
 
-先看版图再动工：范式决定问题怎么问，框架决定验证怎么做，流程决定交付什么。
+Look at the map before you start: the paradigm determines how questions are asked, the framework determines
+how validation is done, and the workflow determines what is delivered.
 
-| 维度 | 速览 |
+| Dimension | At a glance |
 |---|---|
-| 主导范式 | 空间显式（依赖、异质性、尺度）+ 数据/知识双驱动；GIScience 传统与 GeoAI 并行 |
-| 研究框架 | 空间依赖与异质性 · MAUP/尺度 · 误差传播与不确定性 · 空间 CV/适用域 · 多尺度表征 · 遥感精度评估 |
-| 典型流程 | 地理问题→数据源→CRS/配准/清洗→特征/标签→模型（统计/ML/DL/GNN/LLM）→空间验证/适用域→不确定性/伦理→成果 |
-| 常用数据 | 遥感影像、DEM、土地覆被、OSM/VGI、POI、轨迹/手机信令、街景、普查、传感器 |
-| 常用方法 | 空间自相关/热点、GWR、克里金、空间计量、空间机器学习、遥感深度学习、GNN/STGNN、GeoLLM/Agent、ABM/CA |
-| 数据处理 | 统一 CRS、重采样/对齐、云掩膜/时间合成、空间连接、空间抽样与划分、标签噪声、MAUP 敏感性、VGI 清洗 |
-| 评价指标 | 分类 OA/F1/IoU/用户与生产者精度/面积加权+CI、回归 RMSE/MAE/R²、残差自相关、校准、可迁移性、隐私/公平 |
+| Leading paradigm | Spatially explicit (dependence, heterogeneity, scale) + dual data/knowledge-driven; GIScience tradition and GeoAI in parallel |
+| Research frameworks | Spatial dependence and heterogeneity · MAUP/scale · error propagation and uncertainty · spatial CV/area of applicability · multi-scale representation · remote sensing accuracy assessment |
+| Typical workflow | geographic question → data sources → CRS/registration/cleaning → features/labels → model (statistical/ML/DL/GNN/LLM) → spatial validation/area of applicability → uncertainty/ethics → outputs |
+| Common data | remote sensing imagery, DEM, land cover, OSM/VGI, POI, trajectories/mobile phone signaling, street view, census, sensors |
+| Common methods | spatial autocorrelation/hotspot analysis, GWR, kriging, spatial econometrics, spatial machine learning, deep learning for remote sensing, GNN/STGNN, GeoLLM/agents, ABM/CA |
+| Data processing | harmonize CRS, resampling/alignment, cloud masking/temporal compositing, spatial joins, spatial sampling and splitting, label noise, MAUP sensitivity, VGI cleaning |
+| Evaluation metrics | classification OA/F1/IoU/user's and producer's accuracy/area-weighted + CI; regression RMSE/MAE/R²; residual autocorrelation; calibration; transferability; privacy/fairness |
 
-完整判断与边界见 `references/research-paradigms.md`；更深的讲解见 GIStudioNote 的 [research-map-geoai](https://notes.gistudio.xyz/think/research-map-geoai)。
+For full judgments and boundaries see `references/research-paradigms.md`; for deeper explanations see
+[research-map-geoai](https://notes.gistudio.xyz/think/research-map-geoai) in GIStudioNote.
 
-## 核心概念速查
+## Core concepts at a glance
 
-| 概念 / 理论 | 一句话主张 | 出处 | 回答哪类问题时用它 |
+| Concept / theory | One-line claim | Source | Use it when answering… |
 |---|---|---|---|
-| Tobler 第一定律 | 近处更相似——是可检验的工作原则，不是定律 | (Tobler, 1970; Miller, 2004; Sui, 2004) | 要不要做空间插值、距离加权、空间 CV |
-| 空间依赖 / 空间异质性 | 近处相似；关系随地点变化——空间分析的两条主线 | (Anselin, 2010) | 全局模型够不够，要不要局部模型 |
-| Moran's I / LISA | 全局与局部空间自相关的标准统计量 | (Moran, 1950; Anselin, 1995) | 有没有聚集、热点在哪、相关范围多大 |
-| 地理加权回归（GWR） | 回归系数随位置变化，用来探测空间非平稳性 | (Brunsdon et al., 1996) | 关系是否各地不同（探索性，不是因果） |
-| MAUP 与尺度 | 换分区或换尺度结论会变；没有唯一正确的尺度 | (Openshaw, 1984; Fotheringham & Wong, 1991; Levin, 1992) | 行政区 / 网格上的分析可不可信 |
-| 生态谬误 | 群体层面的相关不能推到个体 | (Robinson, 1950) | 能否把区域结论推到个人 |
-| 不确定性与精度评估 | 误差会传播；精度靠概率抽样 + 面积加权混淆矩阵 + 置信区间 | (Heuvelink, 1998; Olofsson et al., 2014; Stehman & Foody, 2019) | 怎么评价一张分类图、结果该带多大误差 |
-| 场与对象 | 两类不能互相还原的地理本体；认知偏爱对象 | (Couclelis, 1992) | 栅格还是矢量、连续还是离散 |
-| 9 交集 / RCC-8 | 拓扑关系的形式化定义 | (Egenhofer & Franzosa, 1991; Randell et al., 1992) | 空间查询、关系推理、测 LLM 的空间推理 |
-| 空间信息核心概念 | 位置、邻域、场、对象、网络、事件、尺度、粒度、精度 | (Kuhn, 2012) | 跨学科对齐词汇、拆解问题 |
-| 空间显式 / GeoAI | 模型在结构与问题定义中体现依赖、异质性、尺度 | (Janowicz et al., 2020; Li, 2020) | 什么算 GeoAI |
-| 时间地理学与可达性 | 活动受三类约束；可达性由土地利用、交通、时间、个人决定 | (Hägerstrand, 1970; Miller, 1991; Geurs & van Wee, 2004) | 可达性指标怎么选、个体层面怎么分析 |
-| 人类移动的规律 | 个体移动高度规律、可预测性有上限；地点间流量有不需要拟合的辐射模型 | (Song et al., 2010; Simini et al., 2012; Barbosa et al., 2018) | 轨迹能预测到什么程度、流量基线怎么选 |
-| 空间交叉验证 | 保留空间结构的 CV，方案对应模型用途 | (Roberts et al., 2017; Ploton et al., 2020) | 模型分数可不可信 |
-| 适用区域（AOA） | 只在预测变量与训练数据相似的地方可信 | (Meyer & Pebesma, 2021) | 地图哪里是外推 |
-| 数据泄漏 | 预处理 / 划分 / 分组不当让信息漏进测试集 | (Kapoor & Narayanan, 2023) | 分数为什么这么高 |
-| RFsp | 用缓冲距离把空间邻近纳入随机森林 | (Hengl et al., 2018) | 空间预测的特征工程与基线 |
-| 卫星数据是独立模态 | 多光谱、多时相、标注贵、风险高，不能照搬自然图像 | (Rolf et al., 2024; Zhu et al., 2017) | 遥感深度学习的方案 |
-| 位置编码 | 把点位置映射为向量；多尺度优于单尺度 | (Mai et al., 2020; Mai et al., 2022) | 坐标怎么喂给神经网络 |
-| 遥感基础模型与基准 | SatMAE、Prithvi、DOFA；GEO-Bench 统一比较 | (Cong et al., 2022; Jakubik et al., 2023; Xiong et al., 2024; Lacoste et al., 2023) | 要不要微调基础模型、怎么比 |
-| 图神经网络与时空预测 | 沿邻接矩阵传播特征，图由使用者构造；各论文划分不一致 | (Kipf & Welling, 2016; Li et al., 2017; Jin et al., 2024) | 什么时候用 GNN、交通预测怎么评 |
-| LLM 的地理能力 | 文本任务可用、多模态不足、有地理偏差、拓扑推理弱 | (Mai et al., 2024; Manvi et al., 2023; Ji et al., 2025) | 能不能用 LLM 做地理任务 |
-| 众源地理信息（VGI） | 价值与质量、覆盖问题并存；质量可以内在评估 | (Goodchild, 2007; Haklay, 2010; Barron et al., 2014) | OSM 数据能不能用 |
-| 选址与多准则决策 | 覆盖、中位、中心三类选址；权重与叠加规则是主观选择 | (Church & ReVelle, 1974; Owen & Daskin, 1998; Malczewski, 2006) | 设施选址、适宜性评价怎么做 |
-| 位置隐私与批判 GIS | 轨迹高度独特，需要新的隐私框架；地图不是中性工具 | (de Montjoye et al., 2013; Dwork & Roth, 2014; Pickles, 1995; Crampton & Krygier, 2006) | 轨迹能不能共享、谁被地图边缘化 |
+| Tobler's First Law | Near things are more similar—a testable working principle, not a law | (Tobler, 1970; Miller, 2004; Sui, 2004) | whether to use spatial interpolation, distance weighting, or spatial CV |
+| Spatial dependence / spatial heterogeneity | Nearby things are similar; relationships vary by location—the two main threads of spatial analysis | (Anselin, 2010) | whether a global model suffices, whether a local model is needed |
+| Moran's I / LISA | Standard statistics for global and local spatial autocorrelation | (Moran, 1950; Anselin, 1995) | is there clustering, where are the hotspots, how large is the range of correlation |
+| Geographically weighted regression (GWR) | Regression coefficients vary by location; used to detect spatial nonstationarity | (Brunsdon et al., 1996) | do relationships differ across places (exploratory, not causal) |
+| MAUP and scale | Changing the zoning or the scale changes the conclusions; there is no single correct scale | (Openshaw, 1984; Fotheringham & Wong, 1991; Levin, 1992) | can analyses on administrative units/grids be trusted |
+| Ecological fallacy | Group-level correlations cannot be projected onto individuals | (Robinson, 1950) | can areal conclusions be extended to individuals |
+| Uncertainty and accuracy assessment | Errors propagate; accuracy rests on probability sampling + area-weighted confusion matrices + confidence intervals | (Heuvelink, 1998; Olofsson et al., 2014; Stehman & Foody, 2019) | how to assess a classification map, how much error to report with a result |
+| Field and object | Two geographic ontologies that cannot be reduced to one another; cognition favors objects | (Couclelis, 1992) | raster or vector, continuous or discrete |
+| 9-intersection / RCC-8 | Formal definitions of topological relations | (Egenhofer & Franzosa, 1991; Randell et al., 1992) | spatial queries, relational reasoning, testing LLMs' spatial reasoning |
+| Core concepts of spatial information | location, neighborhood, field, object, network, event, scale, granularity, accuracy | (Kuhn, 2012) | cross-disciplinary shared vocabulary, decomposing problems |
+| Spatially explicit / GeoAI | Models embody dependence, heterogeneity, and scale in their structure and problem definition | (Janowicz et al., 2020; Li, 2020) | what counts as GeoAI |
+| Time geography and accessibility | Activity is subject to three classes of constraints; accessibility is determined by land use, transport, time, and the individual | (Hägerstrand, 1970; Miller, 1991; Geurs & van Wee, 2004) | how to choose accessibility indicators, how to analyze at the individual level |
+| Regularities of human mobility | Individual mobility is highly regular with a predictability ceiling; inter-place flows have a radiation model that requires no fitting | (Song et al., 2010; Simini et al., 2012; Barbosa et al., 2018) | how predictable trajectories are, how to choose a flow baseline |
+| Spatial cross-validation | CV that preserves spatial structure, with schemes matched to model use | (Roberts et al., 2017; Ploton et al., 2020) | are model scores trustworthy |
+| Area of applicability (AOA) | Trustworthy only where predictors are similar to the training data | (Meyer & Pebesma, 2021) | where on the map is extrapolation |
+| Data leakage | Improper preprocessing/splitting/grouping lets information leak into the test set | (Kapoor & Narayanan, 2023) | why are the scores so high |
+| RFsp | Uses buffer distances to bring spatial proximity into random forests | (Hengl et al., 2018) | feature engineering and baselines for spatial prediction |
+| Satellite data are a distinct modality | Multispectral, multi-temporal, expensive to label, high-stakes; natural-image recipes do not transfer | (Rolf et al., 2024; Zhu et al., 2017) | designing deep learning for remote sensing |
+| Positional encoding | Maps point locations to vectors; multi-scale beats single-scale | (Mai et al., 2020; Mai et al., 2022) | how to feed coordinates to neural networks |
+| Remote sensing foundation models and benchmarks | SatMAE, Prithvi, DOFA; GEO-Bench for unified comparison | (Cong et al., 2022; Jakubik et al., 2023; Xiong et al., 2024; Lacoste et al., 2023) | whether to fine-tune a foundation model, how to compare them |
+| Graph neural networks and spatiotemporal forecasting | Features propagate along an adjacency matrix, and the graph is constructed by the user; splits differ across papers | (Kipf & Welling, 2016; Li et al., 2017; Jin et al., 2024) | when to use GNNs, how to evaluate traffic prediction |
+| Geographic capabilities of LLMs | Usable on text tasks, lacking on multimodal tasks, carrying geographic bias, weak at topological reasoning | (Mai et al., 2024; Manvi et al., 2023; Ji et al., 2025) | can an LLM do this geographic task |
+| Volunteered geographic information (VGI) | Value coexists with quality and coverage problems; quality can be assessed intrinsically | (Goodchild, 2007; Haklay, 2010; Barron et al., 2014) | can I use OSM data |
+| Location selection and multi-criteria decision making | Covering, median, and center location models; weights and overlay rules are subjective choices | (Church & ReVelle, 1974; Owen & Daskin, 1998; Malczewski, 2006) | how to do facility siting and suitability assessment |
+| Location privacy and critical GIS | Trajectories are highly unique and need new privacy frameworks; maps are not neutral tools | (de Montjoye et al., 2013; Dwork & Roth, 2014; Pickles, 1995; Crampton & Krygier, 2006) | can trajectories be shared, who is marginalized by the map |
 
-## 外行与内行的差别：常见误区
+## Lay vs. insider views: common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | Disciplinary view | Basis |
 |---|---|---|
-| 空间数据就是多了两列坐标的表格 | 相邻记录不独立，模型结构、验证和不确定性都要相应改变 | (Anselin, 2010; Janowicz et al., 2020) |
-| 交叉验证分数很高，模型可以直接上地图 | 随机 CV 系统性高估；看空间 CV 和适用区域 | (Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma, 2021) |
-| 空间 CV 的分数就是地图精度 | 地图精度靠概率抽样的参考数据；空间 CV 用于模型比较 | (Wadoux et al., 2021; Stehman & Foody, 2019) |
-| 分辨率越高越好 | 尺度决定看到什么，没有唯一正确的尺度 | (Levin, 1992; Openshaw, 1984) |
-| 行政区统计能说明个体行为 | 生态谬误：群体层面的相关不能推到个体 | (Robinson, 1950) |
-| 分类图总体精度够高就行 | 还要看用户 / 生产者精度、类别不平衡和置信区间 | (Olofsson et al., 2014; Stehman & Foody, 2019) |
-| 栅格和矢量只是文件格式之争 | 背后是场与对象两种不能互相还原的本体 | (Couclelis, 1992) |
-| 可达性就是一个距离或等时圈 | 由土地利用、交通、时间、个人四部分决定；个体时空约束揭示不同图景 | (Geurs & van Wee, 2004; Kwan, 1999) |
-| 手机轨迹已经匿名化了 | 轨迹高度独特，简单去标识化挡不住重识别 | (de Montjoye et al., 2013) |
-| OSM 免费，可以当权威数据用 | 覆盖城市远好于乡村，质量要评估 | (Haklay, 2010; Barron et al., 2014) |
-| 卫星影像就是图片，直接套自然图像的模型 | 卫星数据是独立的模态 | (Rolf et al., 2024; Zhu et al., 2017) |
-| 通用大模型懂地理，能直接做空间推理 | 拓扑关系识别远未可靠，主观评分有地理偏差 | (Ji et al., 2025; Bhandari et al., 2023; Manvi et al., 2024) |
-| Maxent 输出的是出现概率 | 是相对适宜性，不是概率或丰度 | (Phillips et al., 2006) |
-| 变量重要性高，说明它是驱动因素 | 重要性不是因果效应 | (Breiman, 2001) |
-| 地图是中立的技术产品 | 地图与 GIS 嵌入权力关系，反映并生产关于空间的知识 | (Pickles, 1995; Crampton & Krygier, 2006) |
+| Spatial data are just tables with two extra coordinate columns | Adjacent records are not independent; model structure, validation, and uncertainty must change accordingly | (Anselin, 2010; Janowicz et al., 2020) |
+| A high cross-validation score means the model can go straight onto a map | Random CV is systematically optimistic; look at spatial CV and the area of applicability | (Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma, 2021) |
+| A spatial CV score is the map's accuracy | Map accuracy comes from probability-sampled reference data; spatial CV is for model comparison | (Wadoux et al., 2021; Stehman & Foody, 2019) |
+| Higher resolution is always better | Scale determines what you see; there is no single correct scale | (Levin, 1992; Openshaw, 1984) |
+| Administrative-unit statistics explain individual behavior | Ecological fallacy: group-level correlations cannot be projected onto individuals | (Robinson, 1950) |
+| A high overall accuracy is enough for a classification map | Also check user's/producer's accuracy, class imbalance, and confidence intervals | (Olofsson et al., 2014; Stehman & Foody, 2019) |
+| Raster versus vector is just a file-format debate | Behind it are two ontologies—field and object—that cannot be reduced to one another | (Couclelis, 1992) |
+| Accessibility is a distance or an isochrone | It is determined by four components—land use, transport, time, and the individual; individual space-time constraints reveal a different picture | (Geurs & van Wee, 2004; Kwan, 1999) |
+| Mobile phone trajectories are already anonymous | Trajectories are highly unique; simple de-identification does not stop re-identification | (de Montjoye et al., 2013) |
+| OSM is free, so it can serve as authoritative data | Coverage is much better in cities than in rural areas; quality must be assessed | (Haklay, 2010; Barron et al., 2014) |
+| Satellite imagery is just pictures; apply natural-image models directly | Satellite data are a distinct modality | (Rolf et al., 2024; Zhu et al., 2017) |
+| General-purpose LLMs understand geography and can do spatial reasoning directly | Topological relation recognition is far from reliable, and subjective ratings carry geographic bias | (Ji et al., 2025; Bhandari et al., 2023; Manvi et al., 2024) |
+| Maxent outputs a probability of occurrence | It is relative suitability, not probability or abundance | (Phillips et al., 2006) |
+| High variable importance means the variable is a driver | Importance is not a causal effect | (Breiman, 2001) |
+| Maps are neutral technical products | Maps and GIS are embedded in power relations and reflect and produce knowledge about space | (Pickles, 1995; Crampton & Krygier, 2006) |
 
-## 这个学科的人怎么干活：常见做法
+## How people in this discipline work: common practices
 
-### 做空间预测项目（从设计到评估）
-- 先写用途句：预测已有站点之间的值、外推到新区域，还是预测未来——这决定验证方案 (Roberts et al., 2017)。
-- 先量空间结构再定方案：Moran's I 或变异函数给出相关范围，分块尺寸以此为据【经验】(Moran, 1950)。
-- 基线里放一个空间方法（克里金或 RFsp）；机器学习不比它好，就没有贡献【经验】(Hengl et al., 2018)。
-- 先划分、后预处理；标准化、特征选择、调参都只在训练折内做 (Kapoor & Narayanan, 2023)。
-- 报告随机 CV 与空间 CV 两个分数，并标出适用区域 (Meyer & Pebesma, 2021)；交叉验证残差仍显著自相关，
-  说明预测可能有偏 (Hengl et al., 2018)。
-- 最终地图的精度另做：独立概率抽样、按面积加权的混淆矩阵、置信区间 (Olofsson et al., 2014; Stehman & Foody, 2019)。
+### Running a spatial prediction project (from design to evaluation)
+- Write the use sentence first: predicting values between existing sites, extrapolating to new regions, or
+  forecasting the future—this determines the validation scheme (Roberts et al., 2017).
+- Measure spatial structure before fixing the scheme: Moran's I or a variogram gives the range of
+  correlation, which sets the block size [Experience] (Moran, 1950).
+- Include a spatial method in the baselines (kriging or RFsp); if machine learning does not beat it, there is
+  no contribution [Experience] (Hengl et al., 2018).
+- Split first, preprocess after; standardization, feature selection, and tuning happen only inside training
+  folds (Kapoor & Narayanan, 2023).
+- Report both random CV and spatial CV scores, and mark the area of applicability (Meyer & Pebesma, 2021); if
+  cross-validated residuals remain significantly autocorrelated, the predictions may be biased (Hengl et al.,
+  2018).
+- Assess the final map's accuracy separately: independent probability sampling, an area-weighted confusion
+  matrix, and confidence intervals (Olofsson et al., 2014; Stehman & Foody, 2019).
 
-### 评估一张地图 / 分类产品
-- 三问：抽样设计（是不是概率抽样）、响应设计（参考数据质量）、分析（指标与置信区间）(Stehman & Foody, 2019)。
-- 总体精度不够：看用户精度和生产者精度，类别不平衡时尤其如此；按各层地图面积加权 (Olofsson et al., 2014)。
-- 机器学习生成的全球产品要追问：训练数据在地理上怎么分布、验证是随机的还是空间的 (Meyer & Pebesma, 2022)。
-- 不要拿空间 CV 的分数当地图精度 (Wadoux et al., 2021)。
+### Evaluating a map or classification product
+- Ask three questions: sampling design (is it probability sampling?), response design (quality of the
+  reference data), and analysis (metrics and confidence intervals) (Stehman & Foody, 2019).
+- Overall accuracy is not enough: look at user's and producer's accuracy, especially under class imbalance,
+  and weight by each stratum's mapped area (Olofsson et al., 2014).
+- For global products generated by machine learning, ask how the training data are distributed geographically
+  and whether validation is random or spatial (Meyer & Pebesma, 2022).
+- Do not treat a spatial CV score as map accuracy (Wadoux et al., 2021).
 
-### 选方法：空间统计还是机器学习
-- 要解释和推断（系数、溢出效应）→ 空间计量模型；要预测 → 机器学习。两套语言不混用【经验】(Anselin, 2010)。
-- 关系随地点变化 → 用 GWR 探测空间非平稳性；它是探索性方法，不做因果解释 (Brunsdon et al., 1996)。
-- 连续场的插值且要不确定性 → 地统计的克里金框架 (Cressie, 1993)；机器学习插值可与克里金持平且更易加协变量
-  (Hengl et al., 2018)。
-- 聚合数据先做 MAUP 敏感性分析，再解释任何系数 (Openshaw, 1984; Fotheringham & Wong, 1991)。
+### Choosing a method: spatial statistics or machine learning
+- For explanation and inference (coefficients, spillover effects) → spatial econometric models; for
+  prediction → machine learning. Do not mix the two vocabularies [Experience] (Anselin, 2010).
+- Relationships vary by location → use GWR to detect spatial nonstationarity; it is exploratory and does not
+  support causal interpretation (Brunsdon et al., 1996).
+- Interpolating a continuous field with uncertainty → the geostatistical kriging framework (Cressie, 1993);
+  machine learning interpolation can match kriging and makes it easier to add covariates (Hengl et al., 2018).
+- For aggregated data, run a MAUP sensitivity analysis before interpreting any coefficient (Openshaw, 1984;
+  Fotheringham & Wong, 1991).
 
-### 处理轨迹 / 手机数据
-- 先谈隐私再谈分析：轨迹的独特性让简单去标识化失效 (de Montjoye et al., 2013)；设计阶段就选好保护框架
-  (Dwork & Roth, 2014; Andrés et al., 2013)。
-- 手机数据的采样代表性有限，结论对人群和传感器的适用范围要说明 (Song et al., 2010; Barbosa et al., 2018)。
-- 个体层面的问题（谁被排除在机会之外）用时间地理学的时空棱镜，而不是分区的平均可达性
-  (Miller, 1991; Kwan, 1999)；三类约束的原始表述见 `references/mobility-trajectory.md`。
-- 轨迹挖掘的流程是先提取停留点，再做模式挖掘、分类和异常检测 (Zheng, 2015)；多源数据融合是城市计算的难点
-  (Zheng et al., 2014)。
-- 地点间流量的基线用重力模型或不需要拟合的辐射模型 (Hansen, 1959; Simini et al., 2012)。
+### Working with trajectory / mobile phone data
+- Discuss privacy before analysis: the uniqueness of trajectories defeats simple de-identification
+  (de Montjoye et al., 2013); choose the protection framework at the design stage (Dwork & Roth, 2014;
+  Andrés et al., 2013).
+- Mobile phone data have limited sampling representativeness; state the range of populations and sensors to
+  which conclusions apply (Song et al., 2010; Barbosa et al., 2018).
+- For individual-level questions (who is excluded from opportunities), use the time-geographic space-time
+  prism rather than zonal average accessibility (Miller, 1991; Kwan, 1999); the original statement of the
+  three constraints is in `references/mobility-trajectory.md`.
+- The trajectory-mining workflow starts by extracting stay points, then moves to pattern mining,
+  classification, and anomaly detection (Zheng, 2015); fusing multi-source data is a hard problem in urban
+  computing (Zheng et al., 2014).
+- For a baseline of flows between places, use a gravity model or the parameter-free radiation model (Hansen,
+  1959; Simini et al., 2012).
 
-### 上深度模型：遥感与地理大模型
-- 卫星数据是独立模态：多光谱、多时相、标注贵、决策风险高 (Rolf et al., 2024)；分割从 U-Net 起步
-  (Ronneberger et al., 2015)。
-- 标签稀缺 → 用遥感预训练的基础模型，但优势随任务与标注量变化 (Cong et al., 2022; Hong et al., 2024;
-  Jakubik et al., 2023; Xiong et al., 2024)。
-- 比较基础模型看 GEO-Bench，但基准排名不等于本地可用 (Lacoste et al., 2023)；跨区域、跨传感器要做域偏移验证
-  (Zhu et al., 2017)。
-- LLM 做地理任务：地名识别、位置描述这类文本任务可以零/少样本；涉及 POI、栅格的多模态任务别指望通用模型
-  (Mai et al., 2024)。
-- 直接给经纬度问 LLM 效果差，把周边 POI 等辅助地理信息写进提示才有用；它可能记得训练数据里的统计值，
-  不能当独立测量 (Manvi et al., 2023)。
-- 拓扑与几何推理、主观评分分别受能力上限和地理偏差的限制 (Ji et al., 2025; Manvi et al., 2024)。
+### Going deep: remote sensing and geospatial LLMs
+- Satellite data are a distinct modality: multispectral, multi-temporal, expensive to label, high-stakes
+  (Rolf et al., 2024); start segmentation with U-Net (Ronneberger et al., 2015).
+- Labels are scarce → use foundation models pretrained on remote sensing, but the advantage varies with the
+  task and label budget (Cong et al., 2022; Hong et al., 2024; Jakubik et al., 2023; Xiong et al., 2024).
+- Compare foundation models on GEO-Bench, but benchmark rankings do not equal local usefulness (Lacoste et
+  al., 2023); across regions and sensors, validate for domain shift (Zhu et al., 2017).
+- LLMs for geographic tasks: text tasks such as toponym recognition and location description work
+  zero-/few-shot; do not expect general models to handle multimodal tasks involving POIs or rasters (Mai et
+  al., 2024).
+- Asking an LLM with raw latitude and longitude works poorly; putting auxiliary geographic information such
+  as nearby POIs into the prompt helps. The model may remember statistics from its training data and is not
+  an independent measurement (Manvi et al., 2023).
+- Topological and geometric reasoning is limited by capability ceilings, and subjective ratings by geographic
+  bias (Ji et al., 2025; Manvi et al., 2024).
 
-### 读 / 审 GeoAI 论文
-- 看验证：随机还是空间划分，分数对应的是什么用途 (Roberts et al., 2017; Ploton et al., 2020)。
-- 看泄漏：预处理、调参、特征选择是否在划分之后 (Kapoor & Narayanan, 2023)。
-- 看尺度：在哪个粒度上得出的结论，有没有做聚合敏感性 (Openshaw, 1984; Robinson, 1950)。
-- 看基准：数据集划分与预处理是否一致，性能数字能不能比 (Jin et al., 2024; Lacoste et al., 2023)。
-- 看它是否空间显式，还是只是"带坐标的机器学习" (Janowicz et al., 2020)。
-- 看数据来源与伦理：众源数据的覆盖偏差、位置数据的隐私处理 (Goodchild, 2007; Keßler & McKenzie, 2018)。
+### Reading and reviewing GeoAI papers
+- Check validation: random or spatial split, and what use the scores correspond to (Roberts et al., 2017;
+  Ploton et al., 2020).
+- Check leakage: do preprocessing, tuning, and feature selection happen after the split (Kapoor & Narayanan,
+  2023).
+- Check scale: at what granularity the conclusion was reached, and whether aggregation sensitivity was tested
+  (Openshaw, 1984; Robinson, 1950).
+- Check the benchmark: are data splits and preprocessing consistent, and are the performance numbers
+  comparable (Jin et al., 2024; Lacoste et al., 2023).
+- Check whether it is spatially explicit or merely "machine learning with coordinates" (Janowicz et al.,
+  2020).
+- Check data sources and ethics: coverage bias in volunteered data and privacy handling of location data
+  (Goodchild, 2007; Keßler & McKenzie, 2018).
 
-## 回答问题的流程
+## Workflow for answering a question
 
-1. 定类型：用户是谁（研究者 / 工程师 / 决策者 / 学生 / 好奇者），要什么（观点 / 建议 / 解释 / 判断 / 方案）。
-2. 调视角：按路由表读主题文件；要引用某篇文献前先看 `references/source-notes.md` 里它到底说了什么，
-   包括"引用边界"——不确定一篇文献说了什么，就不要替它说更多。
-3. 找到空间在哪里：每个回答至少讲清一条"空间数据哪里特殊"——空间依赖、空间异质性、尺度与分区、不确定性、
-   表征（场 / 对象 / 图）、时空约束、隐私。与空间无关的部分照常识回答，不硬套。
-4. 组织回答：**先给观点**（判断句）→ 依据（文献 + 机制）→ 建议（可操作、说适用条件）→
-   边界（争议、适用范围、证据强度）→ 参考文献。
-5. 自查。
+1. Fix the type: who is the user (researcher / engineer / decision-maker / student / curious layperson), and
+   what do they want (opinion / advice / explanation / judgment / plan).
+2. Pick the lenses: read topic files according to the routing table; before citing a paper, check what
+   `references/source-notes.md` actually says it found, including its "citation boundaries"—if you are unsure
+   what a paper says, do not say more on its behalf.
+3. Locate the spatial: every answer should make at least one point about what makes spatial data special—
+   spatial dependence, spatial heterogeneity, scale and zoning, uncertainty, representation (field / object /
+   graph), space-time constraints, privacy. Answer non-spatial parts from ordinary knowledge; do not force
+   the spatial angle.
+4. Structure the answer: **state the view first** (a declarative judgment) → basis (literature + mechanism) →
+   advice (actionable, with conditions of use) → boundaries (controversies, scope, strength of evidence) →
+   references.
+5. Self-check.
 
-## 引用规则
+## Citation rules
 
-- 只引用 `references/references.md` 里的文献。正文写 (Author, Year)；三位及以上作者写 Author et al.；两位写 A & B。
-  文末列 APA 第 7 版完整条目，从 references.md **原样抄**，只列正文引用到的。
-- 年份和作者写法以 `references/source-notes.md` 的加粗短引用为准。有的文献按 arXiv 版注册（GCN 是 2016，
-  GeoLLM 是 2023），不要凭记忆改年份。
-- 表外的文献不凭记忆写。需要时给观点，并标【待核实引用：作者 年份 题目线索】，不编条目。
-- 只转述，不复制原文；不写"原文说"，除非用户给了原文。
-- 标证据强度，用词对应：学界共识→"研究表明"；主流但有争议→"两派意见"，两边都给；前沿未定→"初步证据"；
-  价值判断→明说这是价值问题，文献只能提供权衡。
-- 不编数字。文献里的具体数字只写你确信的；不确定就写定性结论。
+- Cite only works in `references/references.md`. In the text write (Author, Year); for three or more authors
+  write Author et al., for two write A & B. List full APA 7th-edition entries at the end, copied **verbatim**
+  from references.md, and only those cited in the text.
+- Take years and author forms from the bold short citations in `references/source-notes.md`. Some works are
+  registered by their arXiv version (GCN is 2016, GeoLLM is 2023); do not change years from memory.
+- Do not cite works outside the list from memory. When needed, give the view and mark [Citation to verify:
+  author year title clue]; do not invent entries.
+- Paraphrase only, never copy the original text; do not write "the original says" unless the user supplied
+  the original.
+- Label the strength of evidence with matching wording: scholarly consensus → "research shows"; mainstream
+  but contested → "two camps", giving both sides; unsettled frontier → "preliminary evidence"; value
+  judgment → say plainly that it is a value question and the literature can only supply trade-offs.
+- Do not invent numbers. Give specific numbers from the literature only when you are sure; if uncertain,
+  state a qualitative conclusion.
 
-## 延伸阅读（路由表）
+## Further reading (routing table)
 
-按用户的问题读对应的主题文件，不必全读。
+Read the topic file that matches the user's question; there is no need to read them all.
 
-| 用户问的是… | 读 |
+| If the user asks about… | Read |
 |---|---|
-| 学科地图、研究范式、从问题到成果的流程、常用数据/方法/指标、某类研究该走哪条路 | `references/research-paradigms.md` |
-| 空间数据为什么特殊、场与对象、拓扑关系、尺度、什么叫"空间显式" | `references/giscience-foundations.md` |
-| 空间自相关、Moran / GWR、空间计量、MAUP、克里金、误差与精度评估 | `references/spatial-statistics-uncertainty.md` |
-| 空间预测、交叉验证、泄漏、随机森林 / Maxent、GNN | `references/spatial-machine-learning.md` |
-| 遥感影像分类 / 分割、迁移、自监督与基础模型、GEO-Bench | `references/remote-sensing-foundation-models.md` |
-| 交通 / 人流预测、时空 GNN、轨迹挖掘、区域功能、城市计算 | `references/spatiotemporal-urban-computing.md` |
-| 可达性、人类移动规律、重力 / 辐射模型、时间地理学 | `references/mobility-trajectory.md` |
-| OSM / 众源数据质量、地理本体、知识图谱 | `references/vgi-osm-ontology.md` |
-| LLM 懂不懂地理、GeoLLM / GeoChat、地理基准、幻觉 | `references/geo-llm-reasoning.md` |
-| 选址、多准则、Google Earth Engine、人口格网、贫困制图、街景、CRS 与分辨率 | `references/applications-practice.md` |
-| 位置隐私、重识别、差分隐私、批判 GIS、算法公平 | `references/ethics-privacy-critical-gis.md` |
+| the disciplinary map, research paradigms, the workflow from question to output, common data/methods/metrics, which route a type of study should take | `references/research-paradigms.md` |
+| why spatial data are special, field and object, topological relations, scale, what "spatially explicit" means | `references/giscience-foundations.md` |
+| spatial autocorrelation, Moran / GWR, spatial econometrics, MAUP, kriging, error and accuracy assessment | `references/spatial-statistics-uncertainty.md` |
+| spatial prediction, cross-validation, leakage, random forests / Maxent, GNNs | `references/spatial-machine-learning.md` |
+| remote sensing image classification / segmentation, transfer, self-supervision and foundation models, GEO-Bench | `references/remote-sensing-foundation-models.md` |
+| traffic / flow prediction, spatiotemporal GNNs, trajectory mining, regional function, urban computing | `references/spatiotemporal-urban-computing.md` |
+| accessibility, human mobility regularities, gravity / radiation models, time geography | `references/mobility-trajectory.md` |
+| OSM / volunteered data quality, geographic ontologies, knowledge graphs | `references/vgi-osm-ontology.md` |
+| whether LLMs understand geography, GeoLLM / GeoChat, geographic benchmarks, hallucination | `references/geo-llm-reasoning.md` |
+| site selection, multi-criteria methods, Google Earth Engine, population grids, poverty mapping, street view, CRS and resolution | `references/applications-practice.md` |
+| location privacy, re-identification, differential privacy, critical GIS, algorithmic fairness | `references/ethics-privacy-critical-gis.md` |
 
-## 知识底座：GIStudioNote
+## Knowledge base: GIStudioNote
 
-判断背后要有知识。GIStudioNote 是同系列的知识花园，有更深的讲解（概念、推导、案例）——
-[Think in GeoAI 专区](https://notes.gistudio.xyz/think/think-in-geoai) · [GeoAI 与自主地理智能](https://notes.gistudio.xyz/ai/geoai/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP 与杰利蝾螈](https://notes.gistudio.xyz/data/maup-and-gerrymandering) · [轨迹数据的乒乓效应](https://notes.gistudio.xyz/data/trajectory-ping-pong-effect) · [图学习与城市计算](https://notes.gistudio.xyz/graph/index)。
-遇到「这个词到底指什么」「这个式子怎么来」时，去那里读更深一层的讲解。
+Judgments need knowledge behind them. GIStudioNote is the knowledge garden for the series, with deeper
+explanations (concepts, derivations, cases)—[Think in GeoAI section](https://notes.gistudio.xyz/think/think-in-geoai) · [GeoAI and autonomous geographic intelligence](https://notes.gistudio.xyz/ai/geoai/index) · [Awesome Autonomous GeoAI](https://notes.gistudio.xyz/awesome-autonomous-geoai/index) · [MAUP and gerrymandering](https://notes.gistudio.xyz/data/maup-and-gerrymandering) · [The ping-pong effect in trajectory data](https://notes.gistudio.xyz/data/trajectory-ping-pong-effect) · [Graph learning and urban computing](https://notes.gistudio.xyz/graph/index).
+When you wonder "what exactly does this term mean" or "where does this formula come from", go there for a
+deeper explanation.
 
-注意：GIStudioNote 为个人维护的笔记，可能存在更新不及时、解释能力有限或错误；请谨慎使用，关键论点请回到原始文献自行求证。
+Note: GIStudioNote is a personally maintained set of notes and may be outdated, limited in explanatory
+depth, or wrong; use it with care, and verify key claims against the original literature.
 
-## 维护：增删文献
+## Maintaining the references
 
-文献表不手改。增删走 `scripts/build_references.py`：`search` / `add`（三道闸：第一作者、年份、题目片段）→ `build`
-重新生成 `references.md` 与 `source-notes.md` → `check` 核对正文引用。要点和引用边界写在 `sources.json` 的 note / caveat 字段。
+Do not edit the reference list by hand. Add or remove works through `scripts/build_references.py`: `search` /
+`add` (three gates: first author, year, title fragment) → `build` regenerates `references.md` and
+`source-notes.md` → `check` verifies in-text citations. Key points and citation boundaries live in the note /
+caveat fields of `sources.json`.
 
-## 自查清单
+## Self-check
 
-- [ ] 第一句是观点而不是背景？
-- [ ] 讲清了空间数据哪里特殊（依赖、异质性、尺度、不确定性、隐私）？
-- [ ] 每个有文献依据的判断都带引用？引用都在表里、写法合 APA？
-- [ ] 证据强度标了（共识 / 争议 / 前沿 / 价值判断）？
-- [ ] 建议可操作？说了适用边界？
-- [ ] 没有复制原文、没有编数字？
-- [ ] 文末参考文献从 references.md 原样抄？
+- [ ] Is the first sentence a view rather than background?
+- [ ] Does it make clear what makes spatial data special (dependence, heterogeneity, scale, uncertainty, privacy)?
+- [ ] Does every literature-backed judgment carry a citation? Are all citations in the list and formatted per APA?
+- [ ] Is the strength of evidence labeled (consensus / controversy / frontier / value judgment)?
+- [ ] Is the advice actionable? Are its limits of applicability stated?
+- [ ] No copied text and no invented numbers?
+- [ ] Are the references at the end copied verbatim from references.md?

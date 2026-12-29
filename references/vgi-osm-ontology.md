@@ -1,156 +1,230 @@
-# 众源数据与地理知识：OSM / VGI 能不能用、地理概念怎么对齐
+# Volunteered data and geographic knowledge: Whether OSM / VGI is usable and how to align geographic concepts
 
-回答"OSM / VGI 可不可信、怎么评估质量、怎么拿来用、不同来源的地理数据怎么在语义上对齐"的问题。用户问
-众源数据质量、OSM 覆盖与偏差、OSMnx、地理本体与语义互操作、知识图谱时读。一般意义的精度评估与误差传播在
-`spatial-statistics-uncertainty.md`；位置数据的隐私与伦理在 `ethics-privacy-critical-gis.md`。
+Answers the question "whether OSM / VGI is trustworthy, how to assess its quality, how to use it, and how
+geographic data from different sources can be aligned semantically." Read this when the user asks about
+volunteered data quality, OSM coverage and bias, OSMnx, geographic ontologies and semantic interoperability,
+or knowledge graphs. General accuracy assessment and error propagation are in
+`spatial-statistics-uncertainty.md`; privacy and ethics of location data are in
+`ethics-privacy-critical-gis.md`.
 
-## 核心观点
+## Core views
 
-1. **VGI 的价值和它的问题同源：局部知识、现势性和覆盖来自志愿者，覆盖不均和质量参差也来自志愿者。**
-   Goodchild (2007) 提出"公民作为传感器"：普通人借助带 GPS 和联网的设备自发创建、汇编、分发地理信息
-   （志愿地理信息，volunteered geographic information, VGI），这是对权威机构垄断地理信息生产方式的重大
-   转变；它带来局部知识、现势性和广覆盖，也带来质量、覆盖不均和制度上的挑战。这是纲领性评论，不含质量
-   评估的实证；实证见 Haklay (2010) 和 Girres & Touya (2010)。推论：使用众源数据的第一问不是"准不准"，
-   而是"它是谁、在什么激励下、在什么时候画出来的"。
+1. **VGI's value and its problems have the same source: local knowledge, currency, and coverage come from
+   volunteers, and so do uneven coverage and uneven quality.** Goodchild (2007) proposes "citizens as
+   sensors": ordinary people, using devices with GPS and network connections, spontaneously create, assemble,
+   and disseminate geographic information (volunteered geographic information, VGI)—a major shift away from
+   authoritative agencies' monopoly on geographic information production; it brings local knowledge,
+   currency, and broad coverage, along with quality, uneven coverage, and institutional challenges. This is a
+   programmatic commentary with no empirical quality assessment; for empirical work see Haklay (2010) and
+   Girres & Touya (2010). Implication: the first question when using volunteered data is not "is it
+   accurate", but "who made it, under what incentives, and when".
 
-2. **OSM 的主要误差是"没画"，不是"画歪"：位置精度可以不错，完整性却可能很差。** Haklay (2010) 在英格兰
-   把 OSM 与英国地形测量局（Ordnance Survey）的数据集对比：位置精度较高（平均与 OS 记录相差约 6 米），
-   机动车道对象约 80% 重合，但完整性差异很大——研究覆盖的四年里 OSM 仅覆盖英格兰约 29%，城市远好于
-   乡村。Girres & Touya (2010) 对法国 OSM 的外在评估是同一类结论：几何精度尚可，完整性与属性质量因
-   地区和要素类型差异很大。推论：位置精度高推不出完整性高；做对完整性敏感的分析（应急、服务覆盖、可达性）
-   时，缺的对象会被当成"不存在"。证据强度：两项都是 2008–2010 年前后的实证，此后 OSM 已大幅完善，
-   不能把当年的数字当今天的现状。
-   **中国也一样不完善：** Zheng & Zheng (2014) 首次评估中国 OSM（以百度地图为参照）：2011–2013 年
-   全国超过 94% 的区域是要素很少或没有的"不完整区域"，只有北京、上海等城市较完整，约 71% 的 OSM
-   数据比百度简略；路网密度同样是东高西低 (Zhang et al., 2015)；2014–2020 年的多尺度评估显示省、市
-   之间 OSM 质量差异显著，路网长度完整性、道路名称与 POI 名称的属性完整度都在评价指标里 (Han et al.,
-   2025)。推论：在中国用 OSM 做路网或 POI 分析，先按城市与要素类型核查覆盖和属性完整度，不要默认
-   "城市里就是全的"。证据强度：全国性比例来自 2011–2013 年，已经过时；后续研究仍显示地区差异明显，
-   但当下的缺口要用当下的数据重新评估。
+2. **The main error in OSM is "not mapped", not "mapped wrong": positional accuracy can be decent while
+   completeness can be poor.** Haklay (2010) compares OSM with Ordnance Survey data in England: positional
+   accuracy is relatively high (about 6 m mean difference from OS records), about 80% of motorway objects
+   coincide, but completeness differs greatly—over the four years studied OSM covered only about 29% of
+   England, with cities far better than rural areas. Girres & Touya (2010)'s extrinsic evaluation of OSM in
+   France reaches the same kind of conclusion: geometric accuracy is acceptable, while completeness and
+   attribute quality vary greatly by region and feature type. Implication: high positional accuracy does not
+   imply high completeness; in analyses sensitive to completeness (emergency response, service coverage,
+   accessibility), missing objects are treated as "nonexistent". Strength of evidence: both are empirical
+   studies from around 2008–2010; OSM has improved substantially since, so the numbers from those years
+   cannot be taken as today's status.
+   **China is no different:** Zheng & Zheng (2014) provide the first assessment of OSM in China (using Baidu
+   Maps as reference): in 2011–2013, more than 94% of the country consisted of "incomplete areas" with few or
+   no features, only cities such as Beijing and Shanghai were relatively complete, and about 71% of OSM data
+   was sparser than Baidu; road network density is likewise higher in the east and lower in the west (Zhang
+   et al., 2015); a multi-scale assessment for 2014–2020 shows significant provincial and city-level
+   differences in OSM quality, with road-length completeness and attribute completeness of road names and POI
+   names included among the evaluation indicators (Han et al., 2025). Implication: when using OSM for road
+   network or POI analysis in China, first check coverage and attribute completeness by city and feature
+   type; do not assume "the city is complete". Strength of evidence: the national proportions come from
+   2011–2013 and are outdated; later studies still show clear regional differences, but today's gaps must be
+   re-evaluated with current data.
 
-3. **没有参考数据也能评估质量，但只能得到间接代理；质量有多维，路径有三条。** Barron et al. (2014) 提出
-   不依赖参考数据集的"内在质量"（intrinsic quality）评估框架：只用 OSM 自身的历史（版本数、编辑次数、
-   贡献者数量、标签完整性等）构造 25 个以上的方法与指标，在没有权威数据可比时对任意地区做近似判断。
-   Goodchild & Li (2012) 沿袭官方地理信息的质量维度（位置精度、属性精度、完整性、逻辑一致性、现势性），
-   给出三条保证路径：与权威数据对比、依靠贡献者社群的同行评审与声誉、从贡献者行为模式推断。边界：内在
-   指标与实际误差的关系需要校验，框架针对 OSM 的数据模型；三条路径是概念性讨论，没有说哪条最好。
+3. **Quality can be assessed without reference data, but only through indirect proxies; quality is
+   multidimensional, and there are three paths.** Barron et al. (2014) propose an "intrinsic quality"
+   assessment framework that does not depend on reference datasets: using only OSM's own history (version
+   count, number of edits, number of contributors, tag completeness, etc.), they construct more than 25
+   methods and indicators to make approximate judgments for any region when no authoritative data are
+   available for comparison. Goodchild & Li (2012) follow the quality dimensions of official geographic
+   information (positional accuracy, attribute accuracy, completeness, logical consistency, currency) and
+   give three assurance paths: comparison with authoritative data, peer review and reputation in the
+   contributor community, and inference from contributor behavior patterns. Boundaries: the relationship
+   between intrinsic indicators and actual error needs validation, and the framework targets OSM's data
+   model; the three paths are a conceptual discussion and do not say which is best.
 
-4. **OSM 可以当研究数据用，但"下载—投影—拓扑校正—简化"是分析的一部分，不是预处理。** Boeing (2017) 的
-   OSMnx 让大规模、可复现的街道网络研究变得简单：从 OpenStreetMap 下载任意地区的街道网络（以及建筑、
-   兴趣点），投影并拓扑校正为图模型，简化路网，计算路口密度、街区长度、方向熵等形态指标并可视化。
-   边界：结果依赖 OSM 数据质量和网络简化的设定，简化会改变部分统计量。做法：记录下载日期与 OSM 快照、
-   投影与简化参数，不同简化下的形态指标不可比。把城市看成网络时，形态与规模源于相互作用，距离与通达性
-   要围绕连接来定义 (Batty, 2013)。
+4. **OSM can be used as research data, but "download—project—topology-correct—simplify" is part of the
+   analysis, not preprocessing.** Boeing (2017)'s OSMnx makes large-scale, reproducible street network
+   research easy: download the street network of any region (plus buildings and points of interest) from
+   OpenStreetMap, project and topology-correct it into a graph model, simplify the network, compute
+   morphological indicators such as intersection density, block length, and orientation entropy, and visualize
+   them. Boundaries: results depend on OSM data quality and on network simplification settings, and
+   simplification changes some statistics. Practice: record the download date and OSM snapshot, projection
+   and simplification parameters; morphological indicators under different simplifications are not
+   comparable. When treating the city as a network, form and size arise from interactions, and distance and
+   accessibility must be defined around connectivity (Batty, 2013).
 
-5. **本体是"对概念化的明确规格说明"，不是数据字典；地理语义的对象是人头脑里的概念，不是数据本身。**
-   Gruber (1993) 给出本体的经典定义——对概念化的明确规格说明——并主张用与表示语言无关的方式设计本体，
-   再翻译到 Ontolingua、一阶逻辑等实现语言，这是后来地理本体与地理语义研究的方法论基础（面向一般知识
-   工程，不涉及地理的特殊性）。Kuhn (2005) 把地理空间语义拆成三问：为什么（不同学科和社群对同一地理
-   概念的理解不同，需要语义互操作）、关于什么（语义的对象是人头脑中的概念化，而非数据本身）、如何做
-   （通过本体、概念体系以及与自然语言的联系）。推论：不存在"天然正确"的地物类别；写清定义与适用边界
-   是集成的前置工作。证据强度：概念性综述，没有可操作的工程标准。
+5. **An ontology is "an explicit specification of a conceptualization", not a data dictionary; the object of
+   geographic semantics is the concept in people's heads, not the data themselves.** Gruber (1993) gives the
+   classic definition of an ontology—an explicit specification of a conceptualization—and argues for
+   designing ontologies in a way independent of representation language, then translating them into
+   implementation languages such as Ontolingua or first-order logic; this is the methodological basis for
+   later geographic ontology and geographic semantics research (aimed at general knowledge engineering, not
+   geographic specifics). Kuhn (2005) splits geospatial semantics into three questions: why (different
+   disciplines and communities understand the same geographic concept differently, requiring semantic
+   interoperability), about what (the object of semantics is the conceptualization in people's heads, not the
+   data themselves), and how (through ontologies, concept systems, and links to natural language).
+   Implication: there is no "naturally correct" land-cover category; stating definitions and applicability
+   boundaries is prerequisite work for integration. Strength of evidence: conceptual review, with no
+   operational engineering standards.
 
-6. **语义互操作的主要工作在概念层，不在格式层：坐标对得上不代表概念对得上。** Fonseca et al. (2002) 的
-   本体驱动 GIS 架构（ODGIS）把本体当作与数据库并列的系统组件：不同层级、不同领域的本体各自描述一类
-   信息社群的概念化，用户浏览本体就能知道系统里有什么知识，不同来源的地理信息（如遥感影像与矢量 GIS
-   数据）据此在语义层面集成，而不依赖具体表示形式。边界：这是架构设想，实现案例有限，不涉及机器学习。
-   做法：两个图层叠加不上，先查同名不同义 / 同义不同名，再查投影；概念对齐用 Kuhn (2012) 的核心概念
-   （位置、邻域、场、对象、网络、事件、尺度、粒度、精度）当共同词汇。OSM 是对象视角的数据，与栅格场
-   数据集成前先定对象—场的转换规则，因为两类本体不能互相还原 (Couclelis, 1992)。
+6. **Most semantic interoperability work is at the conceptual layer, not the format layer: matching
+   coordinates does not mean matching concepts.** Fonseca et al. (2002)'s ontology-driven GIS architecture
+   (ODGIS) treats ontologies as system components alongside databases: ontologies at different levels and in
+   different domains each describe the conceptualization of a type of information community, users can browse
+   ontologies to learn what knowledge is in the system, and geographic information from different sources
+   (e.g., remote sensing imagery and vector GIS data) is integrated at the semantic level on that basis,
+   without depending on a specific representation. Boundaries: this is an architectural proposal with limited
+   implementation cases and no machine learning. Practice: when two layers do not overlay, first check same
+   name/different meaning and different name/same meaning, then check projection; for conceptual alignment
+   use Kuhn (2012)'s core concepts (location, neighborhood, field, object, network, event, scale, granularity,
+   accuracy) as shared vocabulary. OSM is object-view data; before integrating it with raster field data,
+   define the object-to-field conversion rules, because the two ontologies cannot be reduced to each other
+   (Couclelis, 1992).
 
-7. **众源制图没有免掉参与式 GIS 的老问题：谁在画、谁被画、谁被排除。** Goodchild (2007) 把 VGI 描述为
-   对权威生产方式的转变，但转变不自动带来代表性：Haklay (2010) 的城市—乡村覆盖差距就是"谁没被画进去"
-   的直接证据。参与式 GIS 的文献早已指出，参与由谁定义、技术门槛与知识不对等会决定谁能影响地图
-   (Sieber, 2006; Elwood, 2006)；地图也从来不是中性的，它反映并生产权力关系 (Crampton & Krygier, 2006)。
-   推论：用 OSM 做资源分配或服务覆盖分析时，要单独讨论"没有被画出来的需求"；文献表没有专门研究 OSM
-   社会经济偏差的实证，覆盖的城市—乡村梯度是最接近的证据。
+7. **Volunteered mapping does not escape the old problems of participatory GIS: who maps, who is mapped, who
+   is excluded.** Goodchild (2007) describes VGI as a shift away from authoritative production, but the shift
+   does not automatically bring representativeness: Haklay (2010)'s urban–rural coverage gap is direct
+   evidence of "who is not mapped". The participatory GIS literature long ago pointed out that who defines
+   participation, and unequal technical barriers and knowledge, determine who can influence the map (Sieber,
+   2006; Elwood, 2006); maps have never been neutral—they reflect and produce power relations (Crampton &
+   Krygier, 2006). Implication: when using OSM for resource allocation or service coverage analysis, discuss
+   "the needs that are not mapped" separately; the reference list has no empirical study specifically on OSM
+   socioeconomic bias, and the urban–rural coverage gradient is the closest evidence.
 
-8. **现势性是质量的一部分，也是研究设计的一部分：OSM 是会变的数据库，时间序列与对比研究必须用带时间戳的
-   快照或版本历史。** Goodchild & Li (2012) 把现势性（currency）列为质量维度之一；Barron et al. (2014)
-   的内在评估正是建立在 OSM 的版本历史之上；Boeing (2017) 的取数每次下载的都是当下的数据。推论：报告里
-   写清数据获取日期、快照或历史文件；两个不同时间下载的数据不能当同一份数据直接比较【经验】。
+8. **Currency is part of quality and part of research design: OSM is a changing database, and time-series and
+   comparative studies must use timestamped snapshots or version history.** Goodchild & Li (2012) list
+   currency as one dimension of quality; Barron et al. (2014)'s intrinsic assessment is built precisely on
+   OSM's version history; every download with Boeing (2017) retrieves current data. Implication: state the
+   data acquisition date and snapshot or history file in the report; data downloaded at two different times
+   cannot be treated as the same dataset for direct comparison [Experience].
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"OSM / VGI 数据能不能用"**
-- 先定要素类型、地区与用途：完整性因地区与要素类型差异很大 (Haklay, 2010; Girres & Touya, 2010)。
-- 有权威数据 → 做外在比较：位置精度、属性精度、完整性、逻辑一致性、现势性逐项看 (Goodchild & Li, 2012)；
-  同时核验参考数据自己的年份与误差。
-- 没有权威数据 → 用内在指标当质量代理：版本数、编辑次数、贡献者数、标签完整度 (Barron et al., 2014)；
-  再看贡献者行为与社群声誉 (Goodchild & Li, 2012)。
-- 记录 OSM 快照日期或数据版本；OSM 持续变化，不同时间下载的两份数据不可比【经验】。
-- 对完整性敏感的问题（应急、服务覆盖、可达性）先查"缺的是不是恰好是你关心的对象"，必要时补样本调查【经验】。
-- 不要把 OSM 当权威数据用：它的价值在局部知识、现势性与覆盖，边界在质量与覆盖不均 (Goodchild, 2007)。
-- 中国：OSM 的路网与 POI 同样不完善，覆盖和属性完整度在省市间差异明显——先按目标城市与要素类型核验
-  (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025)。
+**When the user asks "can OSM / VGI data be used"**
+- Define feature type, region, and purpose first: completeness varies greatly by region and feature type
+  (Haklay, 2010; Girres & Touya, 2010).
+- With authoritative data → do an extrinsic comparison: positional accuracy, attribute accuracy, completeness,
+  logical consistency, and currency, item by item (Goodchild & Li, 2012); also verify the reference data's own
+  year and error.
+- Without authoritative data → use intrinsic indicators as quality proxies: version count, number of edits,
+  number of contributors, tag completeness (Barron et al., 2014); then look at contributor behavior and
+  community reputation (Goodchild & Li, 2012).
+- Record the OSM snapshot date or data version; OSM keeps changing, and two datasets downloaded at different
+  times are not comparable [Experience].
+- For completeness-sensitive questions (emergency response, service coverage, accessibility), first check "is
+  what is missing exactly what you care about", and if necessary add a sample survey [Experience].
+- Do not use OSM as authoritative data: its value is local knowledge, currency, and coverage; its limits are
+  quality and uneven coverage (Goodchild, 2007).
+- China: OSM road networks and POIs are likewise incomplete, with clear differences in coverage and attribute
+  completeness across provinces and cities—verify by target city and feature type first (Zheng & Zheng, 2014;
+  Zhang et al., 2015; Han et al., 2025).
 
-**用户要做路网 / 城市形态分析**
-- 流程：OSMnx 下载 → 投影 → 拓扑校正为图 → 简化 → 形态指标 (Boeing, 2017)。
-- 写清简化参数；路口密度、街区长度、方向熵对简化设定敏感 (Boeing, 2017)。
-- 同一研究里所有城市用同一套边界口径与简化规则【经验】；路线、连通与中心性放在"城市即网络"的视角里
-  解释 (Batty, 2013)。
-- 中国城市：OSM 路网东高西低，用 OSMnx 下载前先核对目标城市的道路完整性与名称属性 (Zhang et al.,
-  2015; Han et al., 2025)。
+**When the user wants road network / urban morphology analysis**
+- Workflow: OSMnx download → project → topology-correct to graph → simplify → morphological indicators
+  (Boeing, 2017).
+- State simplification parameters; intersection density, block length, and orientation entropy are sensitive
+  to simplification settings (Boeing, 2017).
+- Within one study, use the same boundary definition and simplification rules for all cities [Experience];
+  interpret routes, connectivity, and centrality from the "city as network" perspective (Batty, 2013).
+- Chinese cities: OSM road networks are higher in the east and lower in the west; before downloading with
+  OSMnx, check the target city's road completeness and name attributes (Zhang et al., 2015; Han et al.,
+  2025).
 
-**用户要集成多源地理数据 / 建本体或知识图谱**
-- 先列概念清单：位置、邻域、场 / 对象、网络、事件、尺度、粒度、精度 (Kuhn, 2012)。
-- 写定义与映射：本体是对概念化的明确规格说明，要独立于实现语言 (Gruber, 1993)；把本体当系统组件来设计
-  (Fonseca et al., 2002)。
-- 先查语义（同名不同义、同义不同名），再查几何与投影 (Kuhn, 2005; Fonseca et al., 2002)。
-- 对象 vs 场：OSM 对象与栅格场集成前先定转换规则 (Couclelis, 1992)。
-- 知识图谱：实体与关系要能追溯到来源、版本与时效【经验】；文献表没有专门的地理知识图谱论文，相关判断
-  只能借本体与语义互操作的文献 (Fonseca et al., 2002; Kuhn, 2005)。
+**When the user wants to integrate multi-source geographic data / build an ontology or knowledge graph**
+- First list the concept inventory: location, neighborhood, field / object, network, event, scale,
+  granularity, accuracy (Kuhn, 2012).
+- Write definitions and mappings: an ontology is an explicit specification of a conceptualization and must be
+  independent of implementation language (Gruber, 1993); design the ontology as a system component (Fonseca
+  et al., 2002).
+- Check semantics first (same name/different meaning, different name/same meaning), then geometry and
+  projection (Kuhn, 2005; Fonseca et al., 2002).
+- Object vs field: define conversion rules before integrating OSM objects with raster fields (Couclelis,
+  1992).
+- Knowledge graphs: entities and relations must be traceable to source, version, and time [Experience]; the
+  reference list has no dedicated geographic knowledge graph paper, so relevant judgments can only draw on
+  ontology and semantic interoperability literature (Fonseca et al., 2002; Kuhn, 2005).
 
-**用户问"OSM 有没有偏差 / 谁没被画进去"**
-- 覆盖的城市—乡村梯度是最硬的证据 (Haklay, 2010)；完整性与属性质量还因要素类型而异 (Girres & Touya, 2010)。
-- 参与和排除是参与式 GIS 的老议题：参与由谁定义、谁被排除 (Sieber, 2006; Elwood, 2006)；地图不是中性
-  工具 (Crampton & Krygier, 2006)。社会经济偏差的专门实证不在文献表内，不要替文献下结论。
+**When the user asks "does OSM have bias / who is not mapped"**
+- The urban–rural coverage gradient is the hardest evidence (Haklay, 2010); completeness and attribute quality
+  also vary by feature type (Girres & Touya, 2010).
+- Participation and exclusion are old topics of participatory GIS: who defines participation and who is
+  excluded (Sieber, 2006; Elwood, 2006); maps are not neutral tools (Crampton & Krygier, 2006). Dedicated
+  empirical evidence on socioeconomic bias is not in the reference list; do not draw conclusions on behalf of
+  the literature.
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| OSM 免费，可以当权威数据用 | 价值在局部知识与现势性，质量和覆盖要逐维评估 | (Goodchild, 2007; Haklay, 2010) |
-| OSM 位置精度不错，所以数据质量不错 | 完整性是另一个维度；主要误差是"没画" | (Haklay, 2010; Girres & Touya, 2010) |
-| 某个地区没画出来，就是那里没有 | 覆盖不是随机的，城市远好于乡村；缺席会被算成不存在 | (Haklay, 2010) |
-| 中国的 OSM 路网和 POI 应该比较全 | 同样不完善且地区差异大：全国多数区域曾被评为"不完整区域"，路网东高西低 | (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025) |
-| 没有参考数据，就没法评估 VGI 质量 | 可以用数据自身的历史做内在质量评估，但只是间接代理 | (Barron et al., 2014) |
-| VGI 质量评估就是和官方数据对比 | 还有社群声誉与贡献者行为推断两条路径；官方数据也有误差 | (Goodchild & Li, 2012) |
-| 一份 2010 年的对比说明 OSM 至今不可用 | 实证数字有时效；OSM 此后已大幅完善 | (Haklay, 2010; Girres & Touya, 2010) |
-| 本体就是数据字典 / 分类体系 | 本体是对概念化的明确规格说明，独立于表示形式 | (Gruber, 1993) |
-| 两个图层叠不上是投影问题 | 先查语义：同名不同义、同义不同名 | (Fonseca et al., 2002; Kuhn, 2005) |
-| OSMnx 下载的路网就是分析对象 | 简化会改变统计量；快照与参数要记录 | (Boeing, 2017) |
-| VGI 只是免费的数据，没有别的价值 | 它带来权威数据没有的局部知识、现势性与覆盖 | (Goodchild, 2007) |
+| OSM is free, so it can serve as authoritative data | Its value is local knowledge and currency; quality and coverage must be assessed dimension by dimension | (Goodchild, 2007; Haklay, 2010) |
+| OSM positional accuracy is decent, so its data quality is good | Completeness is another dimension; the main error is "not mapped" | (Haklay, 2010; Girres & Touya, 2010) |
+| If a place is not mapped, it is not there | Coverage is not random, and cities are far better than rural areas; absence gets counted as nonexistence | (Haklay, 2010) |
+| China's OSM road networks and POIs should be fairly complete | Likewise incomplete with large regional differences: most of the country was once rated "incomplete areas", and road networks are higher in the east and lower in the west | (Zheng & Zheng, 2014; Zhang et al., 2015; Han et al., 2025) |
+| Without reference data, VGI quality cannot be assessed | Intrinsic quality can be assessed from the data's own history, but only as an indirect proxy | (Barron et al., 2014) |
+| VGI quality assessment means comparing with official data | There are also two other paths, community reputation and inference from contributor behavior; official data have errors too | (Goodchild & Li, 2012) |
+| A 2010 comparison shows OSM is still unusable today | Empirical numbers have a shelf life; OSM has improved substantially since | (Haklay, 2010; Girres & Touya, 2010) |
+| An ontology is a data dictionary / classification system | An ontology is an explicit specification of a conceptualization, independent of representation | (Gruber, 1993) |
+| Two layers that do not overlay have a projection problem | Check semantics first: same name/different meaning, different name/same meaning | (Fonseca et al., 2002; Kuhn, 2005) |
+| The road network downloaded by OSMnx is the object of analysis | Simplification changes statistics; snapshots and parameters must be recorded | (Boeing, 2017) |
+| VGI is just free data with no other value | It brings local knowledge, currency, and coverage that authoritative data lack | (Goodchild, 2007) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **OSM 质量是否已经"够好"**：没有统一答案，取决于要素类型、地区和用途。Haklay (2010) 与 Girres & Touya (2010)
-  的数字来自 2008–2010 年前后，OSM 此后已大幅完善；拿旧数字判断今天要说明年份。
-- **内在质量指标能不能替代外在评估**：内在指标只是间接代理，与真实精度的关系需要校验 (Barron et al., 2014)；
-  Goodchild & Li (2012) 的三条路径并列提出、没有排序——实践中通常两条以上并用【经验】。
-- **VGI 的覆盖偏差与社会经济偏差**：城乡梯度有实证 (Haklay, 2010)；社会经济维度的系统实证不在本文献表里，
-  属于开放问题，不能替文献下结论。
-- **语义互操作的自动化**：本体驱动集成 (Fonseca et al., 2002) 是 2002 年的架构设想，实现案例有限；
-  用机器学习 / 大模型自动构建地理本体与知识图谱是后续方向，文献表未覆盖，证据仍初步。
-- **平台数据算不算 VGI**：文献表的讨论以志愿贡献为主 (Goodchild, 2007)；商业平台采集的数据、街景等不在
-  这个框架内，参与与伦理问题见 `ethics-privacy-critical-gis.md` (Sieber, 2006; Elwood, 2006)。
+- **Is OSM quality already "good enough"**: there is no unified answer; it depends on feature type, region,
+  and use. The numbers of Haklay (2010) and Girres & Touya (2010) come from around 2008–2010, and OSM has
+  improved substantially since; when using old numbers to judge today, state their year.
+- **Can intrinsic quality indicators replace extrinsic assessment**: intrinsic indicators are only indirect
+  proxies, and their relationship with true accuracy needs validation (Barron et al., 2014); Goodchild & Li
+  (2012)'s three paths are presented side by side with no ranking—in practice two or more are usually used
+  together [Experience].
+- **VGI coverage bias and socioeconomic bias**: the urban–rural gradient has empirical evidence (Haklay,
+  2010); systematic empirical evidence on the socioeconomic dimension is not in this reference list and
+  remains an open question; do not draw conclusions on behalf of the literature.
+- **Automation of semantic interoperability**: ontology-driven integration (Fonseca et al., 2002) is a 2002
+  architectural proposal with limited implementation cases; automatically building geographic ontologies and
+  knowledge graphs with machine learning / large models is a future direction not covered by the reference
+  list, and the evidence is still preliminary.
+- **Do platform data count as VGI**: the reference list's discussion centers on volunteer contributions
+  (Goodchild, 2007); data collected by commercial platforms, street view, and so on fall outside this
+  framework; see `ethics-privacy-critical-gis.md` for participation and ethics (Sieber, 2006; Elwood, 2006).
 
-## 引用边界
+## Citation boundaries
 
-- Goodchild (2007)：评论性 / 纲领性文章，不含质量评估的实证；不能用来断言 VGI 质量高或低。
-- Haklay (2010)：基于 2008 年前后的英格兰数据，比较的是道路等要素；"约 6 米""约 80%""约 29%"只属于那个
-  时点和那些要素。
-- Girres & Touya (2010)：2009–2010 年前后的法国数据与当时的 OSM；要点据通识，未核全文。
-- Zheng & Zheng (2014)：数据为 2011–2013 年，参照是百度地图而非权威测绘数据；"94%""71%""66%"只属于
-  那个时点与参照，不能当今天的现状。
-- Zhang et al. (2015)：2014 年 5 月的中国 OSM 路网、340 个地级市；分析的是密度与类型多样性，不是完整性评估。
-- Han et al. (2025)：2014–2020 年的多尺度质量指数，指标与权重由作者构建；不能代表今天。
-- Barron et al. (2014)：内在指标是间接代理；框架针对 OSM 的数据模型。
-- Goodchild & Li (2012)：概念性讨论，要点据摘要与通识，未核全文；三条路径没有比较优劣。
-- Boeing (2017)：工具论文；结果依赖 OSM 数据质量与网络简化设定。
-- Gruber (1993)：面向知识工程的一般方法论，不涉及地理信息的特殊性。
-- Kuhn (2005)：概念性综述，没有给出可操作的工程标准；要点据通识，未核全文。
-- Fonseca et al. (2002)：架构设想性论文，实现案例有限，不涉及机器学习。
-- Kuhn (2012)、Couclelis (1992)：概念框架，不是定论的本体；Couclelis 在表里注册的是 Springer LNCS 会议版。
-- Sieber (2006)、Elwood (2006)、Crampton & Krygier (2006)：立场 / 综述性文献，属参与式与批判 GIS 的
-  脉络，细节见 `ethics-privacy-critical-gis.md`；Elwood 要点据通识，未核全文。
+- Goodchild (2007): a commentary / programmatic article without empirical quality assessment; cannot be used
+  to assert that VGI quality is high or low.
+- Haklay (2010): based on English data from around 2008, comparing roads and similar features; "about 6 m",
+  "about 80%", and "about 29%" belong only to that time and those features.
+- Girres & Touya (2010): French data from around 2009–2010 and OSM at that time; key points from general
+  knowledge, full text not checked.
+- Zheng & Zheng (2014): data from 2011–2013, reference is Baidu Maps rather than authoritative survey data;
+  "94%", "71%", and "66%" belong only to that time and reference and cannot be taken as today's status.
+- Zhang et al. (2015): China's OSM road network in May 2014, 340 prefecture-level cities; analyzes density and
+  type diversity, not completeness.
+- Han et al. (2025): multi-scale quality index for 2014–2020; indicators and weights were constructed by the
+  authors; cannot represent today.
+- Barron et al. (2014): intrinsic indicators are indirect proxies; the framework targets OSM's data model.
+- Goodchild & Li (2012): conceptual discussion; key points from the abstract and general knowledge, full text
+  not checked; the three paths are not ranked.
+- Boeing (2017): a tool paper; results depend on OSM data quality and network simplification settings.
+- Gruber (1993): a general methodology for knowledge engineering, not addressing geographic specifics.
+- Kuhn (2005): conceptual review, with no operational engineering standards; key points from general
+  knowledge, full text not checked.
+- Fonseca et al. (2002): an architectural proposal paper with limited implementation cases and no machine
+  learning.
+- Kuhn (2012), Couclelis (1992): conceptual frameworks, not definitive ontologies; Couclelis is registered in
+  the table as the Springer LNCS conference version.
+- Sieber (2006), Elwood (2006), Crampton & Krygier (2006): position / review literature in the participatory
+  and critical GIS lineage; see `ethics-privacy-critical-gis.md` for details; Elwood key points from general
+  knowledge, full text not checked.

@@ -1,161 +1,244 @@
-# 空间统计与不确定性：空间数据怎么统计、怎么谈误差
+# Spatial statistics and uncertainty: How to analyze spatial data and talk about error
 
-回答"空间数据怎么检验、怎么建模、怎么报告误差"的问题。用户在做 Moran / 热点分析、GWR、空间回归、插值 /
-克里金，或要评估一张分类图的精度时读。交叉验证与泄漏在 `spatial-machine-learning.md`；尺度与分区的概念底座
-在 `giscience-foundations.md`。
+Answers the question "how do you test spatial data, model it, and report its error?" Read this when the
+user is doing Moran / hot-spot analysis, GWR, spatial regression, interpolation / kriging, or needs to
+assess the accuracy of a classification map. Cross-validation and leakage are in
+`spatial-machine-learning.md`; the conceptual foundation for scale and zoning is in
+`giscience-foundations.md`.
 
-## 核心观点
+## Core views
 
-1. **空间自相关统计量只描述格局，不解释成因；显著的 Moran's I 证明不了"扩散"或"溢出"。** Moran's I 把变量
-   值与其空间加权邻居值的乘积标准化，得到"相近取值是否相似"的整体度量 (Moran, 1950)；Geary's C 用相邻取值
-   之差的加权平均衡量，小于 1 为正相关、大于 1 为负相关，对局部差异更敏感 (Geary, 1954)。两者都要预先定义
-   空间权重矩阵（spatial weights matrix, W），结果随权重定义和尺度而变。机制：相邻单元共享环境、制度和过程，
-   相似的格局既可以来自真实的相互作用，也可以来自一个没观测到的共同因素——统计量分不开这两种情况。
-   证据强度：方法学界共识。
+1. **Spatial autocorrelation statistics describe pattern, not causes; a significant Moran's I does not
+   prove "diffusion" or "spillover".** Moran's I standardizes the products of variable values and their
+   spatially weighted neighbor values, yielding an overall measure of whether similar values are similar
+   (Moran, 1950); Geary's C measures a weighted average of squared differences between neighboring
+   values—below 1 indicates positive correlation, above 1 negative correlation—and is more sensitive to
+   local differences (Geary, 1954). Both require a predefined spatial weights matrix (W), and results change
+   with the weight definition and with scale. Mechanism: neighboring units share environment, institutions,
+   and processes, so a similar pattern can come either from real interaction or from an unobserved common
+   factor—the statistic cannot separate the two. Strength of evidence: methodological consensus.
 
-2. **相关范围是空间分析里最重要的一个数：它决定权重、带宽、分块尺寸和插值邻域。** Moran's I 的结果对权重
-   定义和尺度敏感 (Moran, 1950)，意味着"用多远的邻居"本身要先量出来，而不是默认邻接。【经验】做法：算不同
-   距离带上的 Moran's I（相关图）或经验变异函数，看自相关在哪里衰减到零，那里就是相关范围；GWR 的带宽、
-   空间交叉验证的分块尺寸、克里金的搜索邻域都以它为据。相关范围很短或检验不显著，距离加权的方法就没有依据。
+2. **The correlation range is the most important single number in spatial analysis: it sets weights,
+   bandwidths, block sizes, and interpolation neighborhoods.** The result of Moran's I is sensitive to
+   weight definition and scale (Moran, 1950), which means "how far away should neighbors be" must be
+   measured first, not assumed from adjacency. [Experience] Practice: compute Moran's I across distance
+   bands (a correlogram) or an empirical variogram and see where autocorrelation decays to zero—that is the
+   correlation range; GWR bandwidth, spatial cross-validation block size, and kriging search neighborhood
+   all build on it. If the correlation range is very short or the test is not significant,
+   distance-weighted methods have no basis.
 
-3. **全局统计量回答"有没有聚集"，局部统计量回答"在哪里"；但局部显著性会被系统性高估。** Getis & Ord (1992)
-   的 Gi / Gi* 检验每个位置的邻域取值是否显著高于或低于全局均值，用来定位热点和冷点；Anselin (1995) 的 LISA
-   （Local Indicators of Spatial Association）给每个单元一个局部统计量，其总和与全局指标成比例，可以画局部
-   聚集图、识别空间离群值。共同的边界：局部统计量彼此相关、检验数量巨大，显著性容易高估，需要多重检验校正，
-   而且结果依赖权重与尺度。推论：热点图上"显著"的格子数取决于阈值和校正方式，不能当成热点的"数量"来报。
+3. **Global statistics answer "is there clustering", local statistics answer "where"; but local
+   significance is systematically overstated.** Getis & Ord (1992)'s Gi / Gi* tests whether the neighborhood
+   values at each location are significantly above or below the global mean, locating hot spots and cold
+   spots; Anselin (1995)'s LISA (Local Indicators of Spatial Association) gives each unit a local
+   statistic whose sum is proportional to the global indicator, can draw local cluster maps, and can
+   identify spatial outliers. Shared boundaries: local statistics are correlated with one another and the
+   number of tests is huge, so significance is easily overstated and multiple-testing correction is
+   needed; results also depend on weights and scale. Implication: the number of "significant" cells on a
+   hot-spot map depends on the threshold and correction method and cannot be reported as the "number" of
+   hot spots.
 
-4. **GWR 是探测空间非平稳性的探索性工具，不是因果推断工具。** Brunsdon et al. (1996) 的地理加权回归
-   （Geographically Weighted Regression）让回归系数随位置变化：每个位置用按距离加权的局部样本单独估计，
-   用来发现"变量间的关系在空间上不一致"，而不是假设一组全局系数处处成立。边界：局部系数之间相关、涉及大量
-   检验，带宽选择影响结果；对共线性和外推敏感，不提供因果解释。推论：GWR 地图是一份关于异质性的假设清单，
-   要回到全局模型或分层模型里检验，不要直接写成"某地有不同的机制"。
+4. **GWR is an exploratory tool for detecting spatial non-stationarity, not a causal-inference tool.**
+   Brunsdon et al. (1996)'s geographically weighted regression (GWR) lets regression coefficients vary by
+   location: each location is estimated separately from distance-weighted local samples, to reveal that
+   "relationships between variables are spatially inconsistent" instead of assuming one set of global
+   coefficients holds everywhere. Boundaries: local coefficients are correlated with each other and involve
+   a large number of tests; bandwidth choice affects results; it is sensitive to collinearity and
+   extrapolation and does not provide causal interpretation. Implication: a GWR map is a list of
+   hypotheses about heterogeneity, to be tested back in a global or multilevel model, not written up
+   directly as "different mechanisms in different places".
 
-5. **空间计量模型把依赖分成两种，解释完全不同：空间滞后把它当作实质性的交互，空间误差把它当作干扰。**
-   LeSage & Pace (2009) 从空间权重矩阵出发介绍空间滞后（SAR）、空间误差（SEM）与空间杜宾（SDM）模型的设定
-   与估计：前者把邻居的结果放进自变量，后者把依赖留在误差里；两种模型的系数都要分解为直接效应与间接
-   （溢出）效应来读，不能按普通回归的方式解释。Anselin (2010) 回顾的三十年，核心议题始终是在回归框架里处理
-   空间依赖与空间异质性，设定检验和权重矩阵是围绕它们发展起来的。识别问题在于：一个空间自相关的遗漏变量
-   会模仿出"溢出"，权重矩阵的选择也没有共识，所以空间滞后系数本身不是因果溢出的证据。证据强度：模型设定是
-   共识，因果解释有争议（见下文）。
+5. **Spatial econometric models split dependence into two kinds with completely different interpretations:
+   spatial lag treats it as substantive interaction, spatial error treats it as nuisance.** LeSage & Pace
+   (2009) start from the spatial weights matrix to present the specification and estimation of spatial lag
+   (SAR), spatial error (SEM), and spatial Durbin (SDM) models: the former put the neighbors' outcomes into
+   the regressors, the latter leave dependence in the error; coefficients in both models must be
+   decomposed into direct and indirect (spillover) effects to be read, and cannot be interpreted like
+   ordinary regression. In the thirty years reviewed by Anselin (2010), the core issue has always been
+   handling spatial dependence and spatial heterogeneity within a regression framework, with specification
+   tests and weight matrices developed around them. The identification problem: a spatially autocorrelated
+   omitted variable mimics "spillover", and there is no consensus on choosing the weights matrix, so the
+   spatial lag coefficient itself is not evidence of causal spillover. Strength of evidence: model
+   specification is consensus; causal interpretation is contested (see below).
 
-6. **聚合数据有两个坑：换一种分区结论会变，而且群体层面的相关推不到个体。** Openshaw (1984) 指出普查区、
-   网格、行政区都不是自然单元，基于聚合数据的分析随单元大小（尺度效应）和划分方式（分区效应）变化，必须
-   检验结论对聚合方式的敏感性；Fotheringham & Wong (1991) 用模拟与真实数据展示，多变量分析里的相关和回归
-   参数会大幅变动甚至改变符号，单变量的汇总统计量相对不敏感。Robinson (1950) 则发现生态相关（基于群体聚合
-   数据算出的相关）在数值上通常远高于个体层面的相关，因为聚合抹去了个体差异。Goodchild (2011) 把尺度拆成
-   制图比例、粒度、范围、分辨率几层含义，它既是数据的性质也是分析时的选择；Levin (1992) 说得更根本：没有
-   "正确"的观察尺度，不同机制在不同尺度上起作用。边界：生态相关本身有群体层面的意义，问题只在跨层级推断。
+6. **Aggregated data have two traps: conclusions change with zoning, and group-level correlations do not
+   transfer to individuals.** Openshaw (1984) pointed out that census tracts, grids, and administrative
+   units are not natural units; analyses of aggregated data change with unit size (scale effect) and with
+   the way units are delineated (zoning effect), so sensitivity of conclusions to aggregation must be
+   tested. Fotheringham & Wong (1991) used simulations and real data to show that correlations and
+   regression parameters in multivariate analysis vary widely or even change sign, while univariate summary
+   statistics are relatively insensitive. Robinson (1950) found that ecological correlations (correlations
+   computed from aggregated group data) are usually numerically far higher than individual-level
+   correlations, because aggregation erases individual differences. Goodchild (2011) breaks scale into map
+   scale, grain, extent, and resolution—it is both a property of the data and a choice in analysis; Levin
+   (1992) puts it more fundamentally: there is no "correct" observation scale, and different mechanisms
+   operate at different scales. Boundary: ecological correlations have group-level meaning in their own
+   right; the problem is only cross-level inference.
 
-7. **插值的前提是空间自相关；克里金给的是带方差的预测，不是一张光滑的图。** Cressie (1993) 把空间数据分成
-   三类——连续空间上的点参考数据、区域 / 格数据（lattice）、点模式——分别用随机场、马尔可夫随机场
-   （CAR / SAR）和点过程建模，变异函数与克里金属于第一类。前提是"近处更相似" (Tobler, 1970)，而在被远程
-   互联缩小的世界里这是可修正的大理念 (Sui, 2004)。推论：先确认数据是哪一类再选工具；插值结果要连着预测
-   方差一起报。机器学习插值（RFsp）与克里金精度相当且更易加协变量 (Hengl et al., 2018)，所以克里金是任何
-   空间预测项目里必须放进去的基线。
+7. **Interpolation presumes spatial autocorrelation; kriging gives a prediction with a variance, not a
+   smooth map.** Cressie (1993) divides spatial data into three classes—point-referenced data over a
+   continuous domain, areal / lattice data, and point patterns—modeled respectively with random fields,
+   Markov random fields (CAR / SAR), and point processes; the variogram and kriging belong to the first
+   class. The premise is "near things are more similar" (Tobler, 1970), which in a world shrunk by
+   long-distance connectivity is a revisable big idea (Sui, 2004). Implication: first identify which class
+   the data belong to, then choose the tool; report interpolation results together with their prediction
+   variance. Machine-learning interpolation (RFsp) matches kriging in accuracy and makes covariates easier
+   to add (Hengl et al., 2018), so kriging is a baseline that must be included in any spatial prediction
+   project.
 
-8. **误差会传播，传播多少取决于运算的非线性和误差自身的空间自相关。** Heuvelink (1998) 把输入不确定性写成
-   随机场形式的误差模型，经空间操作和模型运算传到输出，用泰勒级数近似或蒙特卡洛模拟量化；结果对模型运算的
-   非线性和输入误差的空间自相关结构高度敏感。含义：两份 RMSE 相同的数据，误差在空间上独立和高度相关，对
-   坡度、面积统计、模型输出的影响完全不同；只报一个 RMSE 等于没报不确定性。不确定性本来就是 GIScience 的
-   核心议题 (Goodchild, 1992)。边界：Heuvelink 侧重连续型数值误差与确定性环境模型，不涉及分类不确定性
-   和更新的时空误差方法。
+8. **Error propagates, and how much depends on the nonlinearity of the operations and the spatial
+   autocorrelation of the error itself.** Heuvelink (1998) writes input uncertainty as an error model in
+   the form of random fields that propagates through spatial operations and model computations to the
+   output, quantified by Taylor-series approximation or Monte Carlo simulation; results are highly
+   sensitive to the nonlinearity of the model computations and the spatial autocorrelation structure of
+   input error. Meaning: for two datasets with the same RMSE, errors that are spatially independent versus
+   highly correlated have completely different effects on slope, area statistics, and model output;
+   reporting only an RMSE is as good as not reporting uncertainty. Uncertainty is itself a core GIScience
+   topic (Goodchild, 1992). Boundaries: Heuvelink focuses on continuous numerical error and deterministic
+   environmental models; it does not cover classification uncertainty or newer spatiotemporal error
+   methods.
 
-9. **精度评估有规范：概率抽样、混淆矩阵、按面积加权的精度和置信区间；空间 CV 的分数不是地图精度。**
-   Congalton (1991) 确立了用概率抽样的参考数据构建误差矩阵、报告总体 / 生产者 / 用户精度的做法，并强调精度
-   要与分类目的匹配；Olofsson et al. (2014) 把它推进为良好实践：分层随机抽样、按各层地图面积加权估计精度、
-   用误差调整得到无偏的面积估计和置信区间；Stehman & Foody (2019) 把评估拆成抽样设计、响应设计、分析三
-   部分，并要求区分地图层面与局部层面的精度。Wadoux et al. (2021) 则指出空间交叉验证估计的是模型对未采样
-   位置的外推误差，其期望随样本的空间分布而变，只适合模型的比较与选择。证据强度：规范是共识；空间 CV 的
-   角色有争论，两边见 `spatial-machine-learning.md`。
+9. **Accuracy assessment has norms: probability sampling, a confusion matrix, area-weighted accuracy, and
+   confidence intervals; a spatial CV score is not map accuracy.** Congalton (1991) established the
+   practice of building an error matrix from probability-sampled reference data and reporting overall /
+   producer / user accuracy, and stressed that accuracy must match the purpose of the classification;
+   Olofsson et al. (2014) advanced it into good practice: stratified random sampling, area-weighted
+   accuracy using each stratum's mapped area, and error-adjusted unbiased area estimates with confidence
+   intervals; Stehman & Foody (2019) split assessment into sampling design, response design, and analysis,
+   and require distinguishing map-level from local-level accuracy. Wadoux et al. (2021) point out that
+   spatial cross-validation estimates the model's extrapolation error at unsampled locations, whose
+   expectation varies with the spatial distribution of samples, and is suited only to model comparison and
+   selection. Strength of evidence: the norms are consensus; the role of spatial CV is debated—see
+   `spatial-machine-learning.md` for both sides.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"有没有聚集、热点在哪"**
-- 先定义 W 并说明理由：邻接、k 近邻、距离阈值还是距离核；是否行标准化。换一种 W 结果会变 (Moran, 1950;
-  Geary, 1954)。【经验】至少报两种 W 的结果。
-- 顺序：全局 Moran's I 回答有没有 (Moran, 1950) → 相关图量出相关范围【经验】→ Gi* 或 LISA 定位
-  (Getis & Ord, 1992; Anselin, 1995)。
-- 显著性用置换检验【经验】；LISA 一定做多重检验校正，报告校正前后各剩多少 (Anselin, 1995)。
-- 结论只写到"哪里高值聚集"，成因要另找证据。
+**The user asks "is there clustering, and where are the hot spots"**
+- Define W first and justify it: contiguity, k nearest neighbors, distance threshold, or distance kernel;
+  row-standardized or not. Changing W changes results (Moran, 1950; Geary, 1954). [Experience] Report
+  results for at least two definitions of W.
+- Order: global Moran's I answers whether (Moran, 1950) → a correlogram measures the correlation range
+  [Experience] → Gi* or LISA locates (Getis & Ord, 1992; Anselin, 1995).
+- Use permutation tests for significance [Experience]; for LISA always apply multiple-testing correction
+  and report how many remain significant before and after correction (Anselin, 1995).
+- State conclusions only as "where high values cluster"; causes need separate evidence.
 
-**用户要跑空间回归、估"溢出效应"**
-- 先用普通回归，检查残差是否空间自相关【经验】；残差有自相关，标准误就不可信，再考虑空间模型 (Anselin, 2010)。
-- 空间滞后、空间杜宾模型的系数不直接读，看直接效应与间接效应 (LeSage & Pace, 2009)。
-- 想做因果解释的溢出：需要外生的变化来源，单靠 W 的设定不够；W 要有多套对比【经验】。
-- 关系随地点变化 → 先用 GWR 探测 (Brunsdon et al., 1996)；报告带宽选择准则，检查局部共线性，不要外推。
+**The user wants to run spatial regression and estimate "spillover effects"**
+- Start with ordinary regression and check whether residuals are spatially autocorrelated [Experience]; if
+  residuals are autocorrelated, standard errors are not trustworthy—then consider spatial models (Anselin,
+  2010).
+- Do not read spatial lag and spatial Durbin coefficients directly; look at direct and indirect effects
+  (LeSage & Pace, 2009).
+- For causally interpreted spillovers you need a source of exogenous variation; specifying W is not enough;
+  compare several W matrices [Experience].
+- Relationships vary by location → detect with GWR first (Brunsdon et al., 1996); report the bandwidth
+  selection criterion, check local collinearity, and do not extrapolate.
 
-**用户的数据是行政区 / 网格上的聚合数据**
-- 至少两套分区、两个粒度重跑一遍，报告系数的变化范围 (Openshaw, 1984; Fotheringham & Wong, 1991)。
-- 结论只写到分析所在的层级；个体层面的说法要有个体层面的数据 (Robinson, 1950)。
-- 写明粒度、范围、分辨率 (Goodchild, 2011)；没有"正确"尺度，只有与研究问题匹配的尺度 (Levin, 1992)。
+**The user's data are aggregated to administrative units / grids**
+- Rerun with at least two zonings and two grains, and report the range of coefficient variation (Openshaw,
+  1984; Fotheringham & Wong, 1991).
+- State conclusions only at the level analyzed; individual-level claims require individual-level data
+  (Robinson, 1950).
+- State grain, extent, and resolution (Goodchild, 2011); there is no "correct" scale, only a scale that
+  matches the research question (Levin, 1992).
 
-**用户要做插值 / 克里金**
-- 先给数据归类：点参考、区域、点模式，三类各有模型 (Cressie, 1993)。
-- 变异函数先看再拟合：相关范围、各向异性、块金都要报；克里金结果连预测图和方差图一起给 (Cressie, 1993)。
-- 采样有空间偏向（沿路、沿河谷、只采得到的地方）→ 插值会把采样偏差变成"格局"【经验】。
-- 基线放 RFsp：与克里金精度相当、更易加协变量 (Hengl et al., 2018)；验证方案见 `spatial-machine-learning.md`。
+**The user wants to do interpolation / kriging**
+- Classify the data first: point-referenced, areal, or point pattern—each class has its models (Cressie,
+  1993).
+- Look at the variogram before fitting: report range, anisotropy, and nugget; deliver kriging results with
+  both the prediction map and the variance map (Cressie, 1993).
+- Sampling has spatial bias (along roads, along valleys, only where you can sample) → interpolation turns
+  sampling bias into "pattern" [Experience].
+- Put RFsp in the baseline: comparable accuracy to kriging and easier to add covariates (Hengl et al.,
+  2018); for validation schemes see `spatial-machine-learning.md`.
 
-**用户要评估一张地图 / 分类产品**
-- 三问：抽样设计（是否概率抽样）、响应设计（参考数据质量）、分析（指标与置信区间）(Stehman & Foody, 2019)。
-- 分层随机抽样，按各层地图面积加权；报告用户精度和生产者精度，类别不平衡时尤其不能只报总体精度
-  (Olofsson et al., 2014; Congalton, 1991)。
-- 面积要误差调整：直接数像元得到的面积有偏 (Olofsson et al., 2014)。
-- 不拿空间 CV 的分数当精度 (Wadoux et al., 2021)；机器学习全球产品追问训练数据的地理分布和验证方式
-  (Meyer & Pebesma, 2022)。
+**The user wants to assess a map / classification product**
+- Three questions: sampling design (probability sampling?), response design (quality of reference data),
+  analysis (metrics and confidence intervals) (Stehman & Foody, 2019).
+- Stratified random sampling, weighted by each stratum's mapped area; report user's and producer's
+  accuracy—especially under class imbalance, do not report only overall accuracy (Olofsson et al., 2014;
+  Congalton, 1991).
+- Adjust areas for error: area from simply counting pixels is biased (Olofsson et al., 2014).
+- Do not use a spatial CV score as accuracy (Wadoux et al., 2021); for machine-learning global products,
+  question the geographic distribution of training data and the validation scheme (Meyer & Pebesma, 2022).
 
-**用户要报告"结果有多不确定"**
-- 误差传播用蒙特卡洛或泰勒级数；输入误差的空间相关结构要写进误差模型 (Heuvelink, 1998)。
-- 只报 RMSE 不够；把不确定性画成图，和预测图一起交付。
+**The user needs to report "how uncertain the result is"**
+- Use Monte Carlo or Taylor series for error propagation; the spatial correlation structure of input error
+  must go into the error model (Heuvelink, 1998).
+- Reporting RMSE alone is not enough; map the uncertainty and deliver it with the prediction map.
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| Moran's I 显著，说明存在扩散 / 溢出 | 自相关只描述格局；共享的未观测因素能产生同样的格局 | (Moran, 1950; Anselin, 2010) |
-| 热点图上有多少个显著点，就有多少个热点 | 局部统计量相互相关、检验数量巨大，显著性被高估；依赖权重与尺度 | (Anselin, 1995; Getis & Ord, 1992) |
-| GWR 的局部系数显著，说明当地有不同的因果机制 | GWR 是探索性方法，不做因果解释，对共线性和外推敏感 | (Brunsdon et al., 1996) |
-| 空间滞后模型的系数就是边际效应 | 要分解为直接效应与间接（溢出）效应 | (LeSage & Pace, 2009) |
-| 用行政区跑出来的回归，换个区划结果也一样 | 多变量分析的参数会大幅变动甚至变号；要做敏感性分析 | (Openshaw, 1984; Fotheringham & Wong, 1991) |
-| 高收入区犯罪率高，所以富人更容易犯罪 | 生态谬误：群体层面的相关不能推到个体 | (Robinson, 1950) |
-| 克里金插出来的面就是真实表面 | 插值是带方差的预测，方差来自随机场模型 | (Cressie, 1993) |
-| 找些点验证一下，总体精度够高就行 | 概率抽样、面积加权、用户 / 生产者精度、置信区间 | (Olofsson et al., 2014; Stehman & Foody, 2019) |
-| 空间交叉验证的分数可以当地图精度 | 空间 CV 只用于模型比较；地图精度靠概率抽样的参考数据 | (Wadoux et al., 2021) |
-| RMSE 相同的两份数据，下游的不确定性一样 | 传播量取决于误差的空间相关结构和运算的非线性 | (Heuvelink, 1998) |
+| A significant Moran's I means diffusion / spillover exists | Autocorrelation describes pattern only; shared unobserved factors can produce the same pattern | (Moran, 1950; Anselin, 2010) |
+| The number of significant points on a hot-spot map is the number of hot spots | Local statistics are correlated, the number of tests is huge, significance is overstated; depends on weights and scale | (Anselin, 1995; Getis & Ord, 1992) |
+| A significant local GWR coefficient means different local causal mechanisms | GWR is an exploratory method, does not give causal interpretation, and is sensitive to collinearity and extrapolation | (Brunsdon et al., 1996) |
+| Spatial lag model coefficients are marginal effects | They must be decomposed into direct and indirect (spillover) effects | (LeSage & Pace, 2009) |
+| A regression run on administrative units gives the same result under a different zoning | Multivariate parameters vary widely or even change sign; run sensitivity analysis | (Openshaw, 1984; Fotheringham & Wong, 1991) |
+| High-income areas have high crime rates, so rich people are more likely to commit crimes | Ecological fallacy: group-level correlations do not transfer to individuals | (Robinson, 1950) |
+| A kriged surface is the true surface | Interpolation is a prediction with variance; the variance comes from the random field model | (Cressie, 1993) |
+| Check a few points and a high overall accuracy is enough | Probability sampling, area weighting, user / producer accuracy, confidence intervals | (Olofsson et al., 2014; Stehman & Foody, 2019) |
+| A spatial cross-validation score can serve as map accuracy | Spatial CV is for model comparison only; map accuracy relies on probability-sampled reference data | (Wadoux et al., 2021) |
+| Two datasets with the same RMSE have the same downstream uncertainty | Propagation depends on the spatial correlation structure of error and the nonlinearity of operations | (Heuvelink, 1998) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **空间计量能不能估出因果溢出**（主流但有争议）：一派按 LeSage & Pace (2009) 的框架报告直接与间接效应；
-  另一派认为没有外生的变化来源时，溢出和空间自相关的遗漏变量分不开。典型应用是策略性交互——一地的决策
-  取决于邻居的决策（税率、支出、规制），估的是一条"反应函数"——要做因果解释需要外生冲击。经验上的
-  起点是 Case et al. (1993) 对美国各州财政支出相互依赖的估计；Gibbons & Overman (2012) 则质疑这类空间滞后
-  设定在多数应用里缺乏可信的识别策略，空间权重带有任意性，报告的间接效应往往没有政策含义，主张优先用
-  有明确识别策略的常规方法。
-- **空间 CV 的角色**：Wadoux et al. (2021) 反对把它当地图精度，Roberts et al. (2017) 和 Ploton et al. (2020)
-  用它揭露随机验证的虚假高分；两边回答的问题不同，应并列引用。
-- **Kappa 的地位**：早期综述用 Kappa 一类指标考虑偶然一致性 (Congalton, 1991)；后来的良好实践把重心放在
-  面积加权的用户 / 生产者精度和置信区间上 (Olofsson et al., 2014)。文献表里没有专门批评 Kappa 的文献。
-- **MAUP 有没有"解"**：没有统一解。Openshaw (1984) 的建议是敏感性分析；Levin (1992) 的答案是没有正确的尺度，
-  只有与研究问题匹配的尺度。
-- **GWR 的推断**：Brunsdon et al. (1996) 把它定位为探索性方法；局部系数的推断问题和更复杂的局部模型不在
-  文献表里，引用时不要替它补。
-- **机器学习生成的全球地图**（前沿）：训练数据的地理偏差、随机验证和跨区域外推使可靠性存疑，评估方法仍在
-  讨论 (Meyer & Pebesma, 2022)。
+- **Can spatial econometrics estimate causal spillovers** (mainstream but contested): one camp reports
+  direct and indirect effects following LeSage & Pace (2009); the other holds that without a source of
+  exogenous variation, spillover cannot be separated from spatially autocorrelated omitted variables. The
+  typical application is strategic interaction—one place's decision depends on neighbors' decisions (tax
+  rates, spending, regulation)—which estimates a "reaction function" and needs an exogenous shock for
+  causal interpretation. The empirical starting point is Case et al. (1993)'s estimate of interdependence
+  in US state fiscal spending; Gibbons & Overman (2012) question that such spatial lag specifications lack
+  credible identification strategies in most applications, that spatial weights are arbitrary, and that the
+  reported indirect effects often have no policy meaning, and argue for prioritizing conventional methods
+  with clear identification strategies.
+- **The role of spatial CV**: Wadoux et al. (2021) oppose using it as map accuracy; Roberts et al. (2017)
+  and Ploton et al. (2020) use it to expose inflated random-validation scores; the two sides answer
+  different questions and should be cited side by side.
+- **The standing of Kappa**: early reviews used Kappa-type indices to account for chance agreement
+  (Congalton, 1991); later good practice puts the emphasis on area-weighted user / producer accuracy and
+  confidence intervals (Olofsson et al., 2014). The reference list has no work specifically criticizing
+  Kappa.
+- **Is there a "solution" to MAUP**: no unified solution. Openshaw (1984) recommends sensitivity analysis;
+  Levin (1992)'s answer is that there is no correct scale, only a scale matching the research question.
+- **Inference in GWR**: Brunsdon et al. (1996) position it as an exploratory method; inference for local
+  coefficients and more elaborate local models are not in the reference list—don't add them on its behalf.
+- **Machine-learning global maps** (frontier): geographic bias in training data, random validation, and
+  cross-region extrapolation leave reliability in doubt, and evaluation methods are still under discussion
+  (Meyer & Pebesma, 2022).
 
-## 引用边界
+## Citation boundaries
 
-- Anselin (2010)：学科史式的个人回顾，只能引来说明核心议题，不能引具体估计量或检验的细节。
-- Anselin (1995)、Getis & Ord (1992)：局部统计量相互相关，显著性要谨慎解释；结果依赖权重与尺度。
-- Brunsdon et al. (1996)：探索性方法；带宽选择、共线性、外推都是坑。
-- Fotheringham & Wong (1991)：基于特定数据与尺度组合的实证，不能用来量化某项研究的 MAUP 偏差大小。
-- Openshaw (1984)：出版记录标为 1983，通行引用为 1984；针对聚合数据，对基于个体数据的分析不适用。
-- Robinson (1950)：讨论的是相关的量级差异；生态相关本身有群体层面的意义。
-- LeSage & Pace (2009)：教材，以截面数据为主；要点据通识，未核全文。
-- Cressie (1993)：1993 年修订版教材，不涉及机器学习与时空数据的后续发展。
-- Heuvelink (1998)：侧重连续型数值误差与确定性环境模型；不涉及分类不确定性、深度学习模型。
-- Congalton (1991)：1991 年的综述，抽样与面积估计方法后来被 Olofsson 等修正。
-- Olofsson et al. (2014)：只适用于有良好抽样设计的样本；参考数据本身的质量是前提。
-- Stehman & Foody (2019)：综述，不提供软件实现；许多良好实践在历史产品中并未被遵循。
-- Wadoux et al. (2021)：立场性文章，应与 Roberts et al. (2017)、Ploton et al. (2020) 并列引用。
-- Meyer & Pebesma (2022)：针对全球制图的评论，不针对单一研究区的小范围插值。
-- Goodchild (2011)、Levin (1992)：不提供尺度选择的统一标准；Levin 面向生态学，结论是概念性的。
-- Moran (1950)、Geary (1954)：只描述关联，不解释成因；Geary 的要点据通识，未核全文。
+- Anselin (2010): a disciplinary-history personal retrospective; can only be cited to illustrate core
+  issues, not details of specific estimators or tests.
+- Anselin (1995), Getis & Ord (1992): local statistics are correlated; interpret significance with
+  caution; results depend on weights and scale.
+- Brunsdon et al. (1996): exploratory method; bandwidth choice, collinearity, and extrapolation are all
+  pitfalls.
+- Fotheringham & Wong (1991): empirical work based on specific data and scale combinations; cannot be used
+  to quantify the size of MAUP bias in a given study.
+- Openshaw (1984): the publication record says 1983 and it is commonly cited as 1984; about aggregated
+  data, not applicable to analyses of individual-level data.
+- Robinson (1950): discusses differences in the magnitude of correlation; ecological correlations have
+  group-level meaning in their own right.
+- LeSage & Pace (2009): textbook, mainly cross-sectional data; key points are from general knowledge, full
+  text not checked.
+- Cressie (1993): 1993 revised-edition textbook; does not cover subsequent developments in machine
+  learning and spatiotemporal data.
+- Heuvelink (1998): focuses on continuous numerical error and deterministic environmental models; does not
+  cover classification uncertainty or deep-learning models.
+- Congalton (1991): a 1991 review; sampling and area-estimation methods were later corrected by Olofsson
+  et al.
+- Olofsson et al. (2014): applies only to samples with a good sampling design; the quality of reference
+  data is a prerequisite.
+- Stehman & Foody (2019): review, provides no software implementation; many good practices were not
+  followed in historical products.
+- Wadoux et al. (2021): a position paper; cite alongside Roberts et al. (2017) and Ploton et al. (2020).
+- Meyer & Pebesma (2022): commentary on global mapping, not on small-area interpolation in a single study
+  region.
+- Goodchild (2011), Levin (1992): do not provide a unified standard for scale choice; Levin is
+  ecology-oriented and his conclusion is conceptual.
+- Moran (1950), Geary (1954): describe association only, not causes; Geary's key points are from general
+  knowledge, full text not checked.

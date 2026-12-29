@@ -1,143 +1,209 @@
-# 伦理、隐私与批判 GIS：地理数据是个人数据，地图不是中性工具
+# Ethics, privacy, and critical GIS: Geographic data are personal data, and maps are not neutral tools
 
-回答"位置数据能不能共享、怎么保护、地图和地理 AI 对谁有利"的问题。用户要共享轨迹、发布带位置的数据、
-设计位置服务、做参与式制图，或评估地理 AI 的公平性时读。重识别的技术细节在这里；移动数据本身的规律在
-`mobility-trajectory.md`；众源数据的覆盖偏差在 `vgi-osm-ontology.md`。
+Answers the question "can location data be shared, how should it be protected, and whom do maps and
+geographic AI benefit?" Read this when the user wants to share trajectories, publish data with location,
+design location-based services, do participatory mapping, or assess the fairness of geographic AI. The
+technical details of re-identification are here; regularities of mobility data itself are in
+`mobility-trajectory.md`; coverage bias in volunteered data is in `vgi-osm-ontology.md`.
 
-## 核心观点
+## Core views
 
-1. **去标识化不等于匿名化：轨迹的独特性让"删掉姓名"失效。** de Montjoye et al. (2013) 分析 150 万匿名手机
-   用户的移动元数据，发现只需四个时空点（小时级精度）就能唯一刻画 95% 的个体；因为轨迹高度规律，对坐标
-   做粗化或哈希等常规匿名化并不能降低重识别风险，所以移动数据集需要新的隐私框架而不是简单去标识化。
-   Rocher et al. (2019) 从另一头得到同样的结论：在带人口学属性的不完整数据里，15 个属性就能唯一重识别
-   99.98% 的美国人，数据严重缺失时重识别风险依然很高。边界：前者基于单一国家的数据，"四个点"取决于时空
-   分辨率；后者针对准标识符，不涉及轨迹和位置数据。
+1. **De-identification is not anonymization: the uniqueness of trajectories makes "deleting names" fail.**
+   de Montjoye et al. (2013) analyzed the mobility metadata of 1.5 million anonymous mobile phone users
+   and found that just four spatiotemporal points (at hourly precision) uniquely characterize 95% of
+   individuals; because trajectories are highly regular, conventional anonymization such as coarsening or
+   hashing coordinates does not reduce re-identification risk, so mobility datasets need new privacy
+   frameworks rather than simple de-identification. Rocher et al. (2019) reach the same conclusion from
+   the other end: in incomplete data with demographic attributes, 15 attributes uniquely re-identify
+   99.98% of Americans, and re-identification risk remains high even when data are heavily incomplete.
+   Boundaries: the former is based on data from a single country, and "four points" depends on
+   spatiotemporal resolution; the latter targets quasi-identifiers and does not involve trajectory or
+   location data.
 
-2. **k-匿名是起点不是终点：它防不住同质攻击和背景知识攻击，对轨迹基本不适用。** Sweeney (2002) 的模型
-   通过泛化和抑制，让每条记录在准标识符（邮编、生日、性别）上至少与另外 k−1 条相同，个体因此不能被唯一
-   识别。局限来自模型本身：一列属性取值全相同的"匿名"组仍然暴露信息，攻击者知道得够多就能定位到人；
-   高维、稀疏的轨迹几乎不可能在时间维度上凑够 k 条一样的记录。推论：位置数据要的是有可证明保证的框架，
-   不是 k-匿名。
+2. **k-anonymity is a starting point, not an endpoint: it does not withstand homogeneity or
+   background-knowledge attacks, and is largely inapplicable to trajectories.** Sweeney (2002)'s model
+   uses generalization and suppression so that each record matches at least k−1 others on quasi-identifiers
+   (ZIP code, birth date, gender), so no individual can be uniquely identified. The limitations come from
+   the model itself: an "anonymous" group in which one column has the same value throughout still leaks
+   information, and an attacker who knows enough can locate a person; high-dimensional, sparse trajectories
+   can hardly be made to accumulate k identical records along the time dimension. Implication: location
+   data need frameworks with provable guarantees, not k-anonymity.
 
-3. **差分隐私给可证明、可组合的保证；地理不可区分性把它搬到度量空间，专管位置。** Dwork & Roth (2014)
-   的框架：在输出上加与查询敏感性校准的噪声，使数据集中任何一个体的存在与否都几乎不改变输出分布；
-   Laplace 机制、指数机制和组合定理一起提供可证明、可组合的保证。Andrés et al. (2013) 的地理不可区分性
-   （geo-indistinguishability）要求机制在任意两个位置上输出相同结果的概率之比随两地距离有界——一个地点
-   附近的任何位置都不可区分，从而保护精确位置而不牺牲粗略区域信息。边界：Dwork & Roth 是理论教材，
-   隐私预算 ε 的选择要结合具体应用；地理不可区分性只保护位置本身，不处理时间维度和多次查询的组合泄漏。
+3. **Differential privacy provides provable, composable guarantees; geo-indistinguishability moves it into
+   a metric space and targets location specifically.** Dwork & Roth (2014)'s framework adds noise
+   calibrated to query sensitivity to the output, so that the presence or absence of any one individual
+   barely changes the output distribution; the Laplace mechanism, the exponential mechanism, and
+   composition theorems together provide provable, composable guarantees. Andrés et al. (2013)'s
+   geo-indistinguishability requires that the ratio of probabilities of the mechanism producing the same
+   output at any two locations be bounded by their distance—any place within a radius of a location is
+   indistinguishable—protecting precise location without sacrificing coarse regional information.
+   Boundaries: Dwork & Roth is a theory textbook, and the privacy budget ε must be chosen with the
+   application in mind; geo-indistinguishability protects only the location itself and does not handle the
+   time dimension or composition leakage across multiple queries.
 
-4. **隐私与效用的权衡是价值问题，不是技术问题；ε 和扰动半径的选择要明说。** ε 越小隐私越强、结果越
-   没用 (Dwork & Roth, 2014)；地理不可区分性的隐私参数与尺度同样要权衡效用 (Andrés et al., 2013)。文献
-   只能给出权衡的边界，选哪一点是项目方和被研究者的事。实践含义：报告 ε 或半径，并说明这个决定是谁做的。
+4. **The privacy–utility trade-off is a value question, not a technical one; the choice of ε and
+   perturbation radius must be stated.** Smaller ε means stronger privacy and less useful results (Dwork &
+   Roth, 2014); the privacy parameter and scale of geo-indistinguishability likewise trade off utility
+   (Andrés et al., 2013). The literature can only lay out the boundary of the trade-off; where to sit on it
+   is for the project and the people being studied to decide. Practical implication: report ε or the
+   radius, and say who made that decision.
 
-5. **地理隐私是 GIScience 自己的议题，不能外包给法务。** Keßler & McKenzie (2018) 的宣言主张：位置数据
-   高度敏感且难以真正匿名化，法律保护和行业实践都跟不上，地理隐私应成为 GIScience 的核心议题；研究者要
-   在采集、共享和使用的每个环节负起责任，把隐私保护纳入 GIS 教育和系统设计。边界：观点性文章，不提供
-   具体技术方案。它与前三条互补——技术文献给工具，宣言给立场。
+5. **Geoprivacy is GIScience's own issue and cannot be outsourced to legal counsel.** Keßler & McKenzie
+   (2018)'s manifesto argues that location data are highly sensitive and hard to truly anonymize, that
+   legal protection and industry practice both lag behind, and that geoprivacy should become a core
+   GIScience topic; researchers must take responsibility at every stage—collection, sharing, and use—and
+   build privacy protection into GIS education and system design. Boundary: a position article, no specific
+   technical solutions. It complements the previous three items—technical literature provides tools, the
+   manifesto provides a stance.
 
-6. **地图和 GIS 不是中性工具：选什么、怎么分类、画到哪条边界，都在塑造对世界的理解。** Pickles (1995)
-   的文集奠定了批判 GIS：GIS 嵌入特定的社会、政治与经济情境，并非中性工具；它的对象化、边界与类别化
-   塑造着我们理解世界的方式，并在军事、资本与治理中扮演角色。Crampton & Krygier (2006) 把同样的立场
-   推向制图学：地图反映并生产关于空间的知识，研究要问谁在制图、为谁制图、地图如何被使用，以及制图同
-   军事、监视和资本的关系。转译到 GeoAI（这一步是推论）：土地覆盖类别、POI 分类、"贫困"标签都是制图
-   选择，训练数据集带着这些问题进入模型。边界：两者都是批判性论述，不涉及具体技术方案。
+6. **Maps and GIS are not neutral tools: what you select, how you classify, and where you draw boundaries
+   all shape how the world is understood.** Pickles (1995)'s edited volume laid the foundation of critical
+   GIS: GIS is embedded in specific social, political, and economic contexts and is not a neutral tool; its
+   objectification, boundaries, and categorization shape the way we understand the world, and it plays a
+   role in the military, capital, and governance. Crampton & Krygier (2006) push the same stance into
+   cartography: maps reflect and produce knowledge about space, and research must ask who maps, for whom,
+   how maps are used, and how mapping relates to the military, surveillance, and capital. Translated to
+   GeoAI (this step is an inference): land-cover classes, POI categories, and "poverty" labels are all
+   cartographic choices, and training datasets carry these problems into the model. Boundaries: both are
+   critical arguments and do not provide specific technical solutions.
 
-7. **参与式 GIS 既能赋权也能制造新的排斥，取决于谁定义"参与"。** Sieber (2006) 综述 PPGIS 并给出框架：
-   既有政府主导的制度化参与，也有自下而上的草根实践，张力在于参与由谁定义、谁被排除在外、技术与知识的
-   不对等、参与是否真正影响决策。Elwood (2006) 梳理三个议题：参与如何被定义和结构化、技术门槛与知识不
-   对等的影响、PGIS 如何被用来强化或挑战既有权力关系，主张把它放回政治与制度情境中考察。边界：两篇都
-   止于 2000 年代中期，早于众包与社交媒体时代的 VGI。
+7. **Participatory GIS can both empower and create new exclusions, depending on who defines
+   "participation".** Sieber (2006) reviews PPGIS and offers a framework: there is both government-led
+   institutionalized participation and bottom-up grassroots practice, and the tensions lie in who defines
+   participation, who is excluded, asymmetries in technology and knowledge, and whether participation
+   actually influences decisions. Elwood (2006) organizes three issues: how participation is defined and
+   structured, the effects of technical barriers and knowledge asymmetries, and how PGIS is used to
+   reinforce or challenge existing power relations, arguing for placing it back in political and
+   institutional context. Boundaries: both end in the mid-2000s, before VGI in the era of crowdsourcing and
+   social media.
 
-8. **批判 GIS 不等于反对 GIS：同一套工具可以用来呈现边缘群体的经验。** Kwan (2002) 提出"女性主义可视化"
-   作为对女性主义批判的回应：不必放弃 GIS，可以用它表达个体的、日常的、具身的空间经验；她用三维 GIS 把
-   活动日志与情绪结合，可视化个体的活动空间。边界：方法论文章，案例规模有限，不能推广为对所有 GIS 实践
-   的辩护。两派意见都在：地图可以服务权力，也可以呈现被忽视的经验，差别在使用方式。
+8. **Critical GIS is not anti-GIS: the same tools can represent the experiences of marginalized groups.**
+   Kwan (2002) proposes "feminist visualization" as a response to feminist critiques: there is no need to
+   abandon GIS—it can express individual, everyday, embodied spatial experience; she used 3D GIS to combine
+   activity diaries with emotions and visualize individuals' activity spaces. Boundary: a methodological
+   article with limited case scope, not generalizable as a defense of all GIS practice. Both positions
+   stand: maps can serve power and can also represent neglected experiences; the difference lies in how
+   they are used.
 
-9. **算法公平有空间维度：地理 AI 的误差与偏差在地图上不是均匀分布的。** 三条证据链。训练数据的覆盖
-   不均：OSM 与官方数据的早期比较显示城市远好于乡村 (Haklay, 2010)，VGI 本身就带来质量与覆盖不均的
-   挑战 (Goodchild, 2007)，依赖它们的模型在没有被画进去的地方更差【经验】。模型输出的地理偏差：LLM
-   在吸引力、道德这类主观话题上给社会经济条件较差的地区打分系统性偏低 (Manvi et al., 2024)。推断敏感
-   属性的风险：用街景里的汽车推断社区的收入与种族是群体层面的生态相关，不能推到个体 (Gebru et al., 2017)。
-   卫星影像加机器学习用于发展研究时，公平性被列为需要审慎评估的挑战 (Burke et al., 2021)。
-   证据强度：案例初步，系统的空间公平框架仍在形成。
+9. **Algorithmic fairness has a spatial dimension: geographic AI errors and biases are not uniformly
+   distributed on the map.** Three evidence chains. Uneven coverage of training data: early comparisons of
+   OSM with official data showed cities far better covered than rural areas (Haklay, 2010), VGI itself
+   brings challenges of uneven quality and coverage (Goodchild, 2007), and models that depend on them
+   perform worse where nothing has been mapped [Experience]. Geographic bias in model outputs: LLMs
+   systematically score regions with poorer socioeconomic conditions lower on subjective topics such as
+   attractiveness and morality (Manvi et al., 2024). Risk of inferring sensitive attributes: inferring
+   neighborhood income and race from cars in street view is a group-level ecological correlation that
+   cannot be pushed down to individuals (Gebru et al., 2017). When satellite imagery plus machine learning
+   is used for development research, fairness is listed as a challenge requiring careful assessment (Burke
+   et al., 2021). Strength of evidence: case studies are preliminary; a systematic spatial fairness
+   framework is still forming.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户要共享 / 发布带位置的数据**
-- 先做重识别威胁模型：数据里有哪些准标识符（时间戳、精确坐标、年龄、邮编），组合起来有多独特
-  (de Montjoye et al., 2013; Rocher et al., 2019)。
-- 位置数据 → 地理不可区分性扰动，按用途选半径 (Andrés et al., 2013)；统计发布 → 差分隐私，报告 ε
-  (Dwork & Roth, 2014)。
-- 聚合不自动安全：细粒度的时空桶可能只装一个人，检查小计数【经验】。
-- 不以 k-匿名为终点 (Sweeney, 2002)。
-- 数据最小化：只收集分析需要的精度和频率；多次查询、长期发布要算组合预算 (Dwork & Roth, 2014)。
-- 地理不可区分性不处理时间维度，连续多天的轨迹需要额外保护 (Andrés et al., 2013)。
+**The user wants to share / publish data with location**
+- Build a re-identification threat model first: which quasi-identifiers are in the data (timestamps, exact
+  coordinates, age, ZIP code), and how unique are they in combination (de Montjoye et al., 2013; Rocher
+  et al., 2019).
+- Location data → geo-indistinguishability perturbation, choosing the radius by use (Andrés et al., 2013);
+  statistical release → differential privacy, report ε (Dwork & Roth, 2014).
+- Aggregation is not automatically safe: a fine spatiotemporal bucket may hold only one person; check
+  small counts [Experience].
+- Do not stop at k-anonymity (Sweeney, 2002).
+- Data minimization: collect only the precision and frequency the analysis needs; for repeated queries and
+  long-term releases, account for the composition budget (Dwork & Roth, 2014).
+- Geo-indistinguishability does not handle the time dimension; multi-day trajectories need extra
+  protection (Andrés et al., 2013).
 
-**用户做轨迹可视化 / 个体活动空间**
-- 个体活动空间的可视化——Kwan (2002) 的三维 GIS 是范例——既能呈现经验，也最能暴露个体；发布前聚合或
-  扰动，并让参与者决定展示方式【经验】。
-- 家—工作地配对是最高风险的一对【经验】。
+**The user is visualizing trajectories / individual activity spaces**
+- Visualizing individual activity spaces—Kwan (2002)'s 3D GIS is the exemplar—can present experience but
+  also exposes individuals most; aggregate or perturb before release, and let participants decide how they
+  are shown [Experience].
+- The home–work pair is the highest-risk pair [Experience].
 
-**用户做参与式制图 / PPGIS**
-- 四问 (Sieber, 2006)：谁定义参与？谁被排除？技术与知识的不对等如何处理？参与是否真正影响决策？
-- 把项目放回制度与政治情境，说清谁拥有数据和成果 (Elwood, 2006)。
-- 众包时代的 VGI 有同样的参与问题：谁在贡献、谁没被画进去 (Goodchild, 2007; Haklay, 2010)。
+**The user is doing participatory mapping / PPGIS**
+- Four questions (Sieber, 2006): Who defines participation? Who is excluded? How are technology and
+  knowledge asymmetries handled? Does participation actually influence decisions?
+- Put the project back in institutional and political context, and state clearly who owns the data and
+  results (Elwood, 2006).
+- VGI in the crowdsourcing era has the same participation questions: who contributes, and who is not
+  mapped (Goodchild, 2007; Haklay, 2010).
 
-**用户做地理 AI 产品（分类、制图、评分）**
-- 分类体系是选择：谁定的类别、哪些被合并，决定模型能"看见"什么 (Pickles, 1995)。
-- 评估按地区拆开报告误差，尤其看训练数据稀疏的地区 (Haklay, 2010)。【经验】
-- 从影像或街景推断收入、种族等敏感属性：结论停在群体层面 (Gebru et al., 2017)；人口属性的组合本身就能
-  重识别 (Rocher et al., 2019)。
-- 不把 LLM 的地理评分直接当地区"吸引力"或"价值"的度量 (Manvi et al., 2024)；LLM 地理能力的边界见
-  `geo-llm-reasoning.md`。
-- 卫星影像指标用于发展研究时，报告测量误差与公平性 (Burke et al., 2021)。
+**The user is building a geographic AI product (classification, mapping, scoring)**
+- A classification system is a choice: who defined the classes and which were merged determines what the
+  model can "see" (Pickles, 1995).
+- Report errors broken down by region in evaluation, especially in areas where training data are sparse
+  (Haklay, 2010). [Experience]
+- When inferring sensitive attributes such as income or race from imagery or street view, keep conclusions
+  at the group level (Gebru et al., 2017); combinations of demographic attributes alone enable
+  re-identification (Rocher et al., 2019).
+- Do not treat an LLM's geographic score directly as a measure of a region's "attractiveness" or "value"
+  (Manvi et al., 2024); for the boundaries of LLM geographic capability see `geo-llm-reasoning.md`.
+- When satellite imagery indicators are used in development research, report measurement error and
+  fairness (Burke et al., 2021).
 
-**用户要写伦理声明 / 数据管理计划**
-- 位置数据高度敏感且难以真正匿名化，声明里写清保护措施与责任归属 (Keßler & McKenzie, 2018)。
-- 法规因地区而异，文献表不覆盖具体法律；需要时单独核实【经验】。
+**The user needs to write an ethics statement / data management plan**
+- Location data are highly sensitive and hard to truly anonymize; state protection measures and where
+  responsibility lies in the statement (Keßler & McKenzie, 2018).
+- Regulations vary by region, and the reference list does not cover specific laws; verify separately when
+  needed [Experience].
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 删掉姓名和 ID 就是匿名 | 四个时空点就能唯一刻画 95% 的个体；人口属性的组合同样独特 | (de Montjoye et al., 2013; Rocher et al., 2019) |
-| 坐标粗化或哈希一下就够了 | 轨迹的规律性让粗化和哈希挡不住重识别 | (de Montjoye et al., 2013) |
-| k-匿名够用了 | 防不住同质攻击和背景知识攻击；对轨迹基本不适用 | (Sweeney, 2002) |
-| 差分隐私就是随便加点噪声 | 噪声要按敏感性校准，才有可证明、可组合的保证；ε 是权衡 | (Dwork & Roth, 2014) |
-| 给位置加一点随机扰动就安全 | 有保证的扰动来自地理不可区分性；半径要权衡效用 | (Andrés et al., 2013) |
-| 隐私是法务的事 | 地理隐私是 GIScience 的核心议题 | (Keßler & McKenzie, 2018) |
-| 地图是客观中立的 | 地图的选择、分类、边界塑造理解，嵌入权力关系 | (Pickles, 1995; Crampton & Krygier, 2006) |
-| 批判 GIS 就是反对用 GIS | Kwan 主张用 GIS 呈现个体与边缘群体的经验 | (Kwan, 2002) |
-| 参与式 GIS 天然就是民主的 | 谁定义参与、谁被排除、是否影响决策都要问 | (Sieber, 2006; Elwood, 2006) |
-| 模型精度是全局的，哪都一样 | 覆盖偏差让误差在空间上不均；LLM 地理评分有偏差 | (Haklay, 2010; Manvi et al., 2024) |
+| Deleting names and IDs is anonymization | Four spatiotemporal points uniquely characterize 95% of individuals; combinations of demographic attributes are just as unique | (de Montjoye et al., 2013; Rocher et al., 2019) |
+| Coarsening or hashing coordinates is enough | The regularity of trajectories makes coarsening and hashing unable to stop re-identification | (de Montjoye et al., 2013) |
+| k-anonymity is sufficient | Does not withstand homogeneity or background-knowledge attacks; largely inapplicable to trajectories | (Sweeney, 2002) |
+| Differential privacy is just adding arbitrary noise | Noise must be calibrated to sensitivity for provable, composable guarantees; ε is a trade-off | (Dwork & Roth, 2014) |
+| Adding a little random perturbation to location is safe | Guaranteed perturbation comes from geo-indistinguishability; the radius trades off utility | (Andrés et al., 2013) |
+| Privacy is a legal matter | Geoprivacy is a core GIScience topic | (Keßler & McKenzie, 2018) |
+| Maps are objective and neutral | Map selection, classification, and boundaries shape understanding and are embedded in power relations | (Pickles, 1995; Crampton & Krygier, 2006) |
+| Critical GIS is being against GIS | Kwan argues for using GIS to present the experiences of individuals and marginalized groups | (Kwan, 2002) |
+| Participatory GIS is inherently democratic | One must ask who defines participation, who is excluded, and whether decisions are influenced | (Sieber, 2006; Elwood, 2006) |
+| Model accuracy is global and the same everywhere | Coverage bias makes errors spatially uneven; LLM geographic scores are biased | (Haklay, 2010; Manvi et al., 2024) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **批判 GIS 与主流 GIS**（价值判断）：一派认为 GIS 嵌入权力、服务军事与资本 (Pickles, 1995;
-  Crampton & Krygier, 2006)；另一派在同一套工具里找到呈现边缘经验的方法 (Kwan, 2002)。文献只能提供权衡。
-- **隐私保护强度与数据效用**（价值判断）：差分隐私的 ε、地理不可区分性的半径都要结合应用来定
-  (Dwork & Roth, 2014; Andrés et al., 2013)；没有统一标准，要报告并说明理由。
-- **算法公平的空间维度**（前沿，初步）：覆盖偏差、地理偏差和敏感属性推断三条线索各有案例
-  (Haklay, 2010; Manvi et al., 2024; Gebru et al., 2017; Burke et al., 2021)，但把它们合成一个空间公平
-  框架的工作仍在形成。评估时先做能做的：分地区报告误差。
-- **PPGIS 在众包时代**：Sieber (2006) 与 Elwood (2006) 的框架早于 VGI；Goodchild (2007) 的"公民作为传感器"
-  带来了新的参与形式，也带来同样的参与不均。
+- **Critical GIS vs. mainstream GIS** (a value judgment): one camp holds that GIS is embedded in power and
+  serves the military and capital (Pickles, 1995; Crampton & Krygier, 2006); the other finds ways to
+  represent marginalized experience with the same tools (Kwan, 2002). The literature can only offer the
+  trade-off.
+- **Strength of privacy protection vs. data utility** (a value judgment): the ε of differential privacy and
+  the radius of geo-indistinguishability must both be set with the application in mind (Dwork & Roth,
+  2014; Andrés et al., 2013); there is no unified standard—report the choice and justify it.
+- **The spatial dimension of algorithmic fairness** (frontier, preliminary): coverage bias, geographic
+  bias, and sensitive-attribute inference each have case evidence (Haklay, 2010; Manvi et al., 2024; Gebru
+  et al., 2017; Burke et al., 2021), but work to combine them into a spatial fairness framework is still
+  forming. For assessment, start with what can be done: report errors by region.
+- **PPGIS in the crowdsourcing era**: the frameworks of Sieber (2006) and Elwood (2006) predate VGI;
+  Goodchild (2007)'s "citizens as sensors" brings new forms of participation and the same uneven
+  participation.
 
-## 引用边界
+## Citation boundaries
 
-- de Montjoye et al. (2013)：基于单一国家的手机数据；"四个点"取决于数据集的时空分辨率。
-- Rocher et al. (2019)：针对人口统计数据中的准标识符，不涉及轨迹和位置数据；结论依赖属性在人群中的分布。
-- Sweeney (2002)：k-匿名不能防止同质攻击和背景知识攻击；对高维、稀疏的轨迹基本不适用。
-- Dwork & Roth (2014)：理论教材；不给出位置数据特有的处理方法。
-- Andrés et al. (2013)：只保护位置本身；不处理时间维度和多次查询的组合泄漏；此处为 ACM CCS 2013 版的
-  注册记录。
-- Pickles (1995)：1995 年的文集，针对当时的 GIS；评价当代 GeoAI 需要转译。
-- Crampton & Krygier (2006)、Elwood (2006)、Keßler & McKenzie (2018)：立场性综述 / 宣言，不提供技术方案；
-  要点据通识，未核全文。
-- Sieber (2006)：早于众包与社交媒体时代的 VGI；框架是描述性的，不提供参与效果的评估方法。
-- Kwan (2002)：方法论文章，案例规模有限；不能推广为对所有 GIS 实践的辩护。
-- Goodchild (2007)：评论性 / 纲领性文章，不含质量评估的实证。Haklay (2010)：基于 2008 年前后英格兰的
-  数据，OSM 此后已大幅完善；结论只针对被比较的道路等要素。
-- Manvi et al. (2024)：基于模型的评分输出，反映训练语料的偏见；偏差分数的定义带有规范性判断。
-- Gebru et al. (2017)：美国城市的关联模式，汽车与人群的关联不一定适用于其他国家和时期；属于生态相关。
-- Burke et al. (2021)：综述 / 展望；许多应用仍处于研究阶段，离政策使用还有距离。
+- de Montjoye et al. (2013): based on mobile phone data from a single country; "four points" depends on
+  the dataset's spatiotemporal resolution.
+- Rocher et al. (2019): targets quasi-identifiers in demographic data, not trajectory or location data;
+  conclusions depend on the distribution of attributes in the population.
+- Sweeney (2002): k-anonymity cannot prevent homogeneity or background-knowledge attacks; largely
+  inapplicable to high-dimensional, sparse trajectories.
+- Dwork & Roth (2014): a theory textbook; gives no location-specific methods.
+- Andrés et al. (2013): protects only the location itself; does not handle the time dimension or
+  composition leakage across multiple queries; here the registration record is the ACM CCS 2013 version.
+- Pickles (1995): a 1995 edited volume aimed at GIS of the time; evaluating contemporary GeoAI requires
+  translation.
+- Crampton & Krygier (2006), Elwood (2006), Keßler & McKenzie (2018): position reviews / manifestos, no
+  technical solutions; key points from general knowledge, full text not checked.
+- Sieber (2006): predates VGI in the crowdsourcing and social media era; the framework is descriptive and
+  offers no method for evaluating participation outcomes.
+- Kwan (2002): a methodological article with limited case scope; cannot be generalized as a defense of all
+  GIS practice.
+- Goodchild (2007): a commentary / agenda-setting article, no empirical quality assessment. Haklay (2010):
+  based on data from England around 2008, OSM has improved greatly since; the conclusions apply only to
+  the features compared, such as roads.
+- Manvi et al. (2024): based on model scoring outputs, reflecting biases in the training corpus; the
+  definition of bias scores carries normative judgments.
+- Gebru et al. (2017): association patterns from US cities; the association between cars and people may
+  not apply to other countries and periods; it is an ecological correlation.
+- Burke et al. (2021): review / outlook; many applications are still in the research stage and some
+  distance from policy use.

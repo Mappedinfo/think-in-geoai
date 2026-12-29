@@ -1,156 +1,233 @@
-# 地理大模型与推理：大模型懂地理吗、能不能拿来做地理任务
+# Geospatial LLMs and reasoning: Do LLMs understand geography, and can they do geographic tasks?
 
-回答"大语言模型懂不懂地理、能不能做空间推理、什么时候值得用它做地理任务、怎么评估"的问题。用户问"GPT 能不能
-回答地理问题""能不能让 LLM 做选址 / 空间查询 / 地图问答""GeoLLM、GeoChat 靠不靠谱""地理基准怎么评"时读。
-GeoAI 的定义与"空间显式"在 `giscience-foundations.md`；遥感基础模型与 GEO-Bench 在
-`remote-sensing-foundation-models.md`；位置编码也在该文件。
+Answers the question "do large language models understand geography, can they do spatial reasoning, when are
+they worth using for geographic tasks, and how should they be evaluated?" Read this when the user asks
+"can GPT answer geography questions", "can an LLM do site selection / spatial queries / map question
+answering", "are GeoLLM and GeoChat reliable", or "how are geographic benchmarks evaluated". Definitions of
+GeoAI and "spatially explicit" are in `giscience-foundations.md`; remote sensing foundation models and
+GEO-Bench are in `remote-sensing-foundation-models.md`; position encoding is also in that file.
 
-## 核心观点
+## Core views
 
-1. **GeoAI 的判据是"空间显式"：把地理文本喂给通用模型不等于 GeoAI。** Janowicz et al. (2020) 把 GeoAI 定义为
-   空间显式的人工智能技术：模型必须在问题定义和结构中显式体现空间依赖、空间异质性和尺度，而不是把空间
-   数据当作普通表格喂给现成模型；文章同时讨论可解释性、数据偏差等挑战。Li (2020) 把 GeoAI 定位为数据密集型
-   GIScience 的新兴空间分析框架，用机器学习与高性能计算实现地理大数据的可扩展处理与智能分析，提出数据
-   驱动与知识驱动两条方法论线索并主张两者结合。两篇都是纲领性文章，无实证。含义：用 LLM 做地理任务，先问
-   它有没有处理依赖、异质性与尺度，还是只是"带地名文本的 NLP"【经验】。
+1. **The criterion for GeoAI is "spatially explicit": feeding geographic text to a general-purpose model does
+   not make it GeoAI.** Janowicz et al. (2020) define GeoAI as spatially explicit AI technology: the model
+   must explicitly embody spatial dependence, spatial heterogeneity, and scale in its problem definition and
+   structure, rather than passing spatial data to an off-the-shelf model as an ordinary table; the article
+   also discusses challenges such as interpretability and data bias. Li (2020) positions GeoAI as an emerging
+   spatial analysis framework for data-intensive GIScience, using machine learning and high-performance
+   computing for scalable processing and intelligent analysis of geographic big data, and proposes two
+   methodological threads—data-driven and knowledge-driven—arguing they should be combined. Both are
+   programmatic papers with no empirical work. Implication: when using an LLM for a geographic task, first
+   ask whether it handles dependence, heterogeneity, and scale, or is merely "NLP with place names"
+   [Experience].
 
-2. **"大模型懂地理"要拆成四种能力：地名记忆、文本地理语义、几何 / 拓扑推理、主观地理判断——证据各不相同。**
-   Bhandari et al. (2023) 从三方面检验自回归大语言模型的地理能力：探测其记忆的地理坐标、用地理介词测试
-   地理感知、用多维尺度分析检验根据城市间距离推断位置的空间推理；结论是要把文本中的地理信息综合成可用的
-   地理知识，不仅需要更大的模型，也需要更"聪明"的模型。Mai et al. (2024) 的愿景论文评估现有基础模型在
-   七个地理空间任务上的表现：在纯文本任务（地名识别、位置描述识别、时间序列预测等）上，通用大模型零 /
-   少样本就能超过专门训练的模型；在涉及多种数据模态（如 POI、栅格）的任务上明显不足，据此论证需要面向
-   地理空间的多模态基础模型。含义：文本任务、多模态任务与推理任务要分开看，结论不能互相外推。
+2. **"LLMs understand geography" must be split into four capabilities: place-name memory, textual geographic
+   semantics, geometric/topological reasoning, and subjective geographic judgment—with different evidence for
+   each.** Bhandari et al. (2023) test autoregressive LLMs' geographic abilities in three ways: probing the
+   geographic coordinates they memorize, testing geographic awareness with geographic prepositions, and using
+   multidimensional scaling to test spatial reasoning about location from inter-city distances; the
+   conclusion is that combining geographic information in text into usable geographic knowledge requires not
+   only larger models but "smarter" ones. Mai et al. (2024), a vision paper, evaluate existing foundation
+   models on seven geospatial tasks: on text-only tasks (toponym recognition, location description
+   recognition, time-series prediction, etc.) general LLMs in zero-/few-shot settings surpass specially
+   trained models; on tasks involving multiple data modalities (e.g., POIs, rasters) they fall clearly short,
+   which the authors use to argue for geospatial multimodal foundation models. Implication: text tasks,
+   multimodal tasks, and reasoning tasks must be assessed separately; conclusions cannot be extrapolated
+   across them.
 
-3. **LLM 内部有空间和时间的线性表征，但"有表征"不等于"会可靠推理"。** Gurnee & Tegmark (2023) 分析 Llama-2
-   系列模型的内部表征，发现模型学到了关于真实世界空间和时间的线性表征：在世界、美国、纽约市三个空间尺度
-   和三个时间数据集上都能线性解码出地点的经纬度和事件的时间，这种表征对提示变化稳健、在不同实体类型间
-   统一，还存在单独编码空间坐标的"空间神经元"。边界：分析限于 Llama-2 系列与线性探针方法，按 arXiv 版
-   注册；存在线性表征不等于模型能可靠地做空间推理。
+3. **LLMs contain linear representations of space and time internally, but "having a representation" does not
+   mean "reasoning reliably".** Gurnee & Tegmark (2023) analyze the internal representations of Llama-2 models
+   and find that they learn linear representations of real-world space and time: across three spatial scales
+   (world, United States, New York City) and three temporal datasets, the latitude and longitude of places
+   and the time of events can be linearly decoded; these representations are robust to prompt changes and
+   consistent across entity types, and there are "space neurons" that separately encode spatial coordinates.
+   Boundaries: the analysis is limited to the Llama-2 family and linear probing methods and is registered by
+   arXiv version; having linear representations does not mean the model can reliably perform spatial
+   reasoning.
 
-4. **几何与拓扑推理远未可靠：识别两个几何间的拓扑关系，准确率刚过 0.6。** Ji et al. (2025) 以 WKT 表示把
-   几何送入模型，比较几何嵌入、提示工程和日常语言三种方式：识别两个几何之间拓扑关系的平均准确率刚超过
-   0.6，GPT-4 少样本提示最高约 0.66。边界：限于拓扑关系识别任务和特定模型版本，不能推广为对所有空间推理
-   能力的评估。机制：拓扑关系有形式化的标准框架 (Egenhofer & Franzosa, 1991; Randell et al., 1992)，模型需要
-   从坐标文本里恢复这些关系，而不是调用几何引擎。含义：空间查询、叠加分析、拓扑判断交给 GIS 或形式化
-   推理器，LLM 负责把自然语言翻成它们的输入【经验】。
+4. **Geometric and topological reasoning is far from reliable: identifying the topological relation between
+   two geometries has accuracy barely above 0.6.** Ji et al. (2025) feed geometries to models in WKT
+   representation and compare three approaches—geometry embeddings, prompt engineering, and everyday
+   language: average accuracy for identifying the topological relation between two geometries is just over
+   0.6, with GPT-4 few-shot prompting highest at about 0.66. Boundaries: limited to the topological relation
+   recognition task and specific model versions; cannot be generalized to an assessment of all spatial
+   reasoning abilities. Mechanism: topological relations have formal standard frameworks (Egenhofer &
+   Franzosa, 1991; Randell et al., 1992), and the model must recover these relations from coordinate text
+   rather than call a geometry engine. Implication: leave spatial queries, overlay analysis, and topological
+   judgments to GIS or formal reasoners; the LLM translates natural language into their inputs [Experience].
 
-5. **LLM 有系统性的地理偏差：能排序，但会给社会经济条件较差的地区打低分。** Manvi et al. (2024) 把地理偏差
-   定义为 LLM 在地理空间预测中的系统性误差：模型能做出与真值强单调相关的零样本地理评分（Spearman 相关
-   最高约 0.89），但在吸引力、道德、智力等主观话题上给社会经济条件较差的地区（如非洲大部分地区）打的分
-   系统性偏低；作者提出偏差分数来量化这一点，不同模型之间偏差程度差异显著。边界：评估基于模型的评分
-   输出，反映训练语料的偏见；偏差分数的定义带有作者的规范性判断。含义：用 LLM 给地点打分、排序、写推荐
-   时，偏差会进入决策，要做地理公平审计【经验】。
+5. **LLMs carry systematic geographic bias: they can rank, but they give lower scores to areas with worse
+   socioeconomic conditions.** Manvi et al. (2024) define geographic bias as systematic error by LLMs in
+   geospatial prediction: models can produce zero-shot geographic ratings strongly monotonically correlated
+   with ground truth (Spearman correlation up to about 0.89), yet on subjective topics such as appeal,
+   morality, and intelligence they systematically rate areas with poorer socioeconomic conditions (e.g., most
+   of Africa) lower; the authors propose a bias score to quantify this, and the degree of bias differs
+   markedly across models. Boundaries: the evaluation is based on model rating outputs and reflects biases in
+   the training corpus; the definition of the bias score embeds the authors' normative judgments. Implication:
+   when an LLM scores, ranks, or recommends places, bias enters decisions; conduct geographic fairness audits
+   [Experience].
 
-6. **LLM 可以当中介把地理知识"问"出来，但前提是给它位置上下文，而且它可能只是记住了统计值。** Manvi et al.
-   (2023) 的 GeoLLM 表明大语言模型内部蕴含可用于地理预测的知识：只用经纬度直接提问效果很差，但把该点
-   附近的 OpenStreetMap 兴趣点等辅助地理信息写进提示，让 LLM 生成描述再抽取特征，就能预测人口密度、
-   经济生计等指标，相比最近邻和只用提示信息的基线提升约 70%，并达到或超过基于卫星影像的方法。边界：按
-   arXiv 版注册（ICLR 2024）；LLM 可能"记得"训练数据中的统计值，评估并非完全独立；不能当作独立测量替代
-   实地数据。实践含义：提示里给地名、POI、周边描述，不给裸坐标；输出当辅助信号，不当测量。
+6. **LLMs can act as an intermediary to "ask out" geographic knowledge, but only if given location
+   context—and they may merely have memorized statistics.** Manvi et al. (2023)'s GeoLLM shows that LLMs
+   contain knowledge usable for geographic prediction: asking with latitude and longitude alone works poorly,
+   but adding auxiliary geographic information such as nearby OpenStreetMap points of interest to the prompt
+   and letting the LLM generate descriptions from which features are extracted enables prediction of
+   population density, economic livelihoods, and other indicators, improving on nearest-neighbor and
+   prompt-only baselines by about 70% and matching or exceeding satellite-imagery-based methods. Boundaries:
+   registered by arXiv version (ICLR 2024); the LLM may "remember" statistics in its training data, so
+   evaluation is not fully independent; it cannot replace field data as an independent measurement.
+   Practical implication: put place names, POIs, and neighborhood descriptions in the prompt, not bare
+   coordinates; treat outputs as auxiliary signals, not measurements.
 
-7. **遥感影像的视觉—语言模型需要领域微调；通用 VLM 会给出不准确甚至编造的回答。** Kuckreja et al. (2024)
-   的 GeoChat 指出通用 VLM 在遥感影像上会给出不准确或编造的回答；作者用自行生成的遥感多任务指令数据集
-   微调 LLaVA 架构，使模型能进行图像级和区域级的对话、场景理解和视觉问答，并能在回答中用空间坐标定位
-   对象。边界：基于 LLaVA 架构和有限的高分辨率光学影像数据，不支持多光谱、SAR 和多时相数据。这和
-   Mai et al. (2024) 的多模态结论一致：涉及栅格的任务，通用基础模型不足。
+7. **Vision–language models for remote sensing imagery need domain fine-tuning; general VLMs give
+   inaccurate or fabricated answers.** Kuckreja et al. (2024)'s GeoChat notes that general VLMs give
+   inaccurate or fabricated answers on remote sensing imagery; the authors fine-tune the LLaVA architecture
+   on a self-generated multi-task remote sensing instruction dataset so the model can hold image-level and
+   region-level conversations, do scene understanding and visual question answering, and localize objects
+   with spatial coordinates in its answers. Boundaries: built on the LLaVA architecture and limited
+   high-resolution optical imagery; does not support multispectral, SAR, or multi-temporal data. This aligns
+   with Mai et al. (2024)'s multimodal conclusion: for tasks involving rasters, general foundation models are
+   insufficient.
 
-8. **LLM 的能力底座是 Transformer 和规模，不是地理专门知识；地理应用要自己补空间结构。** Vaswani et al.
-   (2017) 的 Transformer 完全依靠缩放点积注意力和多头注意力建模序列中任意位置之间的依赖，抛弃循环与卷积、
-   配合位置编码，可高度并行训练，成为此后语言模型、视觉 Transformer 和遥感 / 地理基础模型的底层架构；
-   但它没有针对空间数据的特殊结构（如球面几何、多尺度），地理应用需要专门的位置编码与多模态融合。
-   Brown et al. (2020) 展示超大规模语言模型无需微调、通过上下文学习完成翻译、问答等任务，性能随规模持续
-   提升，部分任务接近微调模型；复杂推理任务仍较弱，模型未开源、结果难独立复现。含义：通用 LLM 的地名
-   知识来自训练语料与规模；要它做空间计算，得外接 GIS 或专门的空间表征 (Janowicz et al., 2020;
-   Mai et al., 2020)。
+8. **The capability base of LLMs is the Transformer and scale, not geographic expertise; geographic
+   applications must add spatial structure themselves.** Vaswani et al. (2017)'s Transformer models
+   dependencies between arbitrary positions in a sequence purely with scaled dot-product attention and
+   multi-head attention, discarding recurrence and convolution and pairing with positional encoding,
+   allowing highly parallel training; it became the underlying architecture for later language models, vision
+   Transformers, and remote sensing / geospatial foundation models. But it has no special structure for
+   spatial data (e.g., spherical geometry, multiple scales); geographic applications need dedicated
+   positional encodings and multimodal fusion. Brown et al. (2020) show that very large language models
+   complete translation, question answering, and other tasks through in-context learning without fine-tuning,
+   with performance improving steadily with scale and some tasks approaching fine-tuned models; complex
+   reasoning tasks remain weak, and the model is not open-sourced so results are hard to reproduce
+   independently. Implication: general LLMs' geographic knowledge comes from training corpora and scale; for
+   spatial computation they need a GIS or specialized spatial representations attached (Janowicz et al.,
+   2020; Mai et al., 2020).
 
-9. **该用 LLM 的地理任务是文本理解与交互，不是测量与计算。** 综合起来：纯文本地理任务上通用 LLM 零 / 少样本
-   可超过专门模型 (Mai et al., 2024)；但拓扑推理弱 (Ji et al., 2025)，记住坐标不等于会推理
-   (Bhandari et al., 2023)，主观评分有地理偏差 (Manvi et al., 2024)，遥感影像需要领域微调
-   (Kuckreja et al., 2024)。含义：把"翻译需求、抽取地名与位置描述、生成解释"交给 LLM，把"测量、几何计算、
-   拓扑判断、空间优化"交给 GIS 或专门模型【经验】。
+9. **The geographic tasks for which LLMs are suited are text understanding and interaction, not measurement
+   and computation.** Putting it together: on text-only geographic tasks general LLMs in zero-/few-shot
+   settings can surpass specialized models (Mai et al., 2024); but topological reasoning is weak (Ji et al.,
+   2025), memorizing coordinates is not reasoning (Bhandari et al., 2023), subjective ratings carry geographic
+   bias (Manvi et al., 2024), and remote sensing imagery needs domain fine-tuning (Kuckreja et al., 2024).
+   Implication: give "translating needs, extracting place names and location descriptions, generating
+   explanations" to the LLM, and "measurement, geometric computation, topological judgment, spatial
+   optimization" to GIS or specialized models [Experience].
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**判断"能不能用 LLM 做这个地理任务"**
-- 文本抽取 / 理解（地名识别、位置描述、文本问答）→ 通用 LLM 可先试，零 / 少样本往往够 (Mai et al., 2024)。
-- 几何 / 拓扑 / 叠加 / 距离 → 不要交给 LLM 直接算 (Ji et al., 2025)；用 GIS 或形式化关系系统
-  (Egenhofer & Franzosa, 1991; Randell et al., 1992)，LLM 只做自然语言到查询的翻译【经验】。
-- 预测人口、经济等指标 → 在提示中放周边 POI、地名等上下文 (Manvi et al., 2023)；输出当辅助信号，不当
-  独立测量。
-- 给地点打分、排序、推荐 → 预期有系统性地理偏差 (Manvi et al., 2024)，做偏差审计。
-- 读遥感影像 / 地图 → 用领域微调的视觉—语言模型 (Kuckreja et al., 2024)，通用 VLM 不可靠；多光谱、SAR、
-  多时相不支持。
-- 多模态地理任务（POI + 栅格）→ 通用基础模型明显不足，需要专门的多模态地理基础模型 (Mai et al., 2024)。
+**Deciding whether an LLM can do this geographic task**
+- Text extraction / understanding (toponym recognition, location descriptions, text question answering) → try
+  a general LLM first; zero-/few-shot is often enough (Mai et al., 2024).
+- Geometry / topology / overlay / distance → do not have the LLM compute it directly (Ji et al., 2025); use
+  GIS or formal relation systems (Egenhofer & Franzosa, 1991; Randell et al., 1992), with the LLM only
+  translating natural language into queries [Experience].
+- Predicting population, economic, and similar indicators → put context such as nearby POIs and place names
+  in the prompt (Manvi et al., 2023); treat output as an auxiliary signal, not an independent measurement.
+- Scoring, ranking, or recommending places → expect systematic geographic bias (Manvi et al., 2024); run a
+  bias audit.
+- Reading remote sensing imagery / maps → use a domain-fine-tuned vision–language model (Kuckreja et al.,
+  2024); general VLMs are unreliable, and multispectral, SAR, and multi-temporal data are not supported.
+- Multimodal geographic tasks (POI + raster) → general foundation models fall clearly short; dedicated
+  multimodal geospatial foundation models are needed (Mai et al., 2024).
 
-**提示怎么写**
-- 给上下文而不是裸坐标：地名、周边 POI、位置描述 (Manvi et al., 2023)。
-- 几何用明确表示（如 WKT），比较提示方式并报告；预期拓扑准确率约 0.6，不要相信心算 (Ji et al., 2025)。
-- 少样本提示可能改善，但提升幅度因任务与模型而异 (Brown et al., 2020; Ji et al., 2025)。
-- 让模型调用 GIS / 计算工具做计算，而不是让它直接输出坐标或拓扑关系结果【经验】。
+**How to write the prompt**
+- Give context rather than bare coordinates: place names, nearby POIs, location descriptions (Manvi et al.,
+  2023).
+- Represent geometries explicitly (e.g., WKT), compare prompting approaches and report them; expect
+  topological accuracy around 0.6—do not trust mental computation (Ji et al., 2025).
+- Few-shot prompting may help, but the gain varies by task and model (Brown et al., 2020; Ji et al., 2025).
+- Have the model call GIS / computation tools to compute, rather than output coordinates or topological
+  relation results directly [Experience].
 
-**评估地理 LLM**
-- 分能力维度评：坐标记忆、地理介词、按距离的推理 (Bhandari et al., 2023)；内部空间表征
-  (Gurnee & Tegmark, 2023)；拓扑关系识别 (Ji et al., 2025)；遥感问答 (Kuckreja et al., 2024)；主观评分
-  偏差 (Manvi et al., 2024)。
-- 报告模型名称、版本与评测日期——结论随模型更新变化 (Bhandari et al., 2023; Mai et al., 2024)。
-- 文本任务与多模态任务分开报 (Mai et al., 2024)。
-- 检查评测是否独立：LLM 可能记得训练数据里的统计值 (Manvi et al., 2023)。
-- 遥感基础模型用 GEO-Bench 比较，但它是分类 / 分割基准，不是 LLM 地理推理基准 (Lacoste et al., 2023)。
+**Evaluating geographic LLMs**
+- Evaluate by capability dimension: coordinate memory, geographic prepositions, distance-based reasoning
+  (Bhandari et al., 2023); internal spatial representations (Gurnee & Tegmark, 2023); topological relation
+  recognition (Ji et al., 2025); remote sensing question answering (Kuckreja et al., 2024); subjective rating
+  bias (Manvi et al., 2024).
+- Report model name, version, and evaluation date—conclusions change as models are updated (Bhandari et al.,
+  2023; Mai et al., 2024).
+- Report text tasks and multimodal tasks separately (Mai et al., 2024).
+- Check whether the evaluation is independent: LLMs may remember statistics from training data (Manvi et
+  al., 2023).
+- Compare remote sensing foundation models with GEO-Bench, but it is a classification / segmentation
+  benchmark, not an LLM geographic reasoning benchmark (Lacoste et al., 2023).
 
-**做地理大模型 / 应用**
-- 目标是空间显式：处理空间依赖、异质性和尺度 (Janowicz et al., 2020; Li, 2020)。
-- 位置用多尺度位置编码 (Mai et al., 2020; Mai et al., 2022)，做法见 `remote-sensing-foundation-models.md`。
-- 遥感影像问答先做领域微调 (Kuckreja et al., 2024)。
-- 面向多模态地理任务，通用模型不够，需要领域基础模型 (Mai et al., 2024)。
+**Building a geospatial LLM / application**
+- The goal is to be spatially explicit: handle spatial dependence, heterogeneity, and scale (Janowicz et al.,
+  2020; Li, 2020).
+- Represent location with multi-scale positional encoding (Mai et al., 2020; Mai et al., 2022); for how, see
+  `remote-sensing-foundation-models.md`.
+- Fine-tune in the domain first for remote sensing image question answering (Kuckreja et al., 2024).
+- For multimodal geographic tasks, general models are not enough; domain foundation models are needed (Mai
+  et al., 2024).
 
-**审论文 / 看 demo**
-- 看它测的是哪类能力、模型版本、提示格式 (Bhandari et al., 2023; Ji et al., 2025)。
-- 看是不是把"记得地名"当成了"会空间推理" (Gurnee & Tegmark, 2023; Bhandari et al., 2023)。
-- 看地理偏差与评测独立性 (Manvi et al., 2023; Manvi et al., 2024)。
-- 看是否把遥感影像当自然图像处理 (Kuckreja et al., 2024; Rolf et al., 2024)。
+**Reviewing a paper / demo**
+- Check which capability it tests, the model version, and the prompt format (Bhandari et al., 2023; Ji et
+  al., 2025).
+- Check whether "remembering place names" is being passed off as "can do spatial reasoning" (Gurnee &
+  Tegmark, 2023; Bhandari et al., 2023).
+- Check geographic bias and evaluation independence (Manvi et al., 2023; Manvi et al., 2024).
+- Check whether remote sensing imagery is treated as natural images (Kuckreja et al., 2024; Rolf et al.,
+  2024).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | Disciplinary view | Basis |
 |---|---|---|
-| 大模型知道很多地名，所以懂地理 | 地名记忆、文本地理语义、空间推理是不同能力；拓扑识别刚过 0.6 | (Bhandari et al., 2023; Ji et al., 2025) |
-| 模型内部能解码经纬度，就能可靠定位与推理 | 线性表征不等于可靠推理；探针限于 Llama-2 | (Gurnee & Tegmark, 2023; Ji et al., 2025) |
-| 通用 LLM 可以替代 GIS 做空间分析 | 拓扑 / 几何推理远未可靠；计算交给形式化关系与 GIS | (Ji et al., 2025; Egenhofer & Franzosa, 1991) |
-| 把经纬度直接给 LLM 就能做地理预测 | 直接问效果差；要加周边 POI 等辅助信息 | (Manvi et al., 2023) |
-| LLM 的地理评分是中性客观的 | 主观话题上有系统性地理偏差 | (Manvi et al., 2024) |
-| LLM 的输出是独立测量 | 可能记得训练数据中的统计值；不能替代实地数据 | (Manvi et al., 2023) |
-| 通用 VLM 能看懂遥感影像 | 会不准确或编造；需遥感指令微调，且不支持多光谱 / SAR / 多时相 | (Kuckreja et al., 2024) |
-| 纯文本地理任务专门模型一定比通用 LLM 好 | 零 / 少样本通用模型可超过专门模型；多模态任务明显不足 | (Mai et al., 2024) |
-| LLM 的地理能力来自它专门学了地理知识 | 底座是 Transformer 与规模带来的少样本能力，没有空间数据特殊结构 | (Vaswani et al., 2017; Brown et al., 2020) |
-| 评测分数可以直接比较 | 模型版本、提示格式、任务定义不同，结论随模型更新变化 | (Bhandari et al., 2023; Ji et al., 2025) |
+| LLMs know many place names, so they understand geography | Place-name memory, textual geographic semantics, and spatial reasoning are different abilities; topological recognition is barely above 0.6 | (Bhandari et al., 2023; Ji et al., 2025) |
+| If latitude and longitude can be decoded inside the model, it can locate and reason reliably | Linear representations are not reliable reasoning; probing is limited to Llama-2 | (Gurnee & Tegmark, 2023; Ji et al., 2025) |
+| General LLMs can replace GIS for spatial analysis | Topological / geometric reasoning is far from reliable; leave computation to formal relations and GIS | (Ji et al., 2025; Egenhofer & Franzosa, 1991) |
+| Handing latitude and longitude directly to an LLM enables geographic prediction | Asking directly works poorly; add auxiliary information such as nearby POIs | (Manvi et al., 2023) |
+| LLM geographic ratings are neutral and objective | Subjective topics show systematic geographic bias | (Manvi et al., 2024) |
+| LLM outputs are independent measurements | The model may remember statistics from its training data; they cannot replace field data | (Manvi et al., 2023) |
+| General VLMs can read remote sensing imagery | They are inaccurate or fabricate; remote sensing instruction tuning is needed, and multispectral / SAR / multi-temporal data are not supported | (Kuckreja et al., 2024) |
+| Specialized models always beat general LLMs on text-only geographic tasks | General models in zero-/few-shot settings can surpass specialized models; multimodal tasks fall clearly short | (Mai et al., 2024) |
+| LLMs' geographic ability comes from dedicated training in geographic knowledge | The base is the Transformer and scale-driven few-shot ability, with no special structure for spatial data | (Vaswani et al., 2017; Brown et al., 2020) |
+| Benchmark scores can be compared directly | Model versions, prompt formats, and task definitions differ; conclusions change as models are updated | (Bhandari et al., 2023; Ji et al., 2025) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **LLM 有没有"空间理解"**（前沿，证据初步）：Gurnee & Tegmark (2023) 在 Llama-2 内部找到可线性解码的空间 /
-  时间表征；Bhandari et al. (2023) 与 Ji et al. (2025) 显示任务表现有限。两者不矛盾——有表征不等于能
-  可靠推理；结论随模型版本变化。
-- **地理基础模型**（前沿）：Mai et al. (2024) 论证需要面向地理空间的多模态基础模型；评测任务有限，结论
-  随基础模型快速迭代变化。
-- **从 LLM 抽取地理知识**（前沿）：GeoLLM 提示中加辅助地理信息能提取知识 (Manvi et al., 2023)；但 LLM
-  可能记得训练数据中的统计值，评估并非完全独立，不能当独立测量。
-- **地理偏差**（前沿）：Manvi et al. (2024) 的偏差分数是作者定义的规范性指标；模型间差异显著，偏差是否会
-  随对齐与微调消失仍未知。
-- **遥感视觉—语言模型**（前沿，初步）：GeoChat 能做图像级与区域级对话并用坐标定位对象 (Kuckreja et al., 2024)，
-  但只支持有限的高分辨率光学影像，不支持多光谱、SAR 和多时相。
-- **基准**：GEO-Bench 是遥感分类 / 分割基准 (Lacoste et al., 2023)，不是 LLM 地理推理基准；表内尚无公认
-  统一的 LLM 地理推理基准。
+- **Do LLMs have "spatial understanding"?** (frontier, preliminary evidence): Gurnee & Tegmark (2023) find
+  linearly decodable spatial / temporal representations inside Llama-2; Bhandari et al. (2023) and Ji et al.
+  (2025) show limited task performance. The two do not contradict: having a representation is not reliable
+  reasoning; conclusions change with model version.
+- **Geospatial foundation models** (frontier): Mai et al. (2024) argue for geospatial multimodal foundation
+  models; evaluation tasks are limited, and conclusions change as foundation models iterate rapidly.
+- **Extracting geographic knowledge from LLMs** (frontier): adding auxiliary geographic information to the
+  GeoLLM prompt can extract knowledge (Manvi et al., 2023); but the LLM may remember statistics from
+  training data, so the evaluation is not fully independent and cannot be treated as an independent
+  measurement.
+- **Geographic bias** (frontier): the bias score of Manvi et al. (2024) is a normative metric defined by the
+  authors; differences across models are marked, and whether bias disappears with alignment and fine-tuning
+  is still unknown.
+- **Remote sensing vision–language models** (frontier, preliminary): GeoChat can hold image-level and
+  region-level conversations and localize objects with coordinates (Kuckreja et al., 2024), but supports
+  only limited high-resolution optical imagery and not multispectral, SAR, or multi-temporal data.
+- **Benchmarks**: GEO-Bench is a remote sensing classification / segmentation benchmark (Lacoste et al.,
+  2023), not an LLM geographic reasoning benchmark; there is not yet a widely accepted, unified LLM
+  geographic reasoning benchmark in the list.
 
-## 引用边界
+## Citation boundaries
 
-- Janowicz et al. (2020)、Li (2020)：纲领性 / 概述性文章，提出议程而非实证；不能引来说明某种方法更好。
-- Bhandari et al. (2023)：短篇实验论文，评测基于提示；结论随模型更新而变化。
-- Gurnee & Tegmark (2023)：按 arXiv 版注册；分析限于 Llama-2 系列与线性探针；线性表征不等于能可靠推理。
-- Ji et al. (2025)：限于拓扑关系识别任务和特定模型版本；不能推广为对所有空间推理能力的评估。
-- Manvi et al. (2023)：按 arXiv 版注册（ICLR 2024）；LLM 可能记得训练数据中的统计值，评估并非完全独立。
-- Manvi et al. (2024)：评估基于评分输出，反映训练语料偏见；偏差分数的定义带规范性判断。
-- Kuckreja et al. (2024)：基于 LLaVA 架构和有限的高分辨率光学影像；对多光谱、SAR 和多时相不支持。
-- Mai et al. (2024)：愿景论文，评测任务有限；结论随基础模型快速迭代而变化。
-- Brown et al. (2020)：复杂推理任务仍较弱；模型未开源，结果难以独立复现；要点据通识，未核全文。
-- Vaswani et al. (2017)：面向机器翻译，没有针对空间数据（球面几何、多尺度）的特殊结构。
-- Mai et al. (2020)：多尺度优势只在两项下游任务上验证；Mai et al. (2022)：综述止于 2021 年前后。
+- Janowicz et al. (2020), Li (2020): programmatic / overview papers that set an agenda rather than provide
+  empirical evidence; do not cite them to show that one method is better.
+- Bhandari et al. (2023): a short experimental paper with prompt-based evaluation; conclusions change as
+  models are updated.
+- Gurnee & Tegmark (2023): registered by arXiv version; analysis limited to the Llama-2 family and linear
+  probes; linear representations do not equal reliable reasoning.
+- Ji et al. (2025): limited to the topological relation recognition task and specific model versions; cannot
+  be generalized to all spatial reasoning abilities.
+- Manvi et al. (2023): registered by arXiv version (ICLR 2024); LLMs may remember statistics from training
+  data, so the evaluation is not fully independent.
+- Manvi et al. (2024): the evaluation is based on rating outputs and reflects training-corpus bias; the bias
+  score definition embeds normative judgments.
+- Kuckreja et al. (2024): based on the LLaVA architecture and limited high-resolution optical imagery; does
+  not support multispectral, SAR, or multi-temporal data.
+- Mai et al. (2024): a vision paper with limited evaluation tasks; conclusions change as foundation models
+  iterate rapidly.
+- Brown et al. (2020): complex reasoning tasks remain weak; the model is not open-sourced, so results are hard
+  to reproduce independently; key points are from general knowledge, full text not checked.
+- Vaswani et al. (2017): designed for machine translation, with no special structure for spatial data
+  (spherical geometry, multiple scales).
+- Mai et al. (2020): the multi-scale advantage is verified only on two downstream tasks; Mai et al. (2022):
+  the review stops around 2021.

@@ -1,130 +1,189 @@
-# GIScience 基础：这个学科怎么看空间和地理信息
+# GIScience foundations: How the discipline views space and geographic information
 
-回答"空间数据到底哪里特殊、地理现象该怎么表征"这个底层问题。用户问场与对象、拓扑关系、Tobler 第一定律、尺度、
-"空间显式"（spatially explicit）是什么意思时读；其他主题文件需要概念底座时也回到这里。统计与建模的细节在
-`spatial-statistics-uncertainty.md` 和 `spatial-machine-learning.md`。
+Answers the foundational question "what is special about spatial data, and how should geographic
+phenomena be represented?" Read this when the user asks about field and object, topological relations,
+Tobler's first law, scale, or what "spatially explicit" means; other topic files also return here when
+they need conceptual grounding. Details of statistics and modeling are in
+`spatial-statistics-uncertainty.md` and `spatial-machine-learning.md`.
 
-## 核心观点
+## Core views
 
-1. **GIScience 的研究对象是地理信息的本质，不是 GIS 软件。** Goodchild (1992) 把它定义为一门关于地理信息如何
-   表达、获取、处理、显示以及带着多少不确定性的科学，尺度与聚合、场的表达、空间推理与认知都在议题清单上。
-   用处：判断一项工作算不算地理分析，看它有没有碰这些问题，而不是看它有没有用地理数据。原文是纲领性文章，
-   提出议程而非实证，不能拿它支持任何具体技术的优劣。Goodchild (2004) 又推了一步：GIS 擅长表达"形式"
-   （位置、几何、静态形态），地理学的核心却是"过程"，只描述形式的工作贡献有限——这是立场性评论。
+1. **GIScience studies the nature of geographic information, not GIS software.** Goodchild (1992) defines
+   it as a science of how geographic information is represented, acquired, processed, and displayed, and
+   with how much uncertainty, with scale and aggregation, representation of fields, and spatial reasoning
+   and cognition on the agenda. Use: to judge whether a piece of work counts as geographic analysis, look
+   at whether it engages these questions, not at whether it uses geographic data. The original is a
+   programmatic article that sets an agenda rather than reporting empirical work, so it cannot be used to
+   support the superiority of any specific technique. Goodchild (2004) pushes further: GIS is good at
+   representing "form" (location, geometry, static shape), whereas the core of geography is "process", so
+   work that only describes form contributes little—this is a position piece.
 
-2. **Tobler 第一定律是工作原则，不是定律：先假设近处更相似，再检验这个假设。** "任何事物都相关，相近的事物
-   更相关"出自 Tobler (1970)。Miller (2004) 把它读成一条关于空间依赖（spatial dependence）的工作原则，是空间
-   统计、插值和空间回归的共同前提，并与空间异质性（spatial heterogeneity）原则互补；Sui (2004) 提醒，在被远程
-   互联缩小的世界里，它是可以修正的大理念而不是教条。机制：近处相似是因为近处共享过程——同样的气候、土壤、
-   制度、传播；一旦相似性来自远程连接（航班、网络流、政策复制），欧氏距离就不再是好代理。做法：先用 Moran's I
-   (Moran, 1950) 或变异函数量出相关范围，再决定怎么建模。证据强度：学界共识。
+2. **Tobler's first law is a working principle, not a law: assume nearby things are more similar, then
+   test the assumption.** "Everything is related to everything else, but near things are more related than
+   distant things" comes from Tobler (1970). Miller (2004) reads it as a working principle of spatial
+   dependence, the shared premise of spatial statistics, interpolation, and spatial regression,
+   complementary to the principle of spatial heterogeneity; Sui (2004) reminds us that in a world shrunk by
+   long-distance connectivity it is a revisable big idea, not a dogma. Mechanism: nearby places are similar
+   because they share processes—the same climate, soils, institutions, diffusion; once similarity comes
+   from long-distance connections (flights, network flows, policy copying), Euclidean distance is no
+   longer a good proxy. Practice: first measure the correlation range with Moran's I (Moran, 1950) or a
+   variogram, then decide how to model. Strength of evidence: scholarly consensus.
 
-3. **空间依赖和空间异质性是一对：前者说近处相似，后者说关系随地点变化。** Anselin (2010) 回顾空间计量三十年，
-   核心议题始终是在回归框架里处理这两件事。两条推论：全局模型在异质的数据上只给出"平均效应"，而平均效应
-   可能在哪里都不成立；要知道哪里偏离了平均，用局部统计探测 (Anselin, 1995)。机制、检验和模型见
-   `spatial-statistics-uncertainty.md`。
+3. **Spatial dependence and spatial heterogeneity are a pair: the former says nearby places are similar,
+   the latter says relationships vary by location.** Anselin (2010) reviews thirty years of spatial
+   econometrics, and the core issue has always been handling these two things within a regression
+   framework. Two implications: a global model on heterogeneous data gives only an "average effect", which
+   may hold nowhere; to find where places deviate from the average, probe with local statistics (Anselin,
+   1995). For mechanisms, tests, and models see `spatial-statistics-uncertainty.md`.
 
-4. **场还是对象，取决于现象的本体，不取决于数据格式；而人的认知天然偏爱对象。** Couclelis (1992) 指出地理
-   现象有两类不能互相还原的基本本体——离散、有边界的对象和连续变化的场（field）；人的日常语言和认知偏对象
-   视角，而许多现象本质上是场，这种错位才是栅格/矢量之争的深层原因。实践含义（这一步是推论）：高程、温度、
-   污染浓度是场，建筑、道路、行政单元是对象；把连续现象切成图斑再分类，是用对象的表达硬套场，边界的
-   不确定性由此而生。
+4. **Field or object depends on the ontology of the phenomenon, not on the data format; and human
+   cognition naturally favors objects.** Couclelis (1992) points out that geographic phenomena have two
+   basic ontologies that cannot be reduced to each other—discrete, bounded objects and continuously
+   varying fields; everyday language and cognition favor the object view, while many phenomena are fields
+   in essence, and this mismatch is the deep reason behind the raster/vector debate. Practical implication
+   (this step is an inference): elevation, temperature, and pollution concentration are fields; buildings,
+   roads, and administrative units are objects; cutting a continuous phenomenon into patches and
+   classifying them forces an object representation onto a field, and boundary uncertainty arises from
+   that.
 
-5. **拓扑关系不依赖精确坐标，比度量关系更稳健，也更接近人对空间的常识。** Egenhofer & Franzosa (1991) 的
-   9 交集（9-intersection）用两个区域各自的内部、边界、外部的两两交集是否为空来定义关系，对简单区域可区分
-   8 种完备且互斥的关系；Randell et al. (1992) 的 RCC 从单一原语"连接"推导出一组关系，其中 RCC-8 与 9 交集
-   互为对照。边界：都只对边界良好的区域完备，带洞多边形、模糊边界、方向与距离需要别的模型。这个任务也成了
-   检验机器空间推理的试金石：大语言模型识别两个几何间拓扑关系的平均准确率刚过 0.6 (Ji et al., 2025)，
-   属于初步证据。
+5. **Topological relations do not depend on exact coordinates, are more robust than metric relations, and
+   are closer to human common sense about space.** Egenhofer & Franzosa (1991)'s 9-intersection defines
+   relations by whether the pairwise intersections of the interior, boundary, and exterior of two regions
+   are empty, distinguishing 8 complete and mutually exclusive relations for simple regions; Randell et
+   al. (1992)'s RCC derives a set of relations from the single primitive "connection", with RCC-8 paired
+   against the 9-intersection. Boundaries: both are complete only for regions with well-behaved boundaries;
+   polygons with holes, fuzzy boundaries, direction, and distance need other models. This task has also
+   become a touchstone for testing machine spatial reasoning: large language models identify the
+   topological relation between two geometries with an average accuracy just over 0.6 (Ji et al., 2025),
+   which is preliminary evidence.
 
-6. **空间信息有一套比任何技术都稳定的核心概念；分析卡住时回到概念层，而不是换工具。** Kuhn (2012) 主张把
-   位置、邻域、场、对象、网络、事件以及尺度、粒度、精度等概念明确化，作为跨学科交流空间思维的共同词汇。
-   用法：任何空间问题都能拆成这些概念的组合——我在问一个场的问题还是对象的问题？邻域怎么定义？粒度是什么？
-   精度要求到哪一步？边界：概念清单仍在演进，不是定论的本体。
+6. **Spatial information has a set of core concepts more stable than any technology; when analysis stalls,
+   return to the conceptual level rather than switching tools.** Kuhn (2012) argues for making concepts
+   such as location, neighborhood, field, object, network, event, and scale, granularity, and accuracy
+   explicit, as shared vocabulary for interdisciplinary communication of spatial thinking. Use: any
+   spatial problem can be decomposed into combinations of these concepts—am I asking a field question or
+   an object question? How is the neighborhood defined? What is the granularity? How much precision is
+   required? Boundary: the concept list is still evolving; it is not a settled ontology.
 
-7. **尺度不是数据的属性，是观察者的选择；换了尺度就换了看得见的机制。** Levin (1992) 论证观察到的格局取决于
-   观察尺度，没有一个"正确"的尺度，不同机制在不同尺度上起作用并向其他尺度传递。聚合数据的版本是可塑性面积
-   单元问题（MAUP）：统计单元不是自然单元，换一种分区或换一个粒度，相关和回归结果会大幅变动
-   (Openshaw, 1984; Fotheringham & Wong, 1991)。实践含义：报告任何空间结论都带上尺度和分区方案，并至少做一次
-   尺度敏感性分析。
+7. **Scale is not a property of data but a choice of the observer; change the scale and you change which
+   mechanisms are visible.** Levin (1992) argues that the observed pattern depends on the observation
+   scale, that there is no "correct" scale, and that different mechanisms operate at different scales and
+   propagate across scales. The aggregated-data version is the modifiable areal unit problem (MAUP):
+   statistical units are not natural units, and changing the zoning or the granularity makes correlations
+   and regression results vary widely (Openshaw, 1984; Fotheringham & Wong, 1991). Practical implication:
+   report the scale and zoning scheme with any spatial conclusion, and run at least one scale sensitivity
+   analysis.
 
-8. **"空间显式"指的是模型在结构和问题定义里体现了空间概念，不是输入里多了两列坐标。** Janowicz et al. (2020)
-   把 GeoAI 定义为空间显式的 AI：模型必须显式处理空间依赖、空间异质性和尺度，而不是把空间数据当普通表格喂给
-   现成模型；Li (2020) 把 GeoAI 概括为数据驱动与知识驱动两条线索的结合。两篇都是纲领性文章，没有实证，
-   但给出了一个可操作的检验：问定义里有没有依赖、结构里有没有处理异质性、报告里有没有尺度。
+8. **"Spatially explicit" means the model embodies spatial concepts in its structure and problem
+   definition, not that the input has two extra coordinate columns.** Janowicz et al. (2020) define GeoAI
+   as spatially explicit AI: the model must explicitly handle spatial dependence, spatial heterogeneity,
+   and scale, rather than feeding spatial data as ordinary tables into off-the-shelf models; Li (2020)
+   summarizes GeoAI as the combination of data-driven and knowledge-driven strands. Both are programmatic
+   articles with no empirical work, but they give an operational test: ask whether the definition mentions
+   dependence, whether the structure handles heterogeneity, and whether the report states scale.
 
-9. **人对空间的认知有系统性偏差，"近"在心理地图上不等于欧氏距离。** Mark et al. (1999) 综述了人如何用方位、
-   路径、地标和层次结构表征空间，这些心理表征带有系统性扭曲；NRC (2006) 把借助空间表征理解结构与关系的
-   能力称为空间思维（spatial thinking），并论证它可以教、可以学。含义：为公众或决策者做地图和时空分析时，
-   感知距离与实际网络距离的差别值得单独处理。边界：研究以小尺度和城市尺度为主，不能据此推出 GeoAI 应当
-   模仿人类认知。
+9. **Human spatial cognition has systematic biases: "near" on a mental map is not Euclidean distance.**
+   Mark et al. (1999) review how people represent space using cardinal directions, routes, landmarks, and
+   hierarchies, and these mental representations carry systematic distortions; NRC (2006) calls the ability
+   to understand structure and relations through spatial representations spatial thinking, and argues that
+   it can be taught and learned. Meaning: when making maps and spatiotemporal analyses for the public or
+   decision makers, the difference between perceived distance and actual network distance deserves
+   separate treatment. Boundary: the studies are mainly at small and urban scales and cannot support the
+   inference that GeoAI should imitate human cognition.
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**用户问"我的现象该用场还是对象、栅格还是矢量"**
-- 先问本体再问格式：现象是连续的还是有离散边界的？边界在现实中存在吗（海岸线存在，土壤类型的界线不存在）？
-  【经验】这条判断规则是我们的；原文只给出两类本体的区分 (Couclelis, 1992)。
-- 要做叠加、网络分析、邻接查询 → 对象；要做插值、梯度的连续建模 → 场。选错的代价是边界不确定性或大量冗余。
-  【经验】
-- 现象本身连续、但产品必须分类（土地覆盖图）→ 记住分类是离散化，每条图斑边界都带着不确定性，评估时要算进去。
-  【经验】
+**The user asks "should my phenomenon be a field or an object, raster or vector"**
+- Ask ontology before format: is the phenomenon continuous or does it have discrete boundaries? Do the
+  boundaries exist in reality (a coastline exists; the boundary between soil types does not)?
+  [Experience] This decision rule is ours; the original only distinguishes the two ontologies (Couclelis,
+  1992).
+- Overlay, network analysis, adjacency queries → objects; interpolation, continuous modeling of gradients
+  → fields. Choosing wrongly costs boundary uncertainty or a lot of redundancy. [Experience]
+- The phenomenon itself is continuous but the product must be classified (land-cover map) → remember that
+  classification is discretization, every patch boundary carries uncertainty, and assessment must count
+  it. [Experience]
 
-**用户问"什么叫空间显式 / 我的模型算不算 GeoAI"**
-- 三问 (Janowicz et al., 2020)：问题定义里有没有空间依赖？模型结构或特征里有没有处理空间异质性？尺度有没有
-  声明？三个都答"没有"而输入含坐标，那只是带坐标的普通机器学习。
-- 缓冲距离变量能让模型吸收空间邻近效应，但在训练区之外外推时会失效 (Hengl et al., 2018)；裸坐标同样只是
-  吸收趋势，外推时不可靠【经验】。要外推，优先用有物理含义的环境协变量；要位置表征，用多尺度位置编码
-  (Mai et al., 2020; Mai et al., 2022)。
-- 验证也要空间显式：随机交叉验证会被空间依赖推高 (Roberts et al., 2017)，做法见 `spatial-machine-learning.md`。
+**The user asks "what does spatially explicit mean / does my model count as GeoAI"**
+- Three questions (Janowicz et al., 2020): Does the problem definition mention spatial dependence? Does
+  the model structure or feature set handle spatial heterogeneity? Is the scale declared? If all three are
+  "no" and the input has coordinates, it is just ordinary machine learning with coordinates.
+- Buffer-distance variables let the model absorb spatial proximity effects, but fail when extrapolating
+  outside the training region (Hengl et al., 2018); raw coordinates likewise only absorb trend and are
+  unreliable for extrapolation [Experience]. For extrapolation, prefer environmental covariates with
+  physical meaning; for location representation, use multi-scale position encodings (Mai et al., 2020;
+  Mai et al., 2022).
+- Validation must also be spatially explicit: random cross-validation is inflated by spatial dependence
+  (Roberts et al., 2017); for practice see `spatial-machine-learning.md`.
 
-**用户问"Tobler 定律适不适用于我的数据"**
-- 先量再信：算全局 Moran's I 和变异函数，看相关范围与各向异性 (Moran, 1950)。相关范围很短或检验不显著，
-  距离加权的方法就没有依据。【经验】
-- 有远程连接的数据（航班、贸易、网络、迁移）考虑用连通性或流代替欧氏距离做权重——这是 Sui (2004) "小世界"
-  论点的操作化。【经验】
-- 相关范围决定后面的一切：空间分块的尺寸、GWR 的带宽、克里金的搜索邻域，见 `spatial-statistics-uncertainty.md`。
+**The user asks "does Tobler's law apply to my data"**
+- Measure before believing: compute global Moran's I and a variogram, and look at range and anisotropy
+  (Moran, 1950). If the correlation range is very short or the test is not significant, distance-weighted
+  methods have no basis. [Experience]
+- For data with long-distance connections (flights, trade, networks, migration), consider connectivity or
+  flows instead of Euclidean distance for weights—this operationalizes Sui (2004)'s "small world"
+  argument. [Experience]
+- The correlation range determines everything downstream: spatial block size, GWR bandwidth, kriging
+  search neighborhood; see `spatial-statistics-uncertainty.md`.
 
-**用户问空间关系、空间查询、定性推理**
-- 用现成的形式化系统（9 交集、RCC-8），不要用距离阈值临时凑 (Egenhofer & Franzosa, 1991; Randell et al., 1992)。
-- 先确认前提：区域是否边界良好、有没有洞、是不是模糊边界——超出前提就要扩展模型。【经验】
-- 要测大模型的空间推理，拓扑关系识别是合适的任务，但预期要低 (Ji et al., 2025)。
+**The user asks about spatial relations, spatial queries, qualitative reasoning**
+- Use existing formal systems (9-intersection, RCC-8); do not improvise with distance thresholds
+  (Egenhofer & Franzosa, 1991; Randell et al., 1992).
+- Check the premises first: are the regions well-behaved, do they have holes, are the boundaries
+  fuzzy—beyond the premises you need extended models. [Experience]
+- To test LLM spatial reasoning, topological relation recognition is a suitable task, but keep
+  expectations low (Ji et al., 2025).
 
-**跨学科合作、向非专业者解释**
-- 用核心概念对齐词汇：先说清位置、邻域、场/对象、粒度、尺度，再谈技术 (Kuhn, 2012)。
-- 结论里明确写出尺度和分区方案；只给一张图不给尺度，读者无法判断它能推广到哪一层 (Levin, 1992)。【经验】
+**Interdisciplinary collaboration, explaining to non-specialists**
+- Align vocabulary on core concepts: clarify location, neighborhood, field/object, granularity, and scale
+  before discussing techniques (Kuhn, 2012).
+- State the scale and zoning scheme explicitly in conclusions; a map without a scale leaves the reader
+  unable to judge to what level it generalizes (Levin, 1992). [Experience]
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the discipline sees it | Basis |
 |---|---|---|
-| 输入里有经纬度，就是空间分析 / GeoAI | 坐标只是两列数字；要看模型有没有处理依赖、异质性和尺度 | (Janowicz et al., 2020) |
-| Tobler 是定律，哪里都成立 | 它是经验通则；有远程连接的数据需要修正，先量自相关再用 | (Tobler, 1970; Sui, 2004; Miller, 2004) |
-| 栅格和矢量只是文件格式之争 | 背后是场与对象两种不能互相还原的本体 | (Couclelis, 1992) |
-| 尺度就是分辨率 | 尺度是观察者的选择；同一份数据换个分析粒度，结论就变 | (Levin, 1992; Openshaw, 1984) |
-| 拓扑关系就是算距离 | 拓扑有形式化的标准框架，且只对边界良好的简单区域完备 | (Egenhofer & Franzosa, 1991; Randell et al., 1992) |
-| 大模型记得很多地名，所以会空间推理 | 内部有空间表征不等于能可靠推理；拓扑关系识别准确率刚过 0.6 | (Gurnee & Tegmark, 2023; Ji et al., 2025) |
+| Having latitude and longitude in the input means spatial analysis / GeoAI | Coordinates are just two columns of numbers; check whether the model handles dependence, heterogeneity, and scale | (Janowicz et al., 2020) |
+| Tobler is a law that holds everywhere | It is an empirical generalization; data with long-distance connections need revisions, so measure autocorrelation before using it | (Tobler, 1970; Sui, 2004; Miller, 2004) |
+| Raster vs. vector is just a file-format debate | Behind it are two ontologies, field and object, that cannot be reduced to each other | (Couclelis, 1992) |
+| Scale is resolution | Scale is the observer's choice; the same data analyzed at a different granularity changes conclusions | (Levin, 1992; Openshaw, 1984) |
+| Topological relations are computing distances | Topology has formal standard frameworks, which are complete only for simple regions with well-behaved boundaries | (Egenhofer & Franzosa, 1991; Randell et al., 1992) |
+| LLMs remember many place names, so they can do spatial reasoning | Having internal spatial representations is not the same as reliable reasoning; topological relation recognition accuracy is just over 0.6 | (Gurnee & Tegmark, 2023; Ji et al., 2025) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **Tobler 定律的地位**——没有"它是否成立"的实证争议，有的是适用范围的分歧：Miller (2004) 把它当作空间分析的
-  共同基础，Sui (2004) 把它当作可修正的大理念。两边的共识是把它当可检验的工作假设，不是物理定律。
-- **形式还是过程**——Goodchild (2004) 批评 GIS 止于描述形式。"形式/过程"的二分是作者的概念框架，没有经过检验；
-  它对 GeoAI 的提醒是：一个预测再准的模型，如果只复现格局而不触及过程，解释力有限。
-- **大模型的空间推理**（前沿，证据初步）——乐观的一边：Llama-2 系列模型内部能线性解码出地点的经纬度
-  (Gurnee & Tegmark, 2023)；谨慎的一边：拓扑关系识别准确率刚过 0.6 (Ji et al., 2025)，综合地理知识需要的
-  不只是更大的模型 (Bhandari et al., 2023)。存在表征不等于能可靠推理，结论随模型版本变化。
+- **The standing of Tobler's law**—there is no empirical dispute over whether it holds, only disagreement
+  about its scope: Miller (2004) treats it as the shared foundation of spatial analysis, Sui (2004) as a
+  revisable big idea. The shared position is to treat it as a testable working hypothesis, not a physical
+  law.
+- **Form vs. process**—Goodchild (2004) criticizes GIS for stopping at describing form. The form/process
+  dichotomy is the author's conceptual framework, untested; its reminder for GeoAI: a model, however
+  accurate its predictions, has limited explanatory power if it only reproduces pattern without touching
+  process.
+- **Spatial reasoning of large models** (frontier, preliminary evidence)—the optimistic side: the internal
+  representations of Llama-2 models allow linear decoding of a place's latitude and longitude (Gurnee &
+  Tegmark, 2023); the cautious side: topological relation recognition accuracy is just over 0.6 (Ji et
+  al., 2025), and integrated geographic knowledge requires more than a bigger model (Bhandari et al.,
+  2023). Having a representation is not the same as reliable reasoning, and conclusions vary with model
+  version.
 
-## 引用边界
+## Citation boundaries
 
-- Goodchild (1992, 2004)、Janowicz et al. (2020)、Li (2020)：纲领性 / 评论性文章，只能引来说明"议程是什么"，
-  不能引来说明某种方法更好。
-- Tobler (1970)：第一定律是经验通则；同一篇里的城市增长模拟是概念性的，不构成因果证据。
-- Sui (2004)、Randell et al. (1992)：要点据摘要与通识，未核全文；引用时不要替它们说更多。
-- Couclelis (1992)：文献表注册的是 Springer LNCS 会议版；更常被引用的 IJGIS 6(2) 版不在表里，核对版本再引。
-- Egenhofer & Franzosa (1991)：只针对边界良好的简单区域，带洞多边形、线/点混合、模糊边界需要扩展模型。
-  Randell et al. (1992)：只处理拓扑，不涉及方向、距离、大小与不确定边界。
-- Mark et al. (1999)、NRC (2006)：前者以小尺度与城市尺度的认知为主，后者面向 K-12 教育；都不能推出 GeoAI
-  应当模仿人类认知。
-- Kuhn (2012)：概念清单仍在演进。Mai et al. (2020) 的多尺度优势只在两项下游任务上验证过；Mai et al. (2022)
-  的综述止于 2021 年前后。
-- Ji et al. (2025)：限于拓扑关系识别任务和特定模型版本；Gurnee & Tegmark (2023) 限于 Llama-2 系列和线性探针。
+- Goodchild (1992, 2004), Janowicz et al. (2020), Li (2020): programmatic / commentary articles; can only
+  be cited for "what the agenda is", not for one method being better.
+- Tobler (1970): the first law is an empirical generalization; the urban growth simulation in the same
+  paper is conceptual and does not constitute causal evidence.
+- Sui (2004), Randell et al. (1992): key points are from the abstract and general knowledge, full text not
+  checked; do not make them say more than that when citing.
+- Couclelis (1992): the reference list registers the Springer LNCS conference version; the more frequently
+  cited IJGIS 6(2) version is not in the list—check the version before citing.
+- Egenhofer & Franzosa (1991): only for simple regions with well-behaved boundaries; polygons with holes,
+  line/point mixes, and fuzzy boundaries need extended models. Randell et al. (1992): handles topology
+  only, not direction, distance, size, or uncertain boundaries.
+- Mark et al. (1999), NRC (2006): the former focuses on small-scale and urban-scale cognition, the latter
+  addresses K-12 education; neither supports the inference that GeoAI should imitate human cognition.
+- Kuhn (2012): the concept list is still evolving. Mai et al. (2020)'s multi-scale advantage was validated
+  on only two downstream tasks; Mai et al. (2022)'s review ends around 2021.
+- Ji et al. (2025): limited to the topological relation recognition task and specific model versions;
+  Gurnee & Tegmark (2023): limited to the Llama-2 series and linear probes.

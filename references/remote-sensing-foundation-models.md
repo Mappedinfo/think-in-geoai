@@ -1,143 +1,199 @@
-# 遥感与基础模型：遥感影像深度学习怎么做、基础模型值不值得用
+# Remote sensing and foundation models: How to do deep learning on remote sensing imagery, and whether foundation models are worth using
 
-回答"遥感影像分类 / 分割用什么架构、标注少怎么办、要不要上遥感基础模型、怎么比较和验证"的问题。用户做土地覆盖、
-语义分割、变化检测、作物 / 洪涝制图，或纠结 ImageNet 预训练与遥感预训练时读。精度评估的抽样与误差矩阵见
-`spatial-statistics-uncertainty.md`；空间交叉验证的通用规则见 `spatial-machine-learning.md`；大模型读遥感影像见
-`geo-llm-reasoning.md`。
+Answers the question "what architectures to use for remote sensing image classification / segmentation, what
+to do when labels are scarce, whether to adopt remote sensing foundation models, and how to compare and
+validate them." Read this when the user is doing land cover, semantic segmentation, change detection, or crop
+/ flood mapping, or is weighing ImageNet pretraining against remote sensing pretraining. Sampling and error
+matrices for accuracy assessment are in `spatial-statistics-uncertainty.md`; general rules for spatial
+cross-validation are in `spatial-machine-learning.md`; LLMs reading remote sensing imagery are in
+`geo-llm-reasoning.md`.
 
-## 核心观点
+## Core views
 
-1. **卫星数据是机器学习里一种独立的模态，不是"多几个通道的自然图像"。** Rolf et al. (2024) 的立场是：卫星数据
-   多光谱、多时相、多传感器，标注昂贵且分布有偏，决策场景（农业、灾害、气候）风险高，照搬为自然图像设计的
-   模型、基准和评估方法会出问题。Zhu et al. (2017) 的综述给出另一半判断：有足够标注数据时深度学习优势明显，
-   但标注不足、多传感器多尺度、类内差异大等遥感特有问题仍未解决。ImageNet 是遥感预训练与对照的常用来源，
-   但它是日常照片数据库，类别分布与地理偏差不适用于遥感 (Deng et al., 2009)。证据强度：立场论文加综述，
-   不是实证比较。
+1. **Satellite data are a separate modality in machine learning, not "a natural image with a few more
+   channels".** Rolf et al. (2024)'s position is that satellite data are multispectral, multi-temporal, and
+   multi-sensor, labels are expensive and biased in distribution, decision settings (agriculture, disasters,
+   climate) carry high risk, and copying models, benchmarks, and evaluation methods designed for natural
+   images will fail. Zhu et al. (2017)'s review gives the other half of the judgment: with sufficient labeled
+   data, deep learning has clear advantages, but remote sensing-specific problems—insufficient labels,
+   multiple sensors and scales, large intra-class variation—remain unresolved. ImageNet is a common source
+   for remote sensing pretraining and comparison, but it is a database of everyday photos whose class
+   distribution and geographic bias do not fit remote sensing (Deng et al., 2009). Strength of evidence: a
+   position paper plus a review, not an empirical comparison.
 
-2. **像素级分类 / 语义分割的可靠起点是编码—解码的 U-Net 类网络。** Ronneberger et al. (2015) 的 U-Net 由
-   收缩路径与对称的扩张路径组成，通过跳跃连接把低层定位特征与上采样得到的高层语义特征拼接，在极少标注
-   图像上也能端到端训练，是遥感语义分割最常借用的基础架构。边界：原始工作是二维生物医学图像分割，直接
-   用于遥感要处理多波段、多尺度与大尺寸影像，且不建模多时相信息。Zhu et al. (2017) 按任务整理了场景分类、
-   目标检测、像素级分类与变化检测等方向的数据集、网络与方法。实践含义：先按任务和标注量选架构——标注少
-   先微调预训练模型，标注足够再从头训练大模型【经验】。
+2. **The reliable starting point for pixel-level classification / semantic segmentation is an encoder–decoder
+   U-Net-style network.** Ronneberger et al. (2015)'s U-Net consists of a contracting path and a symmetric
+   expansive path, concatenating low-level localization features with upsampled high-level semantic features
+   through skip connections; it can be trained end-to-end on very few labeled images and is the most commonly
+   borrowed base architecture for remote sensing semantic segmentation. Boundary: the original work is 2D
+   biomedical image segmentation; applying it directly to remote sensing requires handling multiple bands,
+   multiple scales, and large images, and it does not model multi-temporal information. Zhu et al. (2017)
+   organize datasets, networks, and methods by task, including scene classification, object detection,
+   pixel-level classification, and change detection. Practical implication: choose the architecture by task
+   and label size first—with few labels, fine-tune a pretrained model; with enough labels, train a large
+   model from scratch [Experience].
 
-3. **标签稀缺是遥感的第一约束，自监督预训练因此成了主线；但优势大小随任务和标注量变化。** 遥感标注昂贵、
-   分布有偏 (Rolf et al., 2024; Zhu et al., 2017)，掩码自编码器一类方法能利用无标注影像。SatMAE 把
-   掩码自编码器扩展到多光谱、多时相：对不同光谱组和时间戳分别嵌入、用更大的 patch，并在预训练中加入
-   时间顺序预测，微调后在 fMoW 等基准上优于 ImageNet 预训练和此前的遥感自监督方法 (Cong et al., 2022)。
-   SpectralGPT 用 3D 生成式 Transformer，以 3D 分词耦合空间与光谱、多目标重建捕捉光谱序列模式，在约
-   一百万幅光谱影像上渐进式训练，微调后显著优于从头训练和非光谱预训练模型 (Hong et al., 2024)。Prithvi
-   在超过 1TB 的 HLS 多光谱影像上预训练，微调后用于多时相云缺口填补、洪水制图、火烧迹地分割和作物分割，
-   相比随机初始化加快收敛，并与当时最优方法相当 (Jakubik et al., 2023)。DOFA 用波长条件化的动态超网络
-   让同一模型处理五种不同传感器，并能泛化到训练中未见过的模态 (Xiong et al., 2024)。证据强度：前沿，
-   初步证据——以上是作者选定任务上的结果，优势不是必然的。
+3. **Label scarcity is the first constraint in remote sensing, so self-supervised pretraining has become the
+   main line; but the size of the advantage varies with task and label size.** Remote sensing labels are
+   expensive and biased in distribution (Rolf et al., 2024; Zhu et al., 2017), and masked-autoencoder-style
+   methods can exploit unlabeled imagery. SatMAE extends masked autoencoders to multispectral and
+   multi-temporal data: it embeds different spectral groups and timestamps separately, uses larger patches,
+   and adds temporal order prediction to pretraining; after fine-tuning it outperforms ImageNet pretraining
+   and earlier remote sensing self-supervised methods on benchmarks such as fMoW (Cong et al., 2022).
+   SpectralGPT uses a 3D generative Transformer, coupling spatial and spectral information with 3D tokenization
+   and capturing spectral sequence patterns through multi-target reconstruction; it is trained progressively
+   on about one million spectral images and, after fine-tuning, significantly outperforms training from
+   scratch and non-spectral pretrained models (Hong et al., 2024). Prithvi is pretrained on more than 1 TB of
+   HLS multispectral imagery and, after fine-tuning, is used for multi-temporal cloud gap filling, flood
+   mapping, burned-area segmentation, and crop segmentation; compared with random initialization it converges
+   faster and is comparable to then state-of-the-art methods (Jakubik et al., 2023). DOFA uses a
+   wavelength-conditioned dynamic hypernetwork so that one model handles five different sensors and
+   generalizes to modalities unseen in training (Xiong et al., 2024). Strength of evidence: frontier,
+   preliminary evidence—the above are results on tasks chosen by the authors, and the advantage is not
+   guaranteed.
 
-4. **跨区域、跨传感器的域偏移是遥感模型的主要失效模式，验证方案必须模拟它。** 多传感器、多尺度、类内
-   差异大是遥感的老问题 (Zhu et al., 2017)，而现有基础模型的预训练数据往往只覆盖特定的传感器、分辨率
-   和地区：SatMAE 以 fMoW 的中分辨率多光谱影像为主 (Cong et al., 2022)，SpectralGPT 以光学光谱数据
-   为主且下游评估限于作者选定的任务 (Hong et al., 2024)，Prithvi 是 30 米级 HLS 影像、下游任务有限
-   (Jakubik et al., 2023)，DOFA 的跨传感器实际泛化仍需更多验证 (Xiong et al., 2024)。【经验】做法：
-   至少按"留地区 / 留传感器 / 时间前推"做一组验证，把同域随机划分的分数当作上限而不是承诺；影像像元
-   高度自相关，按像元随机划分会让相邻像元分到训练与测试两侧，系统性高估 (Roberts et al., 2017;
-   Ploton et al., 2020)。
+4. **Cross-region, cross-sensor domain shift is the main failure mode of remote sensing models, and
+   validation schemes must simulate it.** Multiple sensors, multiple scales, and large intra-class variation
+   are old problems in remote sensing (Zhu et al., 2017), and existing foundation models' pretraining data
+   often cover only specific sensors, resolutions, and regions: SatMAE is mainly fMoW medium-resolution
+   multispectral imagery (Cong et al., 2022); SpectralGPT is mainly optical spectral data with downstream
+   evaluation limited to author-selected tasks (Hong et al., 2024); Prithvi is 30 m-level HLS imagery with
+   limited downstream tasks (Jakubik et al., 2023); DOFA's actual cross-sensor generalization still needs more
+   validation (Xiong et al., 2024). [Experience] Practice: run at least one set of "leave region out / leave
+   sensor out / temporal forward prediction" validation, and treat in-domain random-split scores as an upper
+   bound rather than a promise; image pixels are highly autocorrelated, and random splitting by pixel puts
+   adjacent pixels on both the training and test sides, systematically overestimating (Roberts et al., 2017;
+   Ploton et al., 2020).
 
-5. **比较基础模型靠统一基准，但基准排名不等于本地可用。** GEO-Bench 从众多公开数据集中精选并统一为六个
-   分类任务和六个分割任务，配严谨的评测方法与汇总报告，并给出 20 个基线模型的结果，使不同遥感基础模型
-   可以被可靠、可复现地比较 (Lacoste et al., 2023)。边界：只覆盖分类与分割；基准排名不等于在特定地区、
-   特定产品上的实际可用性。【经验】选型：用 GEO-Bench 筛出两三个候选，再在自己的数据上按上一条的划分
-   做少样本微调对照。
+5. **Comparing foundation models relies on unified benchmarks, but benchmark ranking does not imply local
+   usability.** GEO-Bench selects and unifies many public datasets into six classification tasks and six
+   segmentation tasks, with rigorous evaluation methods and summary reporting, and gives results for 20
+   baseline models, so that different remote sensing foundation models can be compared reliably and
+   reproducibly (Lacoste et al., 2023). Boundaries: only classification and segmentation; benchmark ranking
+   does not imply practical usability in a specific region or for a specific product. [Experience] Selection:
+   use GEO-Bench to shortlist two or three candidates, then run few-shot fine-tuning comparisons on your own
+   data with the splits from the previous point.
 
-6. **位置需要专门的编码，不能当两列普通数字喂给模型。** Mai et al. (2022) 把位置编码（location encoding）
-   综述为把点位置映射为模型可用向量的过程，按是否参数化、多尺度、保距、感知方向四个维度比较，并把现有
-   编码器统一在一个形式化框架下。Space2Vec 受网格细胞启发，用多尺度周期位置表征同时编码绝对位置与空间
-   上下文，在 POI 类型预测和借助地理位置的图像分类上优于单尺度网格编码与简单坐标特征 (Mai et al., 2020)。
-   含义：影像块的位置、时间戳也应有专门嵌入，而不是和波段拼在一起当普通特征【经验】——SatMAE 对不同
-   时间戳分别嵌入就是一个例子 (Cong et al., 2022)。边界：该综述止于 2021 年前后，未覆盖之后基于卫星影像
-   学习位置嵌入的方法 (Mai et al., 2022)。
+6. **Location needs a dedicated encoding; it cannot be fed to the model as two ordinary numeric columns.** Mai
+   et al. (2022) review location encoding as the process of mapping point locations to model-usable vectors,
+   compare existing encoders on four dimensions—whether parameterized, multi-scale, distance-preserving, and
+   direction-aware—and unify existing encoders under one formal framework. Space2Vec, inspired by grid cells,
+   uses multi-scale periodic positional representations to encode both absolute location and spatial context,
+   outperforming single-scale grid encoding and simple coordinate features on POI type prediction and on
+   image classification assisted by geographic location (Mai et al., 2020). Implication: image patch
+   locations and timestamps should also have dedicated embeddings rather than being concatenated with bands
+   as ordinary features [Experience]—SatMAE's separate embeddings for different timestamps are one example
+   (Cong et al., 2022). Boundary: the review stops around 2021 and does not cover later methods that learn
+   location embeddings from satellite imagery (Mai et al., 2022).
 
-7. **模型分数不是地图精度：遥感产品的可信度最终要靠概率抽样评估与不确定性来下结论。** 遥感分类精度评估的
-   经典做法是用概率抽样的参考数据构建误差矩阵，报告总体精度、生产者精度与用户精度 (Congalton, 1991)；
-   后来的良好实践进一步要求按各层地图面积加权、给出无偏的面积估计与置信区间，并把抽样设计、响应设计与
-   分析分开审视 (Olofsson et al., 2014; Stehman & Foody, 2019)。【经验】深度学习报告的 IoU、准确率只是
-   模型指标，不等于一张土地覆盖图的面积精度；空间交叉验证的分数用于模型比较，也不能当地图精度
-   (Wadoux et al., 2021)。
+7. **Model scores are not map accuracy: the credibility of remote sensing products ultimately depends on
+   probability-sampling assessment and uncertainty.** The classic approach to remote sensing classification
+   accuracy assessment is to build an error matrix from probability-sampled reference data and report overall
+   accuracy, producer's accuracy, and user's accuracy (Congalton, 1991); later good practice further
+   requires weighting by each stratum's mapped area, giving unbiased area estimates and confidence intervals,
+   and reviewing sampling design, response design, and analysis separately (Olofsson et al., 2014; Stehman &
+   Foody, 2019). [Experience] The IoU and accuracy reported in deep learning are only model metrics and are
+   not equal to the area accuracy of a land cover map; spatial cross-validation scores are for model
+   comparison and cannot serve as map accuracy either (Wadoux et al., 2021).
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**选架构、定训练路线**
-- 像素级分类 / 语义分割：U-Net 类编码—解码结构是可靠起点 (Ronneberger et al., 2015)。
-- 标注少：优先用遥感预训练基础模型微调——SatMAE (Cong et al., 2022)、SpectralGPT (Hong et al., 2024)、
-  Prithvi (Jakubik et al., 2023)，跨传感器可看 DOFA (Xiong et al., 2024)；ImageNet 预训练只作对照基线
-  (Deng et al., 2009)。
-- 标注充足：从头训练任务专用模型仍可能更划算；基础模型的优势随任务与标注量变化，要用自己的数据验证
-  (Cong et al., 2022; Jakubik et al., 2023)。
-- 卫星数据是独立模态：别把自然图像的模型、基准和评估直接搬来 (Rolf et al., 2024; Zhu et al., 2017)。
-- 多光谱 / 多时相输入按光谱组和时间戳分别嵌入，别当 RGB 三通道硬塞 (Cong et al., 2022; Hong et al., 2024)。
+**Choosing an architecture and a training route**
+- Pixel-level classification / semantic segmentation: U-Net-style encoder–decoder structures are a reliable
+  starting point (Ronneberger et al., 2015).
+- Few labels: prefer fine-tuning a remote sensing pretrained foundation model—SatMAE (Cong et al., 2022),
+  SpectralGPT (Hong et al., 2024), Prithvi (Jakubik et al., 2023); for cross-sensor use consider DOFA (Xiong
+  et al., 2024); ImageNet pretraining is only a comparison baseline (Deng et al., 2009).
+- Enough labels: training a task-specific model from scratch can still be more cost-effective; foundation
+  model advantages vary with task and label size, so validate on your own data (Cong et al., 2022; Jakubik et
+  al., 2023).
+- Satellite data are an independent modality: do not directly transplant natural-image models, benchmarks,
+  and evaluation (Rolf et al., 2024; Zhu et al., 2017).
+- Multispectral / multi-temporal inputs: embed spectral groups and timestamps separately; do not force them
+  into three RGB channels (Cong et al., 2022; Hong et al., 2024).
 
-**验证与验收**
-- 先写用途句：同传感器插值、跨地区外推，还是跨传感器迁移——决定划分方式 (Roberts et al., 2017)。
-- 报告同域随机划分与至少一组结构化划分（留地区 / 留传感器 / 时间前推）的分数 (Roberts et al., 2017;
-  Ploton et al., 2020)。
-- 先划分、后预处理与调参，避免泄漏 (Kapoor & Narayanan, 2023)。
-- 最终地图的精度另做概率抽样评估：按面积加权的混淆矩阵、用户 / 生产者精度、置信区间 (Olofsson et al.,
-  2014; Stehman & Foody, 2019)；误差矩阵的经典综述是起点 (Congalton, 1991)。
-- 空间 CV 用于模型比较，不是地图精度 (Wadoux et al., 2021)。
+**Validation and acceptance**
+- Write the use sentence first: interpolation within the same sensor, extrapolation across regions, or
+  cross-sensor transfer—it determines the splitting scheme (Roberts et al., 2017).
+- Report both the in-domain random split and at least one structured split (leave region out / leave sensor
+  out / temporal forward prediction) (Roberts et al., 2017; Ploton et al., 2020).
+- Split first, then preprocess and tune, to avoid leakage (Kapoor & Narayanan, 2023).
+- Assess the final map's accuracy separately with probability sampling: area-weighted confusion matrix,
+  user's / producer's accuracy, confidence intervals (Olofsson et al., 2014; Stehman & Foody, 2019); the
+  classic review of error matrices is the starting point (Congalton, 1991).
+- Spatial CV is for model comparison, not map accuracy (Wadoux et al., 2021).
 
-**位置编码**
-- 坐标、影像块位置用多尺度位置编码，别用裸坐标 (Mai et al., 2020; Mai et al., 2022)。
-- 融合影像与点 / 面数据时，位置编码是基础步骤 (Mai et al., 2022)。
+**Location encoding**
+- Use multi-scale location encoding for coordinates and image patch locations, not raw coordinates (Mai et
+  al., 2020; Mai et al., 2022).
+- When fusing imagery with point / polygon data, location encoding is a basic step (Mai et al., 2022).
 
-**审论文 / 选基础模型**
-- 看预训练数据：什么传感器、什么分辨率、哪个地区 (Cong et al., 2022; Hong et al., 2024; Jakubik et al., 2023)。
-- 看评测任务是否与你的任务同类、标注量是否相当 (Lacoste et al., 2023)。
-- 看有没有跨区域、跨传感器的单独验证 (Zhu et al., 2017; Rolf et al., 2024)。
-- 看下游评估是否只报告作者选定的任务 (Hong et al., 2024; Xiong et al., 2024)。
+**Reviewing papers / choosing foundation models**
+- Look at the pretraining data: what sensor, what resolution, which region (Cong et al., 2022; Hong et al.,
+  2024; Jakubik et al., 2023).
+- Check whether the evaluation tasks are of the same kind as yours and whether the label size is comparable
+  (Lacoste et al., 2023).
+- Check whether there is separate validation across regions and sensors (Zhu et al., 2017; Rolf et al., 2024).
+- Check whether downstream evaluation reports only author-selected tasks (Hong et al., 2024; Xiong et al.,
+  2024).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | How the field sees it | Basis |
 |---|---|---|
-| 卫星影像就是多几个通道的自然图像 | 卫星数据是多光谱、多时相、多传感器、标注贵、决策风险高的独立模态 | (Rolf et al., 2024; Zhu et al., 2017) |
-| ImageNet 预训练总是更好 | 遥感自监督预训练在 fMoW 等基准上优于 ImageNet 预训练；优势随任务与标注量变化 | (Cong et al., 2022) |
-| 基础模型下载下来直接用就行 | 预训练数据只覆盖特定传感器与分辨率，跨区域、跨传感器要验证 | (Hong et al., 2024; Jakubik et al., 2023) |
-| 测试集 IoU 高，产品就能交付 | 模型指标不是地图精度；要另做概率抽样、按面积加权与置信区间 | (Olofsson et al., 2014; Stehman & Foody, 2019) |
-| 按像元随机划分训练 / 测试集就行 | 像元高度自相关，随机划分高估预测能力 | (Roberts et al., 2017; Ploton et al., 2020) |
-| GEO-Bench 排名第一就是最好 | 基准只覆盖分类与分割，排名不等于本地可用 | (Lacoste et al., 2023) |
-| 把经纬度当两列数字喂给模型 | 位置需要专门的多尺度编码 | (Mai et al., 2020; Mai et al., 2022) |
-| 总体精度够高就行 | 类别不平衡时看用户 / 生产者精度，按面积加权给置信区间 | (Olofsson et al., 2014; Stehman & Foody, 2019) |
-| U-Net 是遥感专用架构 | 原始是二维生物医学分割；用于遥感要处理多波段、多尺度、大影像，且不建模多时相 | (Ronneberger et al., 2015) |
-| 多光谱就是把几个波段叠成 RGB | 应对光谱组、时间戳分别嵌入 | (Cong et al., 2022; Hong et al., 2024) |
+| Satellite imagery is just a natural image with a few more channels | Satellite data are a separate modality: multispectral, multi-temporal, multi-sensor, expensive to label, high decision risk | (Rolf et al., 2024; Zhu et al., 2017) |
+| ImageNet pretraining is always better | Remote sensing self-supervised pretraining outperforms ImageNet pretraining on benchmarks such as fMoW; advantages vary with task and label size | (Cong et al., 2022) |
+| A foundation model can be downloaded and used directly | Pretraining data cover only specific sensors and resolutions; cross-region and cross-sensor use needs validation | (Hong et al., 2024; Jakubik et al., 2023) |
+| High test-set IoU means the product can be delivered | Model metrics are not map accuracy; do separate probability sampling, area weighting, and confidence intervals | (Olofsson et al., 2014; Stehman & Foody, 2019) |
+| Randomly splitting training / test sets by pixel is fine | Pixels are highly autocorrelated, and random splitting overestimates predictive power | (Roberts et al., 2017; Ploton et al., 2020) |
+| Ranking first on GEO-Bench means it is the best | The benchmark covers only classification and segmentation; ranking does not imply local usability | (Lacoste et al., 2023) |
+| Feeding latitude and longitude to the model as two numeric columns | Location needs dedicated multi-scale encoding | (Mai et al., 2020; Mai et al., 2022) |
+| High overall accuracy is enough | Under class imbalance look at user's / producer's accuracy and give area-weighted confidence intervals | (Olofsson et al., 2014; Stehman & Foody, 2019) |
+| U-Net is a remote sensing-specific architecture | The original is 2D biomedical segmentation; using it for remote sensing requires handling multiple bands, multiple scales, and large images, and it does not model multi-temporal data | (Ronneberger et al., 2015) |
+| Multispectral means stacking several bands into RGB | Spectral groups and timestamps should be embedded separately | (Cong et al., 2022; Hong et al., 2024) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **基础模型是否普遍优于任务专用模型 / ImageNet 预训练**（前沿，初步证据）：SatMAE、SpectralGPT、Prithvi
-  在各自任务上报告了提升 (Cong et al., 2022; Hong et al., 2024; Jakubik et al., 2023)，但优势随下游任务
-  与标注量变化，Prithvi 在小样本任务上的优势并不总是成立 (Jakubik et al., 2023)。
-- **跨传感器统一模型**（前沿，初步）：DOFA 用波长条件化超网络处理五种传感器并泛化到未见模态，但仍是
-  arXiv 预印本，实验规模与任务由作者选定 (Xiong et al., 2024)。
-- **统一基准**：GEO-Bench 只覆盖分类与分割，特定地区、特定产品上的可用性仍要本地验证 (Lacoste et al.,
-  2023)；Rolf et al. (2024) 主张围绕卫星数据的特性建立专门的基准与评估方法。
-- **位置编码的后续进展**：位置编码综述止于 2021 年前后，之后基于卫星影像学习位置嵌入的方法不在本表覆盖
-  范围内 (Mai et al., 2022)。
-- **遥感视觉—语言模型**：通用 VLM 在遥感影像上会给出不准确或编造的回答，需要领域指令微调
-  (Kuckreja et al., 2024)；详见 `geo-llm-reasoning.md`。
+- **Are foundation models generally better than task-specific models / ImageNet pretraining** (frontier,
+  preliminary evidence): SatMAE, SpectralGPT, and Prithvi report improvements on their respective tasks (Cong
+  et al., 2022; Hong et al., 2024; Jakubik et al., 2023), but advantages vary with downstream task and label
+  size, and Prithvi's advantage on small-sample tasks does not always hold (Jakubik et al., 2023).
+- **Cross-sensor unified models** (frontier, preliminary): DOFA uses a wavelength-conditioned hypernetwork to
+  handle five sensors and generalize to unseen modalities, but it is still an arXiv preprint, and the
+  experimental scale and tasks are author-selected (Xiong et al., 2024).
+- **Unified benchmarks**: GEO-Bench covers only classification and segmentation; usability in specific
+  regions and for specific products still needs local validation (Lacoste et al., 2023); Rolf et al. (2024)
+  argue for building dedicated benchmarks and evaluation methods around the characteristics of satellite data.
+- **Later progress in location encoding**: the location encoding review stops around 2021; later methods that
+  learn location embeddings from satellite imagery are outside this table's coverage (Mai et al., 2022).
+- **Remote sensing vision–language models**: general VLMs give inaccurate or fabricated answers on remote
+  sensing imagery and need domain instruction tuning (Kuckreja et al., 2024); see `geo-llm-reasoning.md`.
 
-## 引用边界
+## Citation boundaries
 
-- Rolf et al. (2024)：立场论文，提出研究议程而非实证结论；论断限于卫星 / 地球观测数据，不适用于街景影像。
-- Zhu et al. (2017)：综述止于 2017 年，不包含 Transformer 与基础模型；各方法的数据集与评价口径不同，
-  不能据此比较具体方法的优劣。
-- Deng et al. (2009)：数据库论文而非方法论文；内容是日常照片而非遥感影像，类别分布与地理偏差不适用于遥感。
-- Ronneberger et al. (2015)：原始工作针对二维生物医学图像，直接用于遥感需处理多波段、多尺度与大影像，
-  不建模多时相。
-- Cong et al. (2022)：预训练以 fMoW 的中分辨率多光谱影像为主；优势大小随下游任务和标注量变化；要点据
-  摘要与通识，未核全文。
-- Hong et al. (2024)：以光学光谱数据为主；下游评估限于作者选定的任务，不等于在任意地区和传感器上可用。
-- Jakubik et al. (2023)：预印本；30 米级 HLS 中分辨率影像；下游任务有限，基础模型在小样本任务上的优势
-  并不总是成立。
-- Xiong et al. (2024)：按 arXiv 预印本注册；实验规模与任务由作者选定，跨传感器的实际泛化仍需更多验证。
-- Lacoste et al. (2023)：只覆盖分类与分割；在基准上的排名不等于在特定地区、特定产品上的实际可用性。
-- Mai et al. (2020)：多尺度优势只在两项下游任务上验证过；Mai et al. (2022)：综述止于 2021 年前后，不涉及
-  位置编码的地理可解释性。
-- Roberts et al. (2017)、Ploton et al. (2020)、Wadoux et al. (2021)、Olofsson et al. (2014)：
-  机制与边界见 `spatial-machine-learning.md` 与 `spatial-statistics-uncertainty.md`。
+- Rolf et al. (2024): a position paper proposing a research agenda rather than empirical conclusions; claims
+  are limited to satellite / Earth observation data and do not apply to street view imagery.
+- Zhu et al. (2017): the review stops at 2017 and does not include Transformers and foundation models;
+  datasets and evaluation protocols differ across methods, so it cannot be used to compare the merits of
+  specific methods.
+- Deng et al. (2009): a database paper, not a method paper; its content is everyday photos rather than remote
+  sensing imagery, and its class distribution and geographic bias do not apply to remote sensing.
+- Ronneberger et al. (2015): the original work targets 2D biomedical images; direct use for remote sensing
+  requires handling multiple bands, multiple scales, and large images, and it does not model multi-temporal
+  data.
+- Cong et al. (2022): pretraining is mainly fMoW medium-resolution multispectral imagery; the size of the
+  advantage varies with downstream task and label size; key points from the abstract and general knowledge,
+  full text not checked.
+- Hong et al. (2024): mainly optical spectral data; downstream evaluation is limited to author-selected tasks
+  and does not imply usability in arbitrary regions and sensors.
+- Jakubik et al. (2023): preprint; 30 m-level HLS medium-resolution imagery; limited downstream tasks, and the
+  foundation model's advantage on small-sample tasks does not always hold.
+- Xiong et al. (2024): registered as an arXiv preprint; experimental scale and tasks are author-selected, and
+  actual cross-sensor generalization still needs more validation.
+- Lacoste et al. (2023): covers only classification and segmentation; ranking on the benchmark does not imply
+  practical usability in a specific region or for a specific product.
+- Mai et al. (2020): the multi-scale advantage has been verified only on two downstream tasks; Mai et al.
+  (2022): the review stops around 2021 and does not address the geographic interpretability of location
+  encoding.
+- Roberts et al. (2017), Ploton et al. (2020), Wadoux et al. (2021), Olofsson et al. (2014): mechanisms and
+  boundaries are in `spatial-machine-learning.md` and `spatial-statistics-uncertainty.md`.

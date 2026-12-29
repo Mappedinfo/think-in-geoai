@@ -1,140 +1,203 @@
-# 空间机器学习：空间预测怎么做才可信
+# Spatial machine learning: How to make spatial prediction trustworthy
 
-回答"用机器学习做空间预测，分数怎么才算数"的问题。用户在做插值、制图、物种分布或环境变量预测，纠结交叉验证
-怎么划分、随机森林要不要加坐标、GNN 什么时候值得用时读。空间统计的机制与精度评估的抽样细节在
-`spatial-statistics-uncertainty.md`；遥感影像的深度学习在 `remote-sensing-foundation-models.md`。
+Answers the question "when you use machine learning for spatial prediction, when do the scores count?" Read
+this when the user is doing interpolation, mapping, species distribution, or environmental variable
+prediction, and is unsure how to split data for cross-validation, whether to add coordinates to a random
+forest, or when GNNs are worth using. The mechanisms of spatial statistics and the sampling details of
+accuracy assessment are in `spatial-statistics-uncertainty.md`; deep learning on remote sensing imagery is
+in `remote-sensing-foundation-models.md`.
 
-## 核心观点
+## Core views
 
-1. **随机交叉验证在空间数据上系统性高估预测能力，因为测试点离训练点太近。** 数据有空间、时间或层级结构时，
-   随机划分会让训练点和测试点过于相似 (Roberts et al., 2017)。最刺眼的例子：用中非森林清查数据训练随机森林
-   预测地上生物量，随机验证显示模型能解释一半以上的变异，在新位置上验证时预测能力几乎为零
-   (Ploton et al., 2020)。机制：随机 CV 回答的是"在采样点旁边插值"，制图要回答的却是"在没有样本的地方
-   外推"。证据强度：方法论共识；分数下降的幅度因数据而异，上面那个案例的幅度不能外推到别的变量和区域。
+1. **Random cross-validation systematically overestimates predictive skill on spatial data, because test
+   points are too close to training points.** When data have spatial, temporal, or hierarchical structure,
+   random splits make training and test points too similar (Roberts et al., 2017). The starkest example: a
+   random forest trained on Central African forest inventory data to predict aboveground biomass, with
+   random validation showing the model explains more than half the variance, has almost zero predictive
+   skill when validated at new locations (Ploton et al., 2020). Mechanism: random CV answers "interpolate
+   next to a sampled point", whereas mapping needs to answer "extrapolate where there are no samples".
+   Strength of evidence: methodological consensus; the size of the score drop varies by data, and the
+   magnitude in that case cannot be extrapolated to other variables and regions.
 
-2. **验证方案要对应模型的用途：插值、外推到新区域、预测未来是三个不同问题，分数不能互换。** Roberts et al.
-   (2017) 主张让验证模拟实际用途——空间分块、按环境距离分块、留一站点、时间前推，各有各的答案。所以项目的
-   第一步不是选模型，而是写一句话："这个模型要预测的是什么位置、什么时间的值。"结构化 CV 与随机 CV 回答
-   的是不同问题，两者的分数不能直接比较。
+2. **The validation scheme must match the model's use: interpolation, extrapolation to new regions, and
+   forecasting the future are three different questions, and scores are not interchangeable.** Roberts et al.
+   (2017) argue that validation should mimic actual use—spatial blocking, environmental-distance blocking,
+   leave-one-site-out, temporal forward-chaining, each with its own answer. So the first step of a project is
+   not choosing a model but writing one sentence: "What locations and what times is this model predicting?"
+   Structured CV and random CV answer different questions, and their scores cannot be compared directly.
 
-3. **分块多大没有唯一标准，依据是空间相关范围和预测目标。** Roberts et al. (2017) 明确说分块大小要依据自
-   相关范围和预测目标确定。【经验】常见做法：先算变异函数或 Moran's I 得到相关范围 (Moran, 1950)，块的边长
-   不小于它；同时报告随机 CV 和空间 CV 两个分数，两者的差距本身就是"空间依赖贡献了多少分"的诊断。
+3. **There is no single standard for block size; it follows from the range of spatial correlation and the
+   prediction target.** Roberts et al. (2017) explicitly say block size should be determined by the
+   autocorrelation range and the prediction target. [Experience] Common practice: first compute a variogram
+   or Moran's I to get the correlation range (Moran, 1950), and make the block edge no smaller than that;
+   also report both random CV and spatial CV scores—their gap is itself a diagnostic of how much spatial
+   dependence contributes to the score.
 
-4. **空间 CV 评估的是模型，不是地图；地图的精度要靠独立的概率抽样。** 这里有张力，两边都要给。一边
-   (Roberts et al., 2017; Ploton et al., 2020) 用空间 CV 揭露随机验证的虚假高分；另一边 Wadoux et al. (2021)
-   指出空间 CV 估计的是对未采样位置的外推误差，其期望随样本的空间分布而变，用它替代概率抽样会得到有偏、
-   不稳定的"精度"，所以空间 CV 只适合模型的比较与选择。调和：**空间 CV 用来选模型、给性能一个诚实的预期；
-   最终地图的精度用概率抽样的参考数据加置信区间来下结论** (Olofsson et al., 2014; Stehman & Foody, 2019)。
+4. **Spatial CV evaluates the model, not the map; map accuracy requires independent probability sampling.**
+   There is a tension here, and both sides should be given. On one side (Roberts et al., 2017; Ploton et al.,
+   2020), spatial CV exposes inflated random-validation scores; on the other, Wadoux et al. (2021) point out
+   that spatial CV estimates extrapolation error at unsampled locations, whose expectation varies with the
+   spatial distribution of samples, so using it in place of probability sampling yields a biased, unstable
+   "accuracy"; spatial CV is therefore suited only to comparing and selecting models. Reconciliation: **use
+   spatial CV to select models and give an honest expectation of performance; establish final map accuracy
+   using probability-sampled reference data with confidence intervals** (Olofsson et al., 2014; Stehman &
+   Foody, 2019).
 
-5. **机器学习只在"预测变量组合与训练数据相似"的地方可靠，制图要同时报告适用区域。** Meyer & Pebesma (2021)
-   提出适用区域（Area of Applicability, AOA）：在预测变量空间里算每个预测点到训练数据的距离（按变量重要性
-   加权），超过训练点之间的阈值就算外推。Meyer & Pebesma (2022) 进而检视机器学习生成的全球生态地图：训练
-   数据的地理偏差、随机验证的高估和跨区域外推使其实际可靠性存疑。边界：AOA 发现不了"变量相似但地理情境
-   不同"导致的失效，阈值还依赖特征选择与重要性度量。
+5. **Machine learning is reliable only where "the combination of predictors is similar to the training
+   data"; mapping should report the area of applicability alongside.** Meyer & Pebesma (2021) propose the
+   Area of Applicability (AOA): compute each prediction point's distance to the training data in predictor
+   space (weighted by variable importance), and treat points beyond the threshold of distances among
+   training points as extrapolation. Meyer & Pebesma (2022) go on to examine global ecological maps produced
+   by machine learning: geographic bias in training data, optimism from random validation, and extrapolation
+   across regions make their actual reliability doubtful. Boundaries: AOA cannot detect failures caused by
+   "similar variables but different geographic context", and the threshold depends on feature selection and
+   the importance measure.
 
-6. **空间泄漏是数据泄漏的一种，在空间数据里有很多张面孔。** Kapoor & Narayanan (2023) 系统调查了泄漏如何
-   造成可复现性危机：在划分前对全部数据做预处理或特征选择、训练与测试没有干净分离、重复样本、时间与分组
-   泄漏——修正之后报告的性能普遍大幅下降。空间数据特有的几种【经验】：同一地点的重复观测被分到两边；高度
-   相关的相邻像元被随机分开；用含目标信息的图层做特征（例如用由土壤推来的土地覆盖去预测土壤属性）；时空
-   数据的随机划分让"用未来预测过去"成为可能。边界：这项调查以被举报的案例为主，不能据此估计文献里的泄漏
-   比例。
+6. **Spatial leakage is one kind of data leakage, and it has many faces in spatial data.** Kapoor &
+   Narayanan (2023) systematically survey how leakage causes a reproducibility crisis: preprocessing or
+   feature selection on all data before splitting, training and test sets not cleanly separated, duplicate
+   samples, temporal and group leakage—after correction, reported performance generally drops sharply.
+   Several forms specific to spatial data [Experience]: repeated observations at the same location split
+   across both sides; highly correlated adjacent pixels split randomly; using layers containing the target
+   as features (e.g., soil-derived land cover to predict soil properties); random splits of spatiotemporal
+   data enabling "using the future to predict the past". Boundaries: the survey is based mainly on reported
+   cases, so it cannot be used to estimate the proportion of leakage in the literature.
 
-7. **随机森林不会自动"学会"空间；它只在空间信息进了特征时才利用空间结构，而且几乎不会外推。** Breiman
-   (2001) 的随机森林面向独立同分布数据，没有考虑空间依赖、空间外推和空间交叉验证。Hengl et al. (2018) 的
-   RFsp 把到观测点的缓冲距离当解释变量，让随机森林显式吸收邻近效应，交叉验证精度与克里金相当且更容易加
-   协变量；但缓冲距离在训练区之外就失效。另一条通则【经验】：树的预测是训练样本响应值的组合，预测值不会
-   超出训练集的取值范围——训练数据没见过的高温、高浓度，树模型预测不出来。
+7. **Random forests do not "learn" space automatically; they exploit spatial structure only when spatial
+   information enters the features, and they hardly extrapolate.** Breiman (2001)'s random forest is
+   designed for i.i.d. data and does not account for spatial dependence, spatial extrapolation, or spatial
+   cross-validation. Hengl et al. (2018)'s RFsp uses buffer distances to observed points as explanatory
+   variables, letting the random forest explicitly absorb proximity effects, with cross-validation accuracy
+   comparable to kriging and easier addition of covariates; but buffer distances fail outside the training
+   region. Another general rule [Experience]: tree predictions are combinations of the response values of
+   training samples, so predictions cannot go outside the range of the training set—high temperatures or
+   concentrations the training data never saw cannot be predicted by tree models.
 
-8. **Maxent 估的是相对适宜性，不是出现概率。** Phillips et al. (2006) 的最大熵模型只用出现点和环境变量，
-   能处理复杂响应与变量交互，但对采样偏差、正则化设置和背景点选择敏感，需要独立评估数据。生态学里更早的
-   教训是：Maxent 的默认设置容易过拟合，在训练区内评估很好，换到新区域或新时期就明显变差；要调低模型复杂度、
-   用独立数据评估，而不是只看训练区内的 AUC (Radosavljevic & Anderson, 2014)。
+8. **Maxent estimates relative suitability, not probability of occurrence.** Phillips et al. (2006)'s
+   maximum entropy model uses only presence points and environmental variables, can handle complex responses
+   and variable interactions, but is sensitive to sampling bias, regularization settings, and background
+   point choice, and needs independent evaluation data. An earlier lesson from ecology: Maxent's default
+   settings overfit easily—evaluating well inside the training region but clearly worse in new regions or
+   periods; lower model complexity and evaluate on independent data rather than relying on training-region
+   AUC (Radosavljevic & Anderson, 2014).
 
-9. **图神经网络适合"关系本身就是数据"的问题，不适合"只是坐标相邻"的问题。** Kipf & Welling (2016) 的图
-   卷积沿归一化邻接矩阵逐层传播节点特征，本身不含任何地理概念——空间关系要由使用者构造图来引入，而且原始
-   模型是转导式的，依赖固定的图和节点集。所以先问图从哪来：路网、电网、河流这样的真实图，GNN 才有优势；
-   只有点坐标时用 k 近邻或距离阈值构图，是把连续的空间依赖离散化，图构造的假设会主导结果【经验】。交通
-   预测的经典模型都要求预定义的路网图 (Li et al., 2017; Yu et al., 2018)；不同论文的数据划分与预处理不
-   一致，性能数字不可直接比较 (Jin et al., 2024)。
+9. **Graph neural networks suit problems where "the relations themselves are the data", not problems of
+   "merely adjacent coordinates".** Kipf & Welling (2016)'s graph convolution propagates node features layer
+   by layer along a normalized adjacency matrix and contains no geographic concepts in itself—spatial
+   relations must be introduced by the user constructing a graph, and the original model is transductive,
+   relying on a fixed graph and node set. So first ask where the graph comes from: with real graphs such as
+   road networks, power grids, or rivers, GNNs have an advantage; with only point coordinates, building a
+   graph by k-nearest neighbors or a distance threshold discretizes continuous spatial dependence, and the
+   graph-construction assumptions will dominate the result [Experience]. Classic traffic prediction models
+   all require a predefined road network graph (Li et al., 2017; Yu et al., 2018); data splits and
+   preprocessing differ across papers, so performance numbers are not directly comparable (Jin et al., 2024).
 
-## 给建议时怎么用
+## How to use this when giving advice
 
-**做空间预测项目（从设计到评估）**
-- 写用途句：预测已有站点之间的值、外推到新区域，还是预测未来——这决定验证方案 (Roberts et al., 2017)。
-- 量空间结构：Moran's I 或变异函数 → 相关范围 → 定分块尺寸 (Moran, 1950)。【经验】块边长不小于相关范围。
-- 基线里放一个空间方法（克里金或 RFsp）；机器学习不比它好，就没有贡献【经验】(Hengl et al., 2018)。
-- 先划分、后预处理：标准化、特征选择、超参数调优都只在训练折内做 (Kapoor & Narayanan, 2023)。
-- 报告三样：随机 CV 与空间 CV 的分数；AOA 之外的比例 (Meyer & Pebesma, 2021)；交叉验证残差的空间自相关——
-  残差仍显著自相关，说明预测可能有偏 (Hengl et al., 2018)。
-- 最终地图的精度另做：独立概率抽样加置信区间 (Olofsson et al., 2014; Stehman & Foody, 2019)。
+**Running a spatial prediction project (from design to evaluation)**
+- Write the use sentence: predicting values between existing sites, extrapolating to new regions, or
+  forecasting the future—this determines the validation scheme (Roberts et al., 2017).
+- Measure spatial structure: Moran's I or a variogram → correlation range → block size (Moran, 1950).
+  [Experience] Make the block edge no smaller than the correlation range.
+- Include a spatial method in the baselines (kriging or RFsp); if machine learning does not beat it, there is
+  no contribution [Experience] (Hengl et al., 2018).
+- Split first, preprocess after: standardization, feature selection, and hyperparameter tuning happen only
+  inside training folds (Kapoor & Narayanan, 2023).
+- Report three things: random CV and spatial CV scores; the proportion outside the AOA (Meyer & Pebesma,
+  2021); and the spatial autocorrelation of cross-validated residuals—if residuals remain significantly
+  autocorrelated, predictions may be biased (Hengl et al., 2018).
+- Assess final map accuracy separately: independent probability sampling with confidence intervals
+  (Olofsson et al., 2014; Stehman & Foody, 2019).
 
-**空间特征工程**
-- 缓冲距离能把空间邻近写进特征，但在训练区之外外推时失效 (Hengl et al., 2018)；裸坐标同样只是吸收趋势，
-  外推时不可靠【经验】。要外推，优先用有物理含义的环境协变量。
-- 位置表征用多尺度位置编码，而不是单尺度网格或裸坐标 (Mai et al., 2020; Mai et al., 2022)。
-- 邻域统计（窗口均值、到某类地物的距离）是把空间依赖写进特征的通用办法【经验】；窗口尺寸是一个尺度选择，
-  要说明并做敏感性分析。
+**Spatial feature engineering**
+- Buffer distances encode spatial proximity as features, but fail when extrapolating outside the training
+  region (Hengl et al., 2018); bare coordinates likewise only absorb trends and are unreliable for
+  extrapolation [Experience]. For extrapolation, prefer environmental covariates with physical meaning.
+- Represent location with multi-scale positional encoding rather than a single-scale grid or bare coordinates
+  (Mai et al., 2020; Mai et al., 2022).
+- Neighborhood statistics (window means, distance to a class of features) are a general way to encode spatial
+  dependence as features [Experience]; window size is a scale choice—state it and run a sensitivity analysis.
 
-**选树模型（随机森林、BRT）还是 Maxent**
-- 随机森林稳定、能给出变量重要性，但重要性不是因果效应 (Breiman, 2001)；BRT 用交叉验证定树数、学习率与
-  树深，配有偏依赖图等解释工具 (Elith et al., 2008)，它同样不做空间外推，上面关于外推和重要性的判断照样
-  适用【经验】。
-- 只有出现点、没有缺失记录 → Maxent 是标准工具，输出读作相对适宜性；采样有偏时先处理偏差
-  (Phillips et al., 2006)。
-- 树模型预测不出训练范围之外的值；极端事件要换模型，或明确写出外推假设【经验】。
+**Choosing tree models (random forest, BRT) or Maxent**
+- Random forests are stable and provide variable importance, but importance is not a causal effect (Breiman,
+  2001); BRT uses cross-validation to set the number of trees, learning rate, and tree depth, with
+  interpretation tools such as partial dependence plots (Elith et al., 2008); it likewise does not extrapolate
+  spatially, and the judgments above about extrapolation and importance still apply [Experience].
+- Presence-only data with no absence records → Maxent is the standard tool, and output is read as relative
+  suitability; if sampling is biased, correct for bias first (Phillips et al., 2006).
+- Tree models cannot predict values outside the training range; for extreme events, change the model or state
+  the extrapolation assumption explicitly [Experience].
 
-**评估别人（或自己）的模型分数**
-- 看到高 R²、高 AUC 先问：随机划分还是空间划分？(Roberts et al., 2017; Ploton et al., 2020)
-- 看预处理和调参是否在划分之后 (Kapoor & Narayanan, 2023)。
-- 看训练样本的空间分布：样本集中在少数地区，AOA 之外的地图就是外推 (Meyer & Pebesma, 2021)。
-- 看是不是拿空间 CV 的分数当成了地图精度 (Wadoux et al., 2021)。
+**Evaluating someone else's (or your own) model scores**
+- When you see a high R² or high AUC, first ask: random split or spatial split? (Roberts et al., 2017;
+  Ploton et al., 2020)
+- Check whether preprocessing and tuning happen after the split (Kapoor & Narayanan, 2023).
+- Check the spatial distribution of training samples: if samples cluster in a few regions, the map outside
+  the AOA is extrapolation (Meyer & Pebesma, 2021).
+- Check whether a spatial CV score is being treated as map accuracy (Wadoux et al., 2021).
 
-**什么时候上 GNN**
-- 有真实图结构（路网、电网、流网络），任务是节点或边层面的预测 → 值得试 (Kipf & Welling, 2016; Li et al., 2017)。
-- 只有坐标 → 先用 RFsp 或位置编码做基线，GNN 不比它们好就不必要【经验】。
-- 比较不同论文的性能之前，先核对数据划分与预处理是否一致 (Jin et al., 2024)。
+**When to use GNNs**
+- There is a real graph structure (road networks, power grids, flow networks) and the task is node- or
+  edge-level prediction → worth trying (Kipf & Welling, 2016; Li et al., 2017).
+- Only coordinates → use RFsp or positional encoding as the baseline first; if a GNN does not beat them, it
+  is unnecessary [Experience].
+- Before comparing performance across papers, check whether data splits and preprocessing are consistent
+  (Jin et al., 2024).
 
-## 常见误区
+## Common misconceptions
 
-| 常见说法 | 学科内怎么看 | 依据 |
+| Common claim | Disciplinary view | Basis |
 |---|---|---|
-| 交叉验证分数很高，模型可以上地图 | 随机 CV 测的是"在样本旁边插值"；空间 CV 和 AOA 才告诉你地图哪里可信 | (Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma, 2021) |
-| 空间 CV 太悲观，不用它 | 它不是悲观，是回答另一个问题；两种分数不可比，都要报 | (Roberts et al., 2017) |
-| 空间 CV 的分数就是地图精度 | 地图精度用概率抽样的参考数据估计；空间 CV 只用于模型比较 | (Wadoux et al., 2021; Stehman & Foody, 2019) |
-| 随机森林对空间数据稳健，不用特别处理 | 它面向独立同分布数据；不加空间特征就不利用空间结构 | (Breiman, 2001; Hengl et al., 2018) |
-| 把坐标加进特征就算处理了空间 | 坐标只吸收趋势，训练区之外外推不可靠；缓冲距离变量同样在训练区外失效【经验】 | (Hengl et al., 2018) |
-| Maxent 输出的是出现概率 | 是相对适宜性，不是概率或丰度 | (Phillips et al., 2006) |
-| 变量重要性高，说明它是驱动因素 | 重要性不是因果效应 | (Breiman, 2001) |
-| 先标准化、选特征，再划分数据 | 这是泄漏，修正后性能普遍下降 | (Kapoor & Narayanan, 2023) |
-| 模型在全球都能用，因为 CV 精度高 | 训练数据的地理偏差和跨区域外推使全球地图的可靠性存疑 | (Meyer & Pebesma, 2022) |
-| GNN 比随机森林好，因为它"考虑了空间" | 图由使用者构造；没有真实图结构时优势并不明显【经验】 | (Kipf & Welling, 2016) |
+| A high cross-validation score means the model can go onto a map | Random CV measures "interpolating next to samples"; spatial CV and the AOA tell you where the map is trustworthy | (Roberts et al., 2017; Ploton et al., 2020; Meyer & Pebesma, 2021) |
+| Spatial CV is too pessimistic; skip it | It is not pessimistic—it answers a different question; the two scores are not comparable and both must be reported | (Roberts et al., 2017) |
+| A spatial CV score is map accuracy | Map accuracy is estimated from probability-sampled reference data; spatial CV is only for model comparison | (Wadoux et al., 2021; Stehman & Foody, 2019) |
+| Random forests are robust on spatial data and need no special handling | They are designed for i.i.d. data; without spatial features they do not use spatial structure | (Breiman, 2001; Hengl et al., 2018) |
+| Adding coordinates to the features counts as handling space | Coordinates only absorb trends and extrapolate unreliably outside the training region; buffer distance variables likewise fail outside it [Experience] | (Hengl et al., 2018) |
+| Maxent outputs probability of occurrence | It is relative suitability, not probability or abundance | (Phillips et al., 2006) |
+| High variable importance means it is a driver | Importance is not a causal effect | (Breiman, 2001) |
+| Standardize and select features first, then split the data | That is leakage; after correction, performance generally drops | (Kapoor & Narayanan, 2023) |
+| The model works globally because CV accuracy is high | Geographic bias in training data and cross-region extrapolation make the reliability of global maps doubtful | (Meyer & Pebesma, 2022) |
+| GNNs beat random forests because they "consider space" | The graph is constructed by the user; without a real graph structure the advantage is not clear [Experience] | (Kipf & Welling, 2016) |
 
-## 争议与前沿
+## Controversies and frontier
 
-- **空间 CV 的角色**（主流但有张力）：Roberts et al. (2017) 与 Ploton et al. (2020) 把它当作揭露虚假高分的工具，
-  Wadoux et al. (2021) 反对把它当地图精度。两边回答的问题不同，应并列引用；单独引 Wadoux et al. 来否定
-  空间 CV 是误用。
-- **分块方案**：块、缓冲距离、留地区、按环境分层各有适用场景，没有统一标准，取决于自相关范围和预测目标
-  (Roberts et al., 2017)。
-- **全球机器学习地图的可靠性**（前沿）：Meyer & Pebesma (2022) 呼吁公开参考数据，并用地统计与空间外推的
-  视角补充评估；这类地图能否在局部尺度被信任，仍是开放问题。
-- **用 LLM 做地理预测**（前沿，初步）：GeoLLM 把周边兴趣点等辅助地理信息写进提示，从 LLM 抽取特征，能
-  预测人口密度、经济生计等指标 (Manvi et al., 2023)；但模型可能记得训练数据里的统计值，评估并不独立，
-  不能当作独立测量。
+- **The role of spatial CV** (mainstream but in tension): Roberts et al. (2017) and Ploton et al. (2020) use
+  it as a tool to expose inflated scores, while Wadoux et al. (2021) object to treating it as map accuracy.
+  The two sides answer different questions and should be cited together; citing Wadoux et al. alone to
+  dismiss spatial CV is a misuse.
+- **Blocking schemes**: blocks, buffer distances, leave-one-region-out, and environmental stratification each
+  fit different situations; there is no single standard—it depends on the autocorrelation range and
+  prediction target (Roberts et al., 2017).
+- **Reliability of global machine-learning maps** (frontier): Meyer & Pebesma (2022) call for public
+  reference data and add evaluation from a geostatistical and spatial-extrapolation perspective; whether
+  such maps can be trusted at local scales remains open.
+- **Using LLMs for geographic prediction** (frontier, preliminary): GeoLLM writes auxiliary geographic
+  information such as nearby points of interest into the prompt and extracts features from the LLM,
+  predicting population density, economic livelihoods, and other indicators (Manvi et al., 2023); but the
+  model may remember statistics from training data, the evaluation is not independent, and outputs cannot be
+  treated as independent measurements.
 
-## 引用边界
+## Citation boundaries
 
-- Ploton et al. (2020)：单一案例（中非森林生物量）；性能下降的幅度不能外推到其他变量和区域。
-- Wadoux et al. (2021)：立场性文章，应与 Roberts et al. (2017)、Ploton et al. (2020)、Meyer & Pebesma (2021)
-  并列引用。
-- Roberts et al. (2017)：分块大小没有唯一标准；结构化 CV 与随机 CV 的分数不能直接比较。
-- Breiman (2001)：面向独立同分布数据；变量重要性不是因果效应。
-- Hengl et al. (2018)：基于示例数据集的比较；缓冲距离变量在训练区之外失效。
-- Meyer & Pebesma (2021)：AOA 阈值基于预测变量空间，依赖特征选择与重要性度量。Meyer & Pebesma (2022)：
-  针对全球制图的评论，不针对单一研究区的小范围插值；要点据摘要与通识，未核全文。
-- Phillips et al. (2006)：估的是相对适宜性；对采样偏差、正则化和背景点敏感。
-- Kapoor & Narayanan (2023)：以被举报案例为主的元科学调查，不能估计文献中泄漏的比例。
-- Kipf & Welling (2016)：按 arXiv 版注册，年份写 2016；原始模型转导式，不含地理概念。
-- Jin et al. (2024)：综述所引的性能数字因划分与预处理不一致而不可直接比较。
-- Mai et al. (2020)：多尺度优势只在两项下游任务上验证过。
+- Ploton et al. (2020): a single case (Central African forest biomass); the size of the performance drop
+  cannot be extrapolated to other variables and regions.
+- Wadoux et al. (2021): a position paper; cite it alongside Roberts et al. (2017), Ploton et al. (2020), and
+  Meyer & Pebesma (2021).
+- Roberts et al. (2017): there is no single standard for block size; structured CV and random CV scores
+  cannot be compared directly.
+- Breiman (2001): designed for i.i.d. data; variable importance is not a causal effect.
+- Hengl et al. (2018): a comparison on example datasets; buffer distance variables fail outside the training
+  region.
+- Meyer & Pebesma (2021): the AOA threshold is defined in predictor space and depends on feature selection
+  and the importance measure. Meyer & Pebesma (2022): a commentary on global mapping, not on small-area
+  interpolation in a single study region; key points are from the abstract and general knowledge, full text
+  not checked.
+- Phillips et al. (2006): estimates relative suitability; sensitive to sampling bias, regularization, and
+  background points.
+- Kapoor & Narayanan (2023): a metascience survey based mainly on reported cases; it cannot estimate the
+  proportion of leakage in the literature.
+- Kipf & Welling (2016): registered by arXiv version with the year 2016; the original model is transductive
+  and contains no geographic concepts.
+- Jin et al. (2024): performance numbers cited in the review are not directly comparable because splits and
+  preprocessing differ.
+- Mai et al. (2020): the multi-scale advantage has been verified on only two downstream tasks.

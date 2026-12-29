@@ -39,7 +39,9 @@
       "year_label": "1992",
       "override": {
         "container": "International Journal of Geographical Information Systems"
-      }
+      },
+      "note_en": "GIScience is the scientific field concerned with the nature of geographic information, not merely GIS as a tool: the design, development, and use of GIS require foundational theory on the representation, acquisition, processing, display, and uncertainty of spatial data. Goodchild lists uncertainty, scale and aggregation, field representation, spatial reasoning, and cognition as core issues of this new discipline.",
+      "caveat_en": "A programmatic article that proposes a research agenda rather than empirical findings; it cannot support judgments about the merits of specific technologies."
     },
     {
       "id": "10.1111/j.1467-8306.2004.00424.x",
@@ -77,7 +79,9 @@
       "note": "GIS及GIScience传统上擅长表达地理世界的“形式”（位置、几何、静态形态），而地理学的核心是“过程”；GIS要真正对地理学作出贡献，必须从描述形式走向表达与模拟过程。",
       "caveat": "立场性评论，无实证；“形式/过程”的二分是作者的概念框架，不是已被检验的分类。",
       "cite_year": "2004",
-      "year_label": "2004"
+      "year_label": "2004",
+      "note_en": "GIS and the GIScience tradition are good at representing the 'form' of the geographic world (location, geometry, static pattern), whereas the core of geography is 'process'; for GIS to contribute to geography, it must move from describing form to representing and simulating process.",
+      "caveat_en": "A position piece with no empirical evidence; the form/process dichotomy is the authors' conceptual framework, not a tested classification."
     },
     {
       "id": "10.2307/143141",
@@ -118,7 +122,9 @@
       "year_label": "1970",
       "override": {
         "page": "234-240"
-      }
+      },
+      "note_en": "Proposes Tobler's First Law of Geography - 'everything is related to everything else, but near things are more related than distant things' - and uses the Detroit region to iteratively simulate urban growth on a raster with simple neighborhood-based rules; an intellectual precursor to cellular automata and spatial autocorrelation research.",
+      "caveat_en": "The first law is an empirical generalization, not a strict law, and needs modification for long-range interactions (aviation, network flows, etc.); the simulation is conceptual and does not constitute causal evidence."
     },
     {
       "id": "10.1111/j.1467-8306.2004.09402003.x",
@@ -156,7 +162,9 @@
       "note": "考察托伯勒第一定律的思想渊源及其在GIS与空间分析中的核心地位：空间插值、空间自相关统计等方法都以“近处更相似”为隐含前提；但在一个被远程互联缩小的“小世界”里，这一定律应被当作可修正的大理念而非教条。",
       "caveat": "讨论性文章，无新实证；要点据摘要与通识，未核全文。",
       "cite_year": "2004",
-      "year_label": "2004"
+      "year_label": "2004",
+      "note_en": "Examines the intellectual roots of Tobler's First Law and its central place in GIS and spatial analysis: methods such as spatial interpolation and spatial autocorrelation statistics implicitly assume that near things are more alike; in a 'small world' shrunk by long-distance connectivity, however, the law should be treated as a revisable broad principle rather than dogma.",
+      "caveat_en": "A discussion article with no new empirical evidence; points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1467-8306.2004.09402005.x",
@@ -194,7 +202,9 @@
       "note": "从空间分析的角度为第一定律辩护：它本质上是关于空间依赖（近处更相似）的工作原则，是空间统计、插值与空间回归的共同基础；同时它与空间异质性原则互为补充，应用时要明确其适用条件与尺度。",
       "caveat": "讨论性文章；不能据此断言空间依赖在任何数据、任何尺度上都成立。",
       "cite_year": "2004",
-      "year_label": "2004"
+      "year_label": "2004",
+      "note_en": "Defends the First Law from a spatial analysis perspective: it is essentially a working principle of spatial dependence (near things are more alike) and a common foundation for spatial statistics, interpolation, and spatial regression; it complements the principle of spatial heterogeneity, and applications must specify its conditions of applicability and scale.",
+      "caveat_en": "A discussion article; it does not license the claim that spatial dependence holds for all data and all scales."
     },
     {
       "id": "10.1007/3-540-55966-3_3",
@@ -235,7 +245,9 @@
       "year_label": "1992",
       "override": {
         "container": "Theories and Methods of Spatio-Temporal Reasoning in Geographic Space (Lecture Notes in Computer Science 639)"
-      }
+      },
+      "note_en": "Geographic phenomena have two irreducible basic ontologies - discrete, bounded objects and continuously varying fields; human cognition and everyday language naturally favor an object view, while many geographic phenomena are inherently fields, and this mismatch underlies the raster/vector debate and difficulties of GIS representation.",
+      "caveat_en": "A conceptual discussion, not a performance comparison of concrete data models; this is the Springer LNCS conference version, while the more commonly cited IJGIS 6(2): 101-131 version is not in Crossref."
     },
     {
       "id": "10.1080/02693799108927841",
@@ -288,7 +300,9 @@
       "year_label": "1991",
       "override": {
         "container": "International Journal of Geographical Information Systems"
-      }
+      },
+      "note_en": "Uses the nine-intersection model of point-set topology to formalize spatial relations: whether the pairwise intersections of the interiors, boundaries, and exteriors of two regions are empty determines their topological relation; for simple regions this distinguishes 8 exhaustive and mutually exclusive topological relations, which became a standard framework for spatial relation queries and spatial reasoning in GIS.",
+      "caveat_en": "Assumes simple regions with well-defined boundaries; polygons with holes, mixed line/point cases, and fuzzy or uncertain boundaries require extended models."
     },
     {
       "id": "randell-1992-spatial-logic",
@@ -326,7 +340,9 @@
       "note": "以单一原语“连接”（两个区域共享至少一个点）为基础构建基于区域的一阶空间逻辑（RCC），从中推导出部分、重叠、相离、内外等关系；其中8种互斥且联合完备的拓扑关系（RCC-8）成为定性空间推理的标准演算，与Egenhofer的9交集模型互为对照。",
       "caveat": "只处理区域间的拓扑关系，不涉及方向、距离、大小与不确定边界；要点据通识，未核全文。",
       "cite_year": "1992",
-      "year_label": "1992"
+      "year_label": "1992",
+      "note_en": "Builds a region-based first-order spatial logic (RCC) on the single primitive 'connected' (two regions share at least one point), deriving relations such as part-of, overlap, disjointness, and inside/outside; the 8 mutually exclusive and jointly exhaustive topological relations (RCC-8) became a standard calculus for qualitative spatial reasoning and a counterpart to Egenhofer's nine-intersection model.",
+      "caveat_en": "Handles only topological relations between regions, not direction, distance, size, or uncertain boundaries; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1080/13658816.2012.722637",
@@ -364,7 +380,9 @@
       "note": "主张把空间信息的核心概念（如位置、邻域、场、对象、网络、事件以及尺度、粒度、精度等）明确化、系统化，作为跨学科交流空间思维的共同词汇；这些概念比具体技术更稳定，GIS与GeoAI应用应围绕它们来组织。",
       "caveat": "概念框架文章；概念清单仍在演进，不能当作已定论的本体。",
       "cite_year": "2012",
-      "year_label": "2012"
+      "year_label": "2012",
+      "note_en": "Argues that core concepts of spatial information (such as location, neighborhood, field, object, network, event, and scale, granularity, and accuracy) should be made explicit and systematic as a shared vocabulary for cross-disciplinary spatial thinking; these concepts are more stable than specific technologies, and GIS and GeoAI applications should be organized around them.",
+      "caveat_en": "A conceptual framework article; the list of concepts is still evolving and should not be treated as a settled ontology."
     },
     {
       "id": "10.1080/136588199241003",
@@ -450,7 +468,9 @@
       "note": "综述认知科学对地理空间表征与推理的研究：人用多种方式表征空间（方位、路径、地标、分区与层次结构），且这些心理表征带有系统性偏差与扭曲；因此GIS与空间信息系统的设计如果忽视人的空间认知方式，会在可用性与推理上出问题。",
       "caveat": "综述；以小尺度与城市尺度的空间认知为主，不能据此推出GeoAI模型应当模仿人类认知；要点据摘要与通识，未核全文。",
       "cite_year": "1999",
-      "year_label": "1999"
+      "year_label": "1999",
+      "note_en": "Reviews cognitive science research on geospatial representation and reasoning: people represent space in multiple ways (orientation, route, landmark, region, and hierarchical structure), and these mental representations carry systematic biases and distortions; GIS and spatial information systems that ignore human spatial cognition will suffer in usability and reasoning.",
+      "caveat_en": "A review focused mainly on small-scale and urban-scale spatial cognition; it does not imply that GeoAI models should imitate human cognition. Points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "national-research-council-2006",
@@ -480,7 +500,9 @@
       "caveat": "面向K-12教育的报告；关于空间思维可教性的结论以教育研究为依据，不涉及GeoAI技术。",
       "cite_as": "NRC",
       "cite_year": "2006",
-      "year_label": "2006"
+      "year_label": "2006",
+      "note_en": "A US National Research Council report that treats spatial thinking as a fundamental way of thinking - understanding the world's structure and relations through spatial representations (maps, graphs, images) - and argues that it can be taught and learned; GIS is seen as a powerful tool for supporting instruction in spatial thinking, provided curricula and software serve pedagogical goals.",
+      "caveat_en": "A K-12 education report; its conclusions on the teachability of spatial thinking rest on education research and do not address GeoAI technology."
     },
     {
       "id": "10.1111/j.1538-4632.1995.tb00338.x",
@@ -521,7 +543,9 @@
       "year_label": "1995",
       "override": {
         "title": "Local indicators of spatial association—LISA"
-      }
+      },
+      "note_en": "Proposes local indicators of spatial association (LISA): a local statistic at each location measures the association between that unit and its neighbors, and local statistics sum to a value proportional to the global indicator (such as global Moran's I); this yields local cluster maps, identifies hot spots, cold spots, and spatial outliers, and provides significance tests under conditional randomization.",
+      "caveat_en": "Local indicators are correlated with one another and involve many tests, so significance is easily overstated and requires multiple-testing correction and cautious interpretation; results depend on the spatial weights and scale (MAUP)."
     },
     {
       "id": "10.1111/j.1538-4632.1996.tb00936.x",
@@ -583,7 +607,9 @@
       "note": "地理加权回归（GWR）允许回归系数随空间位置变化：在每个位置用按距离加权的局部样本单独估计参数，从而探测并建模空间非平稳性（变量间关系在空间上不一致），而不是假设一组全局系数处处成立。",
       "caveat": "局部系数之间存在相关与多重检验问题，带宽选择影响结果；属于探索性方法，不提供因果解释，对共线性和外推敏感。",
       "cite_year": "1996",
-      "year_label": "1996"
+      "year_label": "1996",
+      "note_en": "Geographically weighted regression (GWR) allows regression coefficients to vary with location: parameters are estimated separately at each location from distance-weighted local samples, detecting and modeling spatial nonstationarity (relationships between variables that differ across space) instead of assuming one set of global coefficients holds everywhere.",
+      "caveat_en": "Local coefficients are correlated and raise multiple-testing issues, and bandwidth choice affects results; it is an exploratory method, offers no causal explanation, and is sensitive to collinearity and extrapolation."
     },
     {
       "id": "10.1068/a231025",
@@ -641,7 +667,9 @@
       "note": "用模拟与真实数据展示可塑性面积单元问题（MAUP）在多变量分析中的表现：改变区域的划分方式（分区效应）或聚合的尺度（尺度效应），相关系数和回归参数等会大幅变动，甚至改变符号；相比之下，单变量的汇总统计量对聚合方式不那么敏感。",
       "caveat": "基于特定数据与尺度组合的实证，不能用来量化某项具体研究的MAUP偏差大小。",
       "cite_year": "1991",
-      "year_label": "1991"
+      "year_label": "1991",
+      "note_en": "Uses simulation and real data to show how the modifiable areal unit problem (MAUP) manifests in multivariate analysis: changing the zoning (zone effect) or the aggregation scale (scale effect) can substantially change correlations and regression parameters, even reversing their signs, whereas univariate summary statistics are less sensitive to aggregation.",
+      "caveat_en": "Empirical results based on specific data and scale combinations; they cannot be used to quantify the MAUP bias in a particular study."
     },
     {
       "id": "openshaw-1984-modifiable-areal",
@@ -671,7 +699,9 @@
       "note": "系统阐述可塑性面积单元问题：绝大多数地理统计单元（普查区、网格、行政区）并非“自然”单元，而是可任意划分的，因此基于聚合数据的分析结果同时依赖单元的大小（尺度效应）和划分方式（分区效应）；Openshaw主张分析者必须检验结论对聚合方式的敏感性，而不能把任一划分下的结果当作唯一答案。",
       "caveat": "1984年专著，其建议偏重统计上的敏感性分析；对基于个体（非聚合）数据的分析不适用。出版记录标为1983，通行引用为1984。",
       "cite_year": "1984",
-      "year_label": "1984"
+      "year_label": "1984",
+      "note_en": "Systematically sets out the modifiable areal unit problem: most geographic statistical units (census tracts, grid cells, administrative districts) are not 'natural' units but can be delineated arbitrarily, so results from aggregated data depend on both unit size (scale effect) and zoning (zone effect); Openshaw argues that analysts must test the sensitivity of conclusions to aggregation and cannot treat any one zoning as the unique answer.",
+      "caveat_en": "A 1984 monograph whose recommendations emphasize statistical sensitivity analysis; not applicable to analyses of individual (non-aggregated) data. The publication record lists 1983 while the standard citation is 1984."
     },
     {
       "id": "10.2307/2087176",
@@ -712,7 +742,9 @@
       "year_label": "1950",
       "override": {
         "page": "351-357"
-      }
+      },
+      "note_en": "Ecological correlations (correlations computed from group-aggregated data, such as state-level immigrant proportions and illiteracy rates) are usually much higher than correlations based on individual data because aggregation erases individual differences; group-level correlations therefore cannot be taken as evidence about individual-level relationships (the ecological fallacy).",
+      "caveat_en": "It concerns the magnitude of correlations; ecological correlations have their own group-level meaning, and the issue is only inference across levels."
     },
     {
       "id": "10.2307/1941447",
@@ -753,7 +785,9 @@
       "year_label": "1992",
       "override": {
         "title": "The problem of pattern and scale in ecology: The Robert H. MacArthur Award Lecture"
-      }
+      },
+      "note_en": "A central problem in ecology is pattern and scale: observed pattern depends on the scale of observation, there is no single 'correct' scale, and different mechanisms operate at different scales and propagate across scales; prediction and understanding require explicitly addressing scale and cross-scale translation.",
+      "caveat_en": "An ecology-oriented discussion with conceptual conclusions; it offers no specific method for scale selection or upscaling."
     },
     {
       "id": "10.1111/j.1435-5957.2010.00279.x",
@@ -791,7 +825,9 @@
       "note": "以个人视角回顾空间计量经济学三十年：它已从边缘进入应用计量经济学与社会科学方法论的主流，经历前提条件、起飞与成熟三个阶段；其核心议题始终是在回归框架中处理空间依赖（如空间滞后与空间误差模型）和空间异质性，并发展相应的设定检验、空间权重矩阵与软件工具。",
       "caveat": "学科史式的个人回顾，不是方法教程；不能用来引用具体估计量或检验的细节。",
       "cite_year": "2010",
-      "year_label": "2010"
+      "year_label": "2010",
+      "note_en": "A personal thirty-year retrospective on spatial econometrics: it has moved from the margins into the mainstream of applied econometrics and social-science methodology through three stages - preconditions, take-off, and maturity; its core concerns remain handling spatial dependence (such as spatial lag and spatial error models) and spatial heterogeneity within regression, along with specification tests, spatial weight matrices, and software tools.",
+      "caveat_en": "A personal disciplinary history, not a methods tutorial; it cannot be cited for details of specific estimators or tests."
     },
     {
       "id": "10.1002/9781119115151",
@@ -829,7 +865,9 @@
       "note": "空间统计的权威教材：把空间数据分为三大类——连续空间上的点参考数据（地统计）、区域/格数据（lattice）和点模式，并分别为其建立基于随机过程/随机场的统计模型（变异函数与克里金、马尔可夫随机场与CAR/SAR模型、点过程），统一在“空间统计”的框架之下。",
       "caveat": "教科书（1993年修订版）；不涉及机器学习与时空数据的后续发展。",
       "cite_year": "1993",
-      "year_label": "1993"
+      "year_label": "1993",
+      "note_en": "An authoritative spatial statistics textbook: it divides spatial data into three broad types - geostatistical point-referenced data on a continuous domain, lattice/area data, and point patterns - and builds statistical models for each from random processes/fields (variograms and kriging, Markov random fields and CAR/SAR models, point processes), unified under a spatial statistics framework.",
+      "caveat_en": "A textbook (1993 revised edition); it does not cover later developments in machine learning and spatiotemporal data."
     },
     {
       "id": "10.1016/j.rse.2014.02.015",
@@ -927,7 +965,9 @@
       "note": "给出土地变化面积估计与精度评估的“良好实践”：用概率抽样（推荐分层随机抽样）获取参考数据，以混淆矩阵为基础、按各层地图面积加权估计用户精度、生产者精度与总体精度，并用误差调整得到无偏的面积估计和置信区间；强调参考数据的时空一致性、类别定义和协方差处理。",
       "caveat": "面向基于样本的精度评估与面积估计；不适用于没有良好抽样设计的便利样本；参考数据本身的质量是前提。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Provides good practice for estimating land-change area and assessing accuracy: collect reference data by probability sampling (stratified random sampling recommended), use a confusion matrix to estimate user's, producer's, and overall accuracy weighted by mapped area of each stratum, and apply error adjustment to obtain unbiased area estimates and confidence intervals; it stresses spatiotemporal consistency of reference data, class definitions, and covariance handling.",
+      "caveat_en": "Aimed at sample-based accuracy assessment and area estimation; not applicable to convenience samples without a proper sampling design; and the quality of reference data is a precondition."
     },
     {
       "id": "10.1016/j.rse.2019.05.018",
@@ -977,7 +1017,9 @@
       "note": "总结土地覆盖产品精度评估的现状与良好实践：精度评估由抽样设计、响应设计和分析三部分构成——参考数据必须高质量、抽样必须是概率抽样、混淆矩阵及其派生指标要正确估计并报告置信区间；要针对产品用途区分地图层面与局部层面的精度，并处理空间自相关、混合像元与类别不平衡等问题。",
       "caveat": "综述性文章，不提供具体软件实现；许多“良好实践”在历史产品中并未被遵循。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Summarizes the state of the art and good practice in accuracy assessment of land-cover products: assessment comprises sampling design, response design, and analysis - reference data must be high quality, sampling must be probabilistic, and confusion matrices and derived metrics must be properly estimated with confidence intervals; accuracy should be distinguished at map level and local level according to product use, and spatial autocorrelation, mixed pixels, and class imbalance must be addressed.",
+      "caveat_en": "A review article with no concrete software implementation; many of these good practices were not followed in historical products."
     },
     {
       "id": "10.1023/A:1010933404324",
@@ -1015,7 +1057,9 @@
       "note": "随机森林通过对训练样本做bootstrap、并在每个节点只从随机子集中选特征来构建大量去相关的决策树再聚合，是一种稳定的非参数预测方法；Breiman同时给出袋外误差估计和变量重要性，并倡导以预测精度为目标的“算法建模”文化。",
       "caveat": "面向独立同分布数据；没有考虑空间依赖、空间外推与空间交叉验证；变量重要性不能当作因果效应。",
       "cite_year": "2001",
-      "year_label": "2001"
+      "year_label": "2001",
+      "note_en": "Random forests build many decorrelated decision trees by bootstrapping the training sample and selecting features from a random subset at each node, then aggregate them, giving a stable nonparametric prediction method; Breiman also provides out-of-bag error estimates and variable importance, and advocates an 'algorithmic modeling' culture aimed at predictive accuracy.",
+      "caveat_en": "Assumes independent and identically distributed data; it does not consider spatial dependence, spatial extrapolation, or spatial cross-validation; variable importance is not a causal effect."
     },
     {
       "id": "10.1016/j.ecolmodel.2005.03.026",
@@ -1080,7 +1124,9 @@
       "year_label": "2006",
       "override": {
         "issue": "3–4"
-      }
+      },
+      "note_en": "Proposes maximum entropy modeling for species distribution: using only species presence points and environmental variables, it selects the distribution with maximum entropy subject to constraints on expected environmental features as an estimate of habitat suitability; Maxent can handle complex responses and variable interactions and reports the contribution of each environmental variable.",
+      "caveat_en": "Estimates relative suitability rather than true probability or abundance; sensitive to sampling bias, regularization settings, and background point choice, and requires independent evaluation data."
     },
     {
       "id": "10.1111/ecog.02881",
@@ -1333,7 +1379,9 @@
       "note": "当数据有时间、空间、层级或系统发育结构时，普通随机交叉验证会因训练点与测试点过于相似而系统性高估预测能力；应使用保留结构的交叉验证（空间分块、按环境距离分块、留一站点、时间前推等），并让验证方案对应模型的实际用途（插值还是外推）。",
       "caveat": "分块大小没有唯一标准，要依据自相关范围和预测目标确定；结构化CV与随机CV回答的是不同问题，两者的分数不能直接比较。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "When data have temporal, spatial, hierarchical, or phylogenetic structure, ordinary random cross-validation systematically overestimates predictive performance because training and test points are too similar; structure-preserving cross-validation should be used (spatial blocks, environmental-distance blocks, leave-one-site-out, temporal forward chaining, etc.), with the validation scheme matched to the model's intended use (interpolation versus extrapolation).",
+      "caveat_en": "There is no single standard for block size; it must be set according to the autocorrelation range and prediction goal; structured and random CV answer different questions, so their scores are not directly comparable."
     },
     {
       "id": "10.1038/s41467-020-18321-y",
@@ -1534,7 +1582,9 @@
       "year_label": "2020",
       "override": {
         "page": "4540"
-      }
+      },
+      "note_en": "Trains a random forest on forest inventory data for 11.8 million trees in Central Africa to predict aboveground biomass: nonspatial random validation shows the model explains more than half the variation, whereas a method accounting for spatial autocorrelation (validation at new locations) shows near-zero predictive ability. This shows that the random validation common in large-scale mapping studies can create spurious high accuracy.",
+      "caveat_en": "A single case (forest biomass); the magnitude of the performance drop cannot be extrapolated directly to other variables and regions."
     },
     {
       "id": "10.1111/2041-210x.13650",
@@ -1596,7 +1646,9 @@
       "note": "提出“适用区域”（AOA）：机器学习只能可靠地应用于与训练数据相似的预测变量组合，所以用预测变量空间中到训练数据的最小距离（按变量重要性加权）构造相异指数，超过交叉验证中训练点之间的阈值就视为外推。制图时应同时报告AOA，把不可信的外推区域从地图中区分出来。",
       "caveat": "阈值基于预测变量空间，不能发现“变量相似但地理情境不同”导致的失效；结果依赖特征选择与重要性度量。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Proposes the area of applicability (AOA): machine learning can only be applied reliably to predictor combinations similar to the training data, so a dissimilarity index is built from the minimum distance in predictor space to the training data (weighted by variable importance), and values beyond the threshold between training points in cross-validation are treated as extrapolation. Maps should report the AOA and separate out untrustworthy extrapolation areas.",
+      "caveat_en": "The threshold is based on predictor space and cannot detect failures where variables are similar but geographical context differs; results depend on feature selection and importance measures."
     },
     {
       "id": "10.1038/s41467-022-29838-9",
@@ -1653,7 +1705,9 @@
       "year_label": "2022",
       "override": {
         "page": "2232"
-      }
+      },
+      "note_en": "Examines the data and methods behind machine-learning-generated global maps of ecological variables and asks whether prediction quality can be assessed at global and local scales: geographic bias in training and reference data, overestimation by random cross-validation, and cross-region extrapolation leave the real reliability of these maps in doubt; the authors call for open reference data and complementary assessment from a geostatistical/spatial-extrapolation perspective.",
+      "caveat_en": "A commentary on global mapping, not on small-area interpolation in a single study region; points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.ecolmodel.2021.109692",
@@ -1731,7 +1785,9 @@
       "note": "反对把空间交叉验证当作地图精度评估工具：地图精度（地图上所有位置的预测与真值的接近程度）应该用基于概率样本的设计基准推断来估计，而空间CV估计的是模型对未采样位置的外推误差，其期望随样本的空间分布而变，用它替代概率抽样会得到有偏、不稳定的“精度”。空间CV只适用于模型的比较与选择。",
       "caveat": "立场性/争论性文章；与Roberts、Ploton、Meyer等的观点构成一组对照，应并列引用，不能单独引用来否定空间CV。要点据摘要与通识，未核全文。",
       "cite_year": "2021",
-      "year_label": "2021"
+      "year_label": "2021",
+      "note_en": "Argues against using spatial cross-validation as a map accuracy assessment tool: map accuracy (how close predictions are to truth at all locations on the map) should be estimated by design-based inference from a probability sample, whereas spatial CV estimates the model's extrapolation error at unsampled locations, whose expectation varies with the spatial distribution of samples; substituting it for probability sampling yields biased, unstable 'accuracy'. Spatial CV is only suitable for model comparison and selection.",
+      "caveat_en": "A position/debate piece; it forms a set of contrasts with Roberts, Ploton, Meyer, and others and should be cited alongside them, not alone to dismiss spatial CV. Points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.patter.2023.100804",
@@ -1783,7 +1839,9 @@
       "note": "对17个学科中由数据泄漏导致的可复现性问题做了系统调查：泄漏的形式包括在划分数据前对全部数据做预处理或特征选择、训练集与测试集没有干净分离、重复样本、时间与分组泄漏等；对相关案例的复现显示，修正泄漏后报告的性能普遍大幅下降。作者给出了识别泄漏的检查清单。",
       "caveat": "元科学调查，以被举报的案例为主，不能据此估计所有文献中泄漏的比例。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Systematically surveys reproducibility problems caused by data leakage across 17 disciplines: leakage takes forms such as preprocessing or feature selection on all data before splitting, unclean separation of training and test sets, duplicate samples, and temporal or group leakage; reproducing the relevant cases shows that reported performance generally drops sharply once leakage is fixed. The authors provide a checklist for identifying leakage.",
+      "caveat_en": "A metascience survey based mainly on reported cases; it cannot be used to estimate the prevalence of leakage across the literature."
     },
     {
       "id": "10.48550/arXiv.1609.02907",
@@ -1818,7 +1876,9 @@
       "note": "图卷积网络（GCN）用邻接矩阵的归一化形式对节点特征做逐层传播，得到一阶近似的谱图卷积，在图结构数据上做半监督节点分类：只标注少量节点就能利用整个图的结构；是后续时空图神经网络（如交通预测模型）的基础组件。",
       "caveat": "原始模型是转导式的，依赖固定的图和节点集；本身不包含地理或空间概念，空间关系需要由使用者通过图的构造引入。",
       "cite_year": "2016",
-      "year_label": "2016"
+      "year_label": "2016",
+      "note_en": "Graph convolutional networks (GCNs) propagate node features layer by layer with a normalized adjacency matrix, giving a first-order approximation of spectral graph convolution for semi-supervised node classification on graph-structured data: a few labeled nodes suffice to exploit the structure of the whole graph; it is a building block for later spatiotemporal graph neural networks (such as traffic forecasting models).",
+      "caveat_en": "The original model is transductive and depends on a fixed graph and node set; it contains no geographic or spatial concepts, and spatial relations must be introduced by the user through graph construction."
     },
     {
       "id": "10.48550/arXiv.2402.01444",
@@ -1864,7 +1924,9 @@
       "year_label": "2024",
       "override": {
         "title": "Mission critical – satellite data is a distinct modality in machine learning"
-      }
+      },
+      "note_en": "A position paper: satellite data is a distinct modality for machine learning, not merely an application domain of natural images - it is multispectral, multitemporal, and multisensor, with expensive and biased labels and high-stakes decision settings (agriculture, disasters, climate); directly applying models, benchmarks, and evaluation methods designed for natural images fails, and a dedicated research agenda is needed around the properties of satellite data.",
+      "caveat_en": "A position paper offering an agenda rather than empirical findings; claims are limited to satellite/Earth observation data and do not apply to street-level imagery."
     },
     {
       "id": "10.7717/peerj.5518",
@@ -1970,7 +2032,9 @@
       "note": "提出RFsp框架：用随机森林做空间预测时，把到观测点的缓冲距离作为解释变量，从而把地理邻近效应（空间自相关）显式纳入模型；在数值、二值、多类别和时空变量的示例中，RFsp的交叉验证精度与不同版本的克里金相当且无偏，并且更容易加入其他协变量。",
       "caveat": "基于示例数据集的比较；缓冲距离变量在训练区之外会失效，仍有外推问题；若交叉验证残差仍有空间自相关，说明预测可能有偏。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "Proposes the RFsp framework: when random forests are used for spatial prediction, buffer distances to observation points are added as explanatory variables, explicitly incorporating geographic proximity effects (spatial autocorrelation); in examples with numeric, binary, multi-class, and spatiotemporal variables, RFsp's cross-validation accuracy is comparable to different versions of kriging and unbiased, and it more easily accommodates other covariates.",
+      "caveat_en": "Comparison based on example datasets; buffer-distance variables fail outside the training region, so extrapolation remains an issue; if cross-validation residuals still show spatial autocorrelation, predictions may be biased."
     },
     {
       "id": "10.1109/MGRS.2017.2762307",
@@ -2118,7 +2182,9 @@
       "note": "系统综述截至2017年深度学习在遥感中的应用与资源：按数据类型（高光谱、多光谱、SAR、LiDAR）和任务（场景分类、目标检测、像素级分类与变化检测等）整理数据集、网络与方法；结论是有足够标注数据时深度学习方法优势明显，而标注不足、多传感器多尺度、类内差异大等遥感特有问题仍未解决。",
       "caveat": "综述止于2017年，不包含Transformer与基础模型；各方法的数据集与评价口径不同，不能据此比较具体方法的优劣。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Systematically reviews deep learning in remote sensing up to 2017 and its resources: it organizes datasets, networks, and methods by data type (hyperspectral, multispectral, SAR, LiDAR) and task (scene classification, object detection, pixel-level classification, change detection, etc.); it concludes that deep learning is clearly advantageous when sufficient labeled data exist, while remote-sensing-specific problems such as label scarcity, multisensor/multiscale data, and large intra-class variation remain unresolved.",
+      "caveat_en": "The review ends in 2017 and excludes Transformers and foundation models; datasets and evaluation protocols differ across methods, so it cannot be used to compare specific methods."
     },
     {
       "id": "10.1007/978-3-319-24574-4_28",
@@ -2184,7 +2250,9 @@
       "override": {
         "title": "U-Net: Convolutional networks for biomedical image segmentation",
         "container": "Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015 (Lecture Notes in Computer Science 9351)"
-      }
+      },
+      "note_en": "U-Net consists of a contracting path and a symmetric expanding path, using skip connections to concatenate low-level localization features with upsampled high-level semantic features, achieving both context and precise pixel-level localization in a fully convolutional network; with data augmentation it trains end to end from very few labeled images, and it is the base architecture most often borrowed for remote-sensing semantic segmentation.",
+      "caveat_en": "The original work targets 2D biomedical images (cell segmentation); direct use in remote sensing requires handling multiband, multiscale, and large imagery, and it does not model multitemporal information."
     },
     {
       "id": "10.1109/CVPR.2009.5206848",
@@ -2308,7 +2376,9 @@
             "given": "Fei-Fei"
           }
         ]
-      }
+      },
+      "note_en": "Built ImageNet, a large-scale image database organized by the WordNet noun hierarchy, with tens of thousands of categories (about 22,000) and millions of labeled images, annotated through crowd-sourcing; it and the recognition competitions derived from it established the paradigm of large-scale labeled data plus unified benchmark competitions driving progress, and it is the most common pretraining and comparison source for remote-sensing foundation models.",
+      "caveat_en": "A database paper, not a methods paper; its content is everyday photos rather than remote-sensing imagery, and its class distribution and geographic bias do not apply to remote sensing."
     },
     {
       "id": "10.52202/068431-0015",
@@ -2442,7 +2512,9 @@
       "note": "SatMAE把掩码自编码器预训练扩展到多光谱、多时相卫星影像：对不同光谱组和时间戳分别做嵌入，用更大的patch，并在预训练中加入时间顺序预测作为辅助任务；在fMoW等遥感基准上，微调后的表现优于ImageNet预训练和此前的遥感自监督方法。",
       "caveat": "预训练以fMoW（中分辨率多光谱）为主；优势大小随下游任务和标注量而变化。要点据摘要与通识，未核全文。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "SatMAE extends masked autoencoder pretraining to multispectral, multitemporal satellite imagery: it embeds spectral groups and timestamps separately, uses larger patches, and adds temporal order prediction as an auxiliary pretraining task; on remote-sensing benchmarks such as fMoW, fine-tuned performance exceeds ImageNet pretraining and earlier remote-sensing self-supervised methods.",
+      "caveat_en": "Pretraining is mainly on fMoW (moderate-resolution multispectral); the size of the advantage varies with downstream task and label budget. Points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1109/tpami.2024.3362475",
@@ -2720,7 +2792,9 @@
       "note": "SpectralGPT是面向光谱遥感影像的基础模型：用3D生成式Transformer做自监督预训练，以3D分词耦合空间与光谱、多目标重建捕捉光谱序列模式，并在约一百万幅光谱影像上渐进式训练（模型超过6亿参数）；微调后在多项下游任务上显著优于从头训练和非光谱预训练模型。",
       "caveat": "以光学光谱数据为主；下游评估限于作者选定的任务，不等于在任意地区和传感器上可用。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "SpectralGPT is a foundation model for spectral remote-sensing imagery: it uses a 3D generative Transformer for self-supervised pretraining, 3D tokenization to couple spatial and spectral information, multi-objective reconstruction to capture spectral sequence patterns, and progressive training on about one million spectral images (over 600 million parameters); after fine-tuning it significantly outperforms training from scratch and non-spectral pretrained models on several downstream tasks.",
+      "caveat_en": "Mainly optical spectral data; downstream evaluation is limited to tasks chosen by the authors and does not imply usability in any region or sensor."
     },
     {
       "id": "10.48550/arXiv.2403.15356",
@@ -2787,7 +2861,9 @@
       "note": "DOFA受神经可塑性启发，用波长条件化的动态超网络让同一模型处理五种不同卫星传感器（不同空间分辨率、光谱范围与波段数）的输入；在多种模态上持续预训练后，在多项下游任务上达到当时最优，并能泛化到训练中未见过的模态。",
       "caveat": "以arXiv预印本注册；实验规模与任务由作者选定，跨传感器的实际泛化仍需更多验证。要点据摘要，未核全文。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "Inspired by neural plasticity, DOFA uses a wavelength-conditioned dynamic hypernetwork so that one model can handle inputs from five different satellite sensors (differing in spatial resolution, spectral range, and band count); after continued pretraining on multiple modalities it achieves state-of-the-art results on several downstream tasks and generalizes to modalities unseen in training.",
+      "caveat_en": "Registered as an arXiv preprint; experimental scale and tasks are chosen by the authors, and real cross-sensor generalization needs further validation. Points draw on the abstract, not a full-text check."
     },
     {
       "id": "10.48550/arXiv.2310.18660",
@@ -2945,7 +3021,9 @@
       "note": "介绍IBM与NASA合作的Prithvi：在超过1TB的HLS（Harmonized Landsat Sentinel-2）多光谱影像上预训练的Transformer基础模型，并提出高效的预训练—微调框架；微调后用于多时相云缺口填补、洪水制图、火烧迹地分割和作物分割等任务，相比随机初始化能加快收敛，并与当时最优方法相当。",
       "caveat": "预印本；数据为30米级HLS中分辨率影像；下游任务有限，基础模型在小样本任务上的优势并不总是成立。要点据摘要，未核全文。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Introduces Prithvi, an IBM-NASA collaboration: a Transformer foundation model pretrained on more than 1 TB of HLS (Harmonized Landsat Sentinel-2) multispectral imagery, with an efficient pretraining-fine-tuning framework; after fine-tuning it is used for multitemporal cloud-gap filling, flood mapping, burn-scar segmentation, and crop segmentation, converging faster than random initialization and matching state-of-the-art methods.",
+      "caveat_en": "A preprint; data are 30 m HLS moderate-resolution imagery; downstream tasks are limited, and the foundation-model advantage on small-sample tasks does not always hold. Points draw on the abstract, not a full-text check."
     },
     {
       "id": "10.52202/075280-2223",
@@ -3178,7 +3256,9 @@
       "year_label": "2023",
       "override": {
         "title": "GEO-Bench: Toward foundation models for Earth monitoring"
-      }
+      },
+      "note_en": "GEO-Bench is a standardized benchmark for Earth-monitoring foundation models: it selects and harmonizes public datasets into six classification and six segmentation tasks, with rigorous evaluation and reporting protocols, and reports results for 20 baseline models so that different remote-sensing foundation models can be compared reliably and reproducibly.",
+      "caveat_en": "The benchmark covers only classification and segmentation; ranking on it does not equal practical usability for a specific region or product."
     },
     {
       "id": "10.1080/13658816.2021.2004602",
@@ -3406,7 +3486,9 @@
       "note": "系统综述位置编码（location encoding）——把一个点位置映射为机器学习模型可用向量的过程：按输入和编码方式分类，从是否参数化、多尺度、保距、感知方向四个维度比较，并证明现有位置编码器可以统一在一个形式化框架下；位置编码是GeoAI中处理点、折线、多边形等空间数据的基础步骤。",
       "caveat": "综述止于2021年前后，未覆盖之后基于卫星影像学习位置嵌入的方法；不涉及位置编码的地理可解释性。",
       "cite_year": "2022",
-      "year_label": "2022"
+      "year_label": "2022",
+      "note_en": "Systematically reviews location encoding - the process of mapping a point location to a vector usable by machine-learning models: it classifies inputs and encoding methods, compares them on four dimensions (parameterization, multiscale, distance-preserving, orientation-aware), and shows that existing location encoders can be unified in one formal framework; location encoding is a basic step for handling spatial data such as points, polylines, and polygons in GeoAI.",
+      "caveat_en": "The review ends around 2021 and does not cover later methods that learn location embeddings from satellite imagery; it does not address the geographic interpretability of location encodings."
     },
     {
       "id": "10.48550/arXiv.2003.00824",
@@ -3457,7 +3539,9 @@
       "note": "Space2Vec受哺乳动物网格细胞的多尺度周期性位置表征启发，用多尺度位置编码器同时编码地点的绝对位置和空间上下文；在POI类型预测和借助地理位置的图像分类两项任务上，多尺度表征优于单尺度的网格编码和简单坐标特征。",
       "caveat": "评估限于其两项下游任务与数据；要点据摘要，未核全文。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Inspired by the multiscale periodic location representation of mammalian grid cells, Space2Vec uses a multiscale location encoder to encode both the absolute position and spatial context of a place; on POI-type prediction and image classification with geographic location, multiscale representation outperforms single-scale grid coding and simple coordinate features.",
+      "caveat_en": "Evaluation is limited to its two downstream tasks and datasets; points draw on the abstract, not a full-text check."
     },
     {
       "id": "10.1145/2629592",
@@ -3547,7 +3631,9 @@
       "note": "城市计算的奠基性综述：把城市计算定义为用城市中无处不在的感知数据（交通流、手机、环境监测等）解决交通、环境、能耗和城市规划等城市问题的过程，提出从感知、数据管理、分析到应用服务的分层框架，并强调跨领域的数据融合是难点。",
       "caveat": "框架性综述，不涉及具体预测模型的性能；要点据通识，未核全文。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "A foundational survey of urban computing: it defines urban computing as the process of using ubiquitous urban sensing data (traffic flows, mobile phones, environmental monitoring, etc.) to address urban problems in transportation, environment, energy, and urban planning; it proposes a layered framework from sensing and data management to analytics and applications/services, and stresses cross-domain data fusion as a key difficulty.",
+      "caveat_en": "A framing survey that does not assess specific prediction models; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1145/2743025",
@@ -3589,7 +3675,9 @@
       "note": "综述轨迹数据挖掘的整体框架：从GPS轨迹中先推断停留点/停留区域，再围绕轨迹做模式挖掘（聚类、同行、频繁路径）、分类、异常检测和序列模式挖掘，最终服务于基于位置的社会网络、智能交通和城市规划等应用。",
       "caveat": "综述止于2015年，对深度序列模型覆盖有限；要点据通识，未核全文。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Reviews the overall framework of trajectory data mining: it first infers stay points/stay regions from GPS trajectories, then performs pattern mining (clustering, co-travel, frequent paths), classification, anomaly detection, and sequential pattern mining on trajectories, ultimately serving applications such as location-based social networks, intelligent transportation, and urban planning.",
+      "caveat_en": "The review ends in 2015 with limited coverage of deep sequence models; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1609/aaai.v31i1.10735",
@@ -3654,7 +3742,9 @@
       "year_label": "2017",
       "override": {
         "page": "3355-3361"
-      }
+      },
+      "note_en": "ST-ResNet uses residual convolutional networks to predict end-to-end the inflow and outflow of people for each urban region in the next time step: cascaded convolutions model temporal closeness, periodicity, and trend dependencies separately, their outputs are dynamically aggregated, and external factors such as weather and holidays are fused in; it outperforms prior methods on real taxi and bike data from Beijing.",
+      "caveat_en": "It predicts flows aggregated by region, not individual trajectories; it relies on large amounts of historical data and has limited modeling of sudden events and extremes."
     },
     {
       "id": "10.48550/arXiv.1707.01926",
@@ -3697,7 +3787,9 @@
       "note": "DCRNN把交通预测建模为有向图上的扩散过程：用双向随机游走定义的扩散图卷积捕捉空间依赖，用带计划采样的序列到序列编码器—解码器捕捉时间依赖；在洛杉矶公路和湾区高速公路两个真实数据集上优于多种基线。",
       "caveat": "需要预定义的路网图，长期预测精度会衰减，对事件等外生因素建模有限；以arXiv版注册（ICLR 2018）。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "DCRNN models traffic forecasting as a diffusion process on a directed graph: diffusion graph convolution defined by bidirectional random walks captures spatial dependence, and a sequence-to-sequence encoder-decoder with scheduled sampling captures temporal dependence; it outperforms several baselines on two real datasets, Los Angeles highways and the Bay Area freeways.",
+      "caveat_en": "Requires a predefined road-network graph, long-horizon accuracy decays, and modeling of exogenous factors such as events is limited; registered as the arXiv version (ICLR 2018)."
     },
     {
       "id": "10.24963/ijcai.2018/505",
@@ -3777,7 +3869,9 @@
       "note": "STGCN完全由时空卷积块构成——交替的图卷积捕捉空间依赖、门控时间卷积捕捉时间依赖——不使用循环单元，因此参数更少、训练更快；在多个真实交通数据集上持续优于当时的基线。",
       "caveat": "需要给定的图结构；对长时依赖和突发事件的处理有限。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "STGCN is composed entirely of spatiotemporal convolutional blocks - alternating graph convolutions for spatial dependence and gated temporal convolutions for temporal dependence - with no recurrent units, so it has fewer parameters and trains faster; it consistently outperforms the baselines of the time on several real traffic datasets.",
+      "caveat_en": "Requires a given graph structure; handling of long-range dependencies and sudden events is limited."
     },
     {
       "id": "10.1109/tkde.2023.3333824",
@@ -3929,7 +4023,9 @@
       "note": "综述面向城市计算预测任务的时空图神经网络（STGNN）：梳理时空图数据的构造方法和主流架构（图神经网络与各种时间学习模块的组合），按交通、环境、气候、公共安全、医疗等应用领域整理具体预测任务，并讨论可解释性、可扩展性、不确定性等挑战。",
       "caveat": "综述，不提供统一基准；不同论文的数据集划分和预处理不一致，所引性能数字不可直接比较。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "Reviews spatiotemporal graph neural networks (STGNNs) for urban computing prediction tasks: it covers construction methods for spatiotemporal graph data and mainstream architectures (graph neural networks combined with various temporal learning modules), organizes specific prediction tasks by application area such as traffic, environment, climate, public safety, and healthcare, and discusses challenges including interpretability, scalability, and uncertainty.",
+      "caveat_en": "A survey without a unified benchmark; dataset splits and preprocessing differ across papers, so the reported performance numbers are not directly comparable."
     },
     {
       "id": "10.1145/2339530.2339561",
@@ -4006,7 +4102,9 @@
       "year_label": "2012",
       "override": {
         "container": "Proceedings of the 18th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
-      }
+      },
+      "note_en": "Proposes automatically discovering functionally distinct urban regions from human mobility and POIs: after dividing the city into regions, it jointly uses within-region POI distributions and between-region human flows (taxi trajectories) to embed regions into a low-dimensional functional space and cluster them, assigning functional labels such as residential, commercial, and educational; validated on Beijing data.",
+      "caveat_en": "Based on taxi and POI data from a single city (Beijing); the functional division depends on the preset regional granularity."
     },
     {
       "id": "10.7551/mitpress/9399.001.0001",
@@ -4044,7 +4142,9 @@
       "note": "主张城市科学要以网络和流而不是位置为中心：城市是由人的相互作用构成的系统，形态、规模与标度都源于这些相互作用，距离、密度和通达性等测度必须围绕流与连接来定义；为城市计算提供了“关系比位置更根本”的理论视角。",
       "caveat": "理论性专著，不涉及具体预测模型；案例多来自西方城市。",
       "cite_year": "2013",
-      "year_label": "2013"
+      "year_label": "2013",
+      "note_en": "Argues that urban science should be centered on networks and flows rather than locations: cities are systems constituted by human interactions, and form, size, and scaling all arise from these interactions, so measures such as distance, density, and accessibility must be defined around flows and connections; this provides urban computing with the theoretical view that relations are more fundamental than locations.",
+      "caveat_en": "A theoretical monograph that does not address specific prediction models; its cases come mostly from Western cities."
     },
     {
       "id": "10.1007/bf01936872",
@@ -4082,7 +4182,9 @@
       "note": "时间地理学的奠基文献：批评区域科学只见群体不见个人，主张追踪个体在时间与空间中的路径；人的活动受三类约束——能力约束（能做什么）、组合约束（必须与谁、什么资源在时空上结合才能活动）和权威约束（制度与规范的限制），个体一天中可行的活动路径因此非常有限。",
       "caveat": "概念框架而非定量模型；当时未考虑信息通信技术带来的“虚拟共存”，对远程活动的适用性需要扩展。要点据通识，未核全文。",
       "cite_year": "1970",
-      "year_label": "1970"
+      "year_label": "1970",
+      "note_en": "The founding text of time geography: it criticizes regional science for seeing groups but not individuals and argues for tracing individual paths through time and space; human activity is constrained by three types of constraints - capability (what one can do), coupling (which people and resources must be combined in time and space), and authority (institutional and normative limits) - so the feasible activity paths available to an individual in a day are very limited.",
+      "caveat_en": "A conceptual framework, not a quantitative model; it predates ICT-enabled 'virtual coexistence', and its applicability to remote activities requires extension. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1080/02693799108927856",
@@ -4123,7 +4225,9 @@
       "year_label": "1991",
       "override": {
         "container": "International Journal of Geographical Information Systems"
-      }
+      },
+      "note_en": "Introduces the space-time prism from time geography into GIS to measure accessibility: an individual's true accessibility is the set of opportunities reachable under a given origin, destination, and time budget (the feasible opportunity set), and Miller gives a method to compute this set under prism constraints in a network, making individual-level accessibility operational.",
+      "caveat_en": "Assumes fixed travel times and a known network; does not address real-time traffic or individual preferences."
     },
     {
       "id": "10.1111/0033-0124.00158",
@@ -4168,7 +4272,9 @@
       "year_label": "1999",
       "override": {
         "title": "Gender and individual access to urban opportunities: A study using space–time measures"
-      }
+      },
+      "note_en": "Uses individual activity diaries and space-time measures in GIS to study gender and access to urban opportunities: with data from Columbus, USA, it finds that women are more constrained in time by household responsibilities and have smaller everyday activity spaces and fewer reachable opportunities; it argues that accessibility measures based on individual space-time constraints reveal differences invisible to traditional zone-based measures.",
+      "caveat_en": "A sample from one city in a specific year; findings cannot be extrapolated directly to other cultural and transport contexts. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.jtrangeo.2003.10.005",
@@ -4218,7 +4324,9 @@
       "note": "综述可达性的概念与测度：可达性由土地利用（机会的空间分布）、交通（出行时间/成本）、时间（机会的开放时间和个人时间预算）和个人（能力、需求）四个部分决定；现有的基础设施、区位、个人和效用四类测度各只强调其中一部分，评估土地使用与交通战略时应根据目的选择测度并说明其局限。",
       "caveat": "综述；没有唯一“正确”的可达性指标，选择取决于评估目的。",
       "cite_year": "2004",
-      "year_label": "2004"
+      "year_label": "2004",
+      "note_en": "Reviews the concept and measures of accessibility: accessibility is determined by four components - land use (spatial distribution of opportunities), transport (travel time/cost), time (opening hours of opportunities and personal time budgets), and individual (abilities, needs); existing infrastructure-based, location-based, person-based, and utility-based measures each emphasize only part of this, so evaluations of land-use and transport strategies should choose measures according to purpose and state their limitations.",
+      "caveat_en": "A review; there is no single 'correct' accessibility metric, and choice depends on the purpose of evaluation."
     },
     {
       "id": "10.1080/01944365908978307",
@@ -4256,7 +4364,9 @@
       "note": "提出把可达性作为土地利用模型的核心变量：一个区位被开发的程度取决于它相对于城市其他部分的可达性，而可达性可以用各区位的机会规模按出行时间衰减加权来度量（即重力模型的形式）；用都市区的数据说明可达性如何塑造居住与商业分布。",
       "caveat": "概念与实证都较粗略；后续的城市经济学与交通模型对其作了大量修正。要点据通识，未核全文。",
       "cite_year": "1959",
-      "year_label": "1959"
+      "year_label": "1959",
+      "note_en": "Proposes accessibility as the core variable of land-use models: how much a location is developed depends on its accessibility relative to the rest of the city, and accessibility can be measured by weighting the size of opportunities at each location by travel-time decay (i.e., a gravity-model form); metropolitan data illustrate how accessibility shapes residential and commercial distribution.",
+      "caveat_en": "Both concept and empirics are coarse; later urban economics and transport models revised it extensively. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1126/science.1177170",
@@ -4361,7 +4471,9 @@
       "note": "分析1000万匿名手机用户的长时段记录，发现个体移动高度规律：用户大部分时间在少数几个常去地点之间往返，用信息论度量出的移动可预测性上限平均约93%，且与出行距离、人口密度、性别、年龄等基本无关。",
       "caveat": "可预测性是群体层面的统计上限，不等于能准确预测每个人的具体位置；数据为基站级的手机用户记录，对其他人群和传感器不一定适用。",
       "cite_year": "2010",
-      "year_label": "2010"
+      "year_label": "2010",
+      "note_en": "Analyzes long-term records of 10 million anonymized mobile phone users and finds individual mobility is highly regular: users spend most time shuttling among a few frequently visited places, and the information-theoretic upper bound on mobility predictability averages about 93%, essentially independent of travel distance, population density, gender, age, and other factors.",
+      "caveat_en": "Predictability is a population-level statistical upper bound, not a claim that each person's specific location can be predicted accurately; data are cellular-tower-level phone records and may not apply to other populations and sensors."
     },
     {
       "id": "10.1038/nature10856",
@@ -4435,7 +4547,9 @@
       "note": "提出辐射模型预测地点间的人口流动：只输入各地人口分布，不需要拟合参数——从某地出发的人会被离它最近、且比它“更有吸引力”的机会截留，因此两地间的流量取决于两地之间的人口分布；在美国的通勤和迁移数据上，它与观测的吻合度优于需要拟合的重力模型，并能再现长距离流动。",
       "caveat": "模型不含距离衰减、收入差异和交通成本等显式因素，后续有大量扩展；验证基于美国数据。",
       "cite_year": "2012",
-      "year_label": "2012"
+      "year_label": "2012",
+      "note_en": "Proposes the radiation model for predicting population flows between locations: it takes only the population distribution as input and has no fitted parameters - people leaving a place are intercepted by the nearest opportunities that are more attractive than the origin, so flow between two places depends on the population distribution between them; on US commuting and migration data it fits observations better than a gravity model requiring fitting and reproduces long-distance flows.",
+      "caveat_en": "The model contains no explicit distance decay, income differences, or transport costs and has many later extensions; validation uses US data."
     },
     {
       "id": "10.1016/j.physrep.2018.01.001",
@@ -4589,7 +4703,9 @@
       "note": "综述人类移动的统计规律与模型：个体移动呈现高度规律性（探索与回归两种模式、反复回访常去地点），行程距离具有重尾分布且存在个体间差异；文章梳理了重力模型、辐射模型、探索—优先访问模型等，并讨论这些规律在交通、流行病传播和城市规划中的应用。",
       "caveat": "综述；所依据的数据多来自手机和GPS记录，存在采样与测量偏差。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "Reviews statistical regularities and models of human mobility: individual movement is highly regular (exploration and return modes, repeated visits to familiar places), trip distances are heavy-tailed with individual differences; the article surveys gravity models, radiation models, exploration-preferential-return models, and discusses applications to transportation, epidemic spread, and urban planning.",
+      "caveat_en": "A review; underlying data come mostly from mobile phone and GPS records and carry sampling and measurement biases."
     },
     {
       "id": "10.1007/s10708-007-9111-y",
@@ -4627,7 +4743,9 @@
       "note": "提出“公民作为传感器”的视角：普通人借助带GPS和联网的设备，能够自发地创建、汇编和分发地理信息（志愿地理信息，VGI），这是对由权威机构垄断的地理信息生产方式的重大转变；VGI既有独特的价值（局部知识、现势性、覆盖广），也带来质量、覆盖不均和制度上的挑战。",
       "caveat": "评论性/纲领性文章，不含质量评估的实证。",
       "cite_year": "2007",
-      "year_label": "2007"
+      "year_label": "2007",
+      "note_en": "Proposes the 'citizens as sensors' perspective: ordinary people with GPS-enabled networked devices can spontaneously create, assemble, and disseminate geographic information (volunteered geographic information, VGI), a major shift from geographic information production monopolized by authoritative agencies; VGI offers distinctive value (local knowledge, currency, broad coverage) but also brings challenges of quality, uneven coverage, and institutions.",
+      "caveat_en": "A commentary/programmatic article with no empirical quality assessment."
     },
     {
       "id": "10.1016/j.spasta.2012.03.002",
@@ -4677,7 +4795,9 @@
       "note": "讨论VGI的质量保证问题：沿袭官方地理信息的质量维度（位置精度、属性精度、完整性、逻辑一致性、现势性等），提出三条路径——与权威数据对比、依靠贡献者社群的同行评审与声誉机制、以及从贡献者的行为模式推断数据质量。",
       "caveat": "概念性讨论；要点据摘要与通识，未核全文。",
       "cite_year": "2012",
-      "year_label": "2012"
+      "year_label": "2012",
+      "note_en": "Discusses quality assurance for VGI: following the quality dimensions of official geographic information (positional accuracy, attribute accuracy, completeness, logical consistency, currency, etc.), it proposes three approaches - comparison with authoritative data, peer review and reputation mechanisms in contributor communities, and inferring data quality from contributor behavior patterns.",
+      "caveat_en": "A conceptual discussion; points draw on the abstract and general knowledge, not a full-text check."
     },
     {
       "id": "10.1068/b35097",
@@ -4722,7 +4842,9 @@
       "year_label": "2010",
       "override": {
         "title": "How good is volunteered geographical information? A comparative study of OpenStreetMap and Ordnance Survey datasets"
-      }
+      },
+      "note_en": "The first systematic empirical study of VGI quality: comparing OpenStreetMap with Ordnance Survey (OS) data in England, it finds OSM positional accuracy is high (about 6 m mean difference from OS records) and about 80% of motorway objects coincide, but completeness varies greatly - in four years OSM covered only about 29% of England, with cities far better than rural areas.",
+      "caveat_en": "Based on England data around 2008; OSM has improved greatly since, and conclusions apply only to the compared features such as roads."
     },
     {
       "id": "10.1111/tgis.12073",
@@ -4796,7 +4918,9 @@
       "note": "提出不依赖参考数据集的“内在质量”评估框架：只用OSM数据自身的历史（版本数、编辑次数、贡献者数量、标签完整性等）构造25个以上的方法和指标，从而在没有权威数据可比的情况下也能对任意地区的OSM质量做出近似判断。",
       "caveat": "内在指标只是质量的间接代理，与真实精度的关系需要校验；框架针对OSM的数据模型。",
       "cite_year": "2014",
-      "year_label": "2014"
+      "year_label": "2014",
+      "note_en": "Proposes an intrinsic quality assessment framework that needs no reference dataset: it uses only the history of the OSM data itself (version count, edit count, number of contributors, tag completeness, etc.) to construct more than 25 methods and indicators, allowing approximate judgment of OSM quality in any region even without authoritative data for comparison.",
+      "caveat_en": "Intrinsic indicators are only indirect proxies for quality and their relation to true accuracy needs validation; the framework targets the OSM data model."
     },
     {
       "id": "10.1016/j.compenvurbsys.2017.05.004",
@@ -4834,7 +4958,9 @@
       "note": "OSMnx是一个Python库：从OpenStreetMap下载任意地区的街道网络（以及建筑、兴趣点等其他要素），投影并拓扑校正为图模型，简化路网，计算路口密度、街区长度、方向熵等形态指标并可视化；使大规模、可复现的街道网络研究变得简单。",
       "caveat": "工具论文；结果依赖OSM数据质量和网络简化的设定，简化会改变部分统计量。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "OSMnx is a Python library that downloads street networks (and other features such as buildings and points of interest) for any region from OpenStreetMap, projects and topologically corrects them into a graph model, simplifies road networks, computes morphological indicators such as intersection density, block length, and orientation entropy, and visualizes them; it makes large-scale, reproducible street-network research easy.",
+      "caveat_en": "A tool paper; results depend on OSM data quality and network simplification settings, and simplification changes some statistics."
     },
     {
       "id": "10.1006/knac.1993.1008",
@@ -4872,7 +4998,9 @@
       "note": "本体工程的早期方法论文献：提出“本体是对概念化的明确规格说明”这一定义，并主张用与具体表示语言无关的方式设计本体，再翻译到Ontolingua、一阶逻辑等实现语言，以保证本体可以复用和移植。这是后来地理本体与地理语义研究的基础。",
       "caveat": "面向知识工程的一般方法论，不涉及地理信息的特殊性问题。",
       "cite_year": "1993",
-      "year_label": "1993"
+      "year_label": "1993",
+      "note_en": "An early ontology engineering methods paper: it defines an ontology as an explicit specification of a conceptualization and argues for designing ontologies independently of a particular representation language, then translating them into implementation languages such as Ontolingua or first-order logic, so that ontologies can be reused and ported. This is a foundation for later geographic ontology and geosemantics research.",
+      "caveat_en": "General knowledge-engineering methodology that does not address the specificities of geographic information."
     },
     {
       "id": "10.1007/11496168_1",
@@ -4913,7 +5041,9 @@
       "year_label": "2005",
       "override": {
         "container": "Journal on Data Semantics III (Lecture Notes in Computer Science 3534)"
-      }
+      },
+      "note_en": "Discusses three basic questions of geospatial semantics: why it is needed (different disciplines and communities understand the same geographic concept differently, requiring semantic interoperability), what it is about (the objects of semantics are conceptualizations in people's minds, not data themselves), and how to do it (through ontologies, conceptual systems, and links to natural language); it argues for grounding geographic information semantics in everyday language and human cognition.",
+      "caveat_en": "A conceptual review without operational engineering standards; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/1467-9671.00109",
@@ -4987,7 +5117,9 @@
       "note": "提出本体驱动的GIS架构（ODGIS）：把本体作为系统的组成部分（像数据库一样），不同层级和不同领域的本体各自描述一类信息社群的概念化，用户通过浏览本体了解系统中的知识，不同来源的地理信息（如遥感影像与矢量GIS数据）据此在语义层面上集成，而不依赖具体的表示形式。",
       "caveat": "架构设想性的论文，实现案例有限；不涉及后续的机器学习方法。",
       "cite_year": "2002",
-      "year_label": "2002"
+      "year_label": "2002",
+      "note_en": "Proposes an ontology-driven GIS architecture (ODGIS): ontologies become system components (like databases), with ontologies at different levels and domains describing the conceptualizations of different information communities; users browse ontologies to understand the knowledge in the system, and geographic information from different sources (such as remote-sensing imagery and vector GIS data) is integrated at the semantic level independently of representation format.",
+      "caveat_en": "An architectural vision paper with limited implementation cases; it does not cover later machine-learning methods."
     },
     {
       "id": "10.1080/13658816.2019.1684500",
@@ -5101,7 +5233,9 @@
       "note": "把GeoAI定义为“空间显式”的人工智能技术：模型必须在问题定义和结构中显式体现空间依赖、空间异质性和尺度，而不是把空间数据当作普通表格喂给现成模型；文章讨论GeoAI在地理知识发现中的前景以及可解释性、数据偏差等挑战。",
       "caveat": "期刊专栏的纲领性短文，提出研究议程而非实证结论。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Defines GeoAI as spatially explicit artificial intelligence: models must explicitly embody spatial dependence, spatial heterogeneity, and scale in problem formulation and structure rather than feeding spatial data as ordinary tables into off-the-shelf models; the article discusses the promise of GeoAI for geographic knowledge discovery and challenges such as interpretability and data bias.",
+      "caveat_en": "A programmatic short piece in a journal column that proposes a research agenda rather than empirical findings."
     },
     {
       "id": "10.5311/josis.2020.20.658",
@@ -5142,7 +5276,9 @@
       "year_label": "2020",
       "override": {
         "page": "71-77"
-      }
+      },
+      "note_en": "Positions GeoAI as an emerging spatial analysis framework for data-intensive GIScience: it uses machine learning and high-performance computing for scalable processing and intelligent analysis of geographic big data; it proposes a three-pillar view of GeoAI and two methodological threads - data-driven and knowledge-driven - and identifies their integration as the way forward.",
+      "caveat_en": "An overview article without concrete method details; points draw on the abstract, not a full-text check."
     },
     {
       "id": "10.1145/3653070",
@@ -5420,7 +5556,9 @@
       "note": "愿景论文：评估现有基础模型在七个地理空间任务（地理语义、健康地理、城市地理、遥感等）上的表现，发现通用大模型在纯文本任务（地名识别、位置描述识别、时间序列预测等）上零/少样本就能超过专门训练的模型，但在涉及多种数据模态（如POI、栅格）的任务上明显不足；据此论证需要面向地理空间的多模态基础模型。",
       "caveat": "愿景论文，评测任务有限；结论随基础模型快速迭代而变化。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "A vision paper: it evaluates existing foundation models on seven geospatial tasks (geographic semantics, health geography, urban geography, remote sensing, etc.) and finds that general large models can surpass specially trained models with zero/few shots on purely textual tasks (toponym recognition, location description recognition, time-series prediction, etc.), but fall clearly short on tasks involving multiple data modalities (such as POI and raster data); it argues for geospatial multimodal foundation models.",
+      "caveat_en": "A vision paper with limited evaluation tasks; conclusions change as foundation models iterate rapidly."
     },
     {
       "id": "10.48550/arXiv.2310.06213",
@@ -5471,7 +5609,9 @@
       "note": "GeoLLM表明大语言模型内部蕴含可用于地理预测的知识：只用经纬度直接提问效果很差，但把该点附近的OpenStreetMap兴趣点等辅助地理信息写进提示，让LLM生成描述再抽取特征，就能预测人口密度、经济生计等指标，相比最近邻和只用提示信息的基线提升约70%，并达到或超过基于卫星影像的方法。",
       "caveat": "以arXiv版注册（ICLR 2024）；LLM可能“记得”训练数据中的统计值，评估并非完全独立；不能当作独立测量替代实地数据。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "GeoLLM shows that large language models contain knowledge useful for geographic prediction: asking with latitude and longitude alone performs poorly, but adding auxiliary geographic information such as nearby OpenStreetMap points of interest to the prompt and having the LLM generate a description from which features are extracted allows prediction of population density, economic livelihoods, and other indicators, improving on nearest-neighbor and prompt-only baselines by about 70% and matching or exceeding satellite-imagery-based methods.",
+      "caveat_en": "Registered as the arXiv version (ICLR 2024); the LLM may remember statistical values from training data, so evaluation is not fully independent; it cannot replace field data as an independent measurement."
     },
     {
       "id": "10.1109/cvpr52733.2024.02629",
@@ -5596,7 +5736,9 @@
       "year_label": "2024",
       "override": {
         "title": "GeoChat: Grounded large vision-language model for remote sensing"
-      }
+      },
+      "note_en": "GeoChat is a vision-language large model for remote sensing: general VLMs give inaccurate or fabricated answers on remote-sensing imagery, so the authors fine-tune on a self-generated multi-task remote-sensing instruction dataset, enabling image-level and region-level dialogue, scene understanding, and visual question answering, with objects located by spatial coordinates in responses.",
+      "caveat_en": "Based on the LLaVA architecture and limited high-resolution optical imagery; does not support multispectral, SAR, or multitemporal data."
     },
     {
       "id": "10.1145/3589132.3625625",
@@ -5676,7 +5818,9 @@
       "note": "从三方面检验自回归大语言模型的地理能力：探测其记忆的地理坐标、用地理介词测试其地理感知、用多维尺度分析检验其根据城市间距离推断位置的空间推理；结果表明要把文本中的地理信息综合成可用的地理知识，不仅需要更大的模型，也需要更“聪明”的模型。",
       "caveat": "短篇实验论文，评测基于提示；结论随模型更新而变化。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Examines the geographic capabilities of autoregressive LLMs along three lines: probing the geographic coordinates they memorize, testing their geographic awareness with geographic prepositions, and using multidimensional scaling to test spatial reasoning about locations inferred from inter-city distances; results show that turning geographic information in text into usable geographic knowledge requires not only larger but also smarter models.",
+      "caveat_en": "A short experimental paper with prompt-based evaluation; conclusions change as models are updated."
     },
     {
       "id": "10.1080/13658816.2025.2511227",
@@ -5805,7 +5949,9 @@
       "note": "评估大语言模型（GPT-3.5、GPT-4、DeepSeek-R1等）对矢量几何及其拓扑空间关系的理解：以WKT表示把几何送入模型，比较几何嵌入、提示工程和日常语言三种方式；识别两个几何间拓扑关系的平均准确率刚超过0.6，GPT-4少样本提示最高约0.66——说明基础模型可以做部分空间推理，但远未达到可靠程度。",
       "caveat": "限于拓扑关系识别任务和特定模型版本；不能推广为对所有空间推理能力的评估。",
       "cite_year": "2025",
-      "year_label": "2025"
+      "year_label": "2025",
+      "note_en": "Evaluates how LLMs (GPT-3.5, GPT-4, DeepSeek-R1, etc.) understand vector geometries and their topological spatial relations: geometries are passed as WKT, comparing geometric embeddings, prompt engineering, and everyday language; average accuracy in identifying the topological relation between two geometries barely exceeds 0.6, with GPT-4 few-shot prompting highest at about 0.66 - showing foundation models can do some spatial reasoning but are far from reliable.",
+      "caveat_en": "Limited to the topological relation recognition task and specific model versions; cannot be generalized to an assessment of all spatial reasoning abilities."
     },
     {
       "id": "10.48550/arXiv.2402.02680",
@@ -5852,7 +5998,9 @@
       "note": "把“地理偏差”定义为大语言模型在地理空间预测中的系统性误差：LLM 能做出与真值强单调相关的零样本地理评分（Spearman 相关最高约 0.89），但在吸引力、道德、智力等主观话题上给社会经济条件较差的地区（如非洲大部分地区）打的分系统性偏低；作者提出偏差分数来量化这一点，不同模型之间偏差程度差异显著。",
       "caveat": "评估基于模型的评分输出，反映的是训练语料的偏见；偏差分数的定义带有作者的规范性判断。",
       "cite_year": "2024",
-      "year_label": "2024"
+      "year_label": "2024",
+      "note_en": "Defines geographic bias as systematic error of LLMs in geospatial prediction: LLMs can produce zero-shot geographic ratings strongly monotonically correlated with ground truth (Spearman correlation up to about 0.89), but on subjective topics such as attractiveness, morality, and intelligence they systematically rate areas with lower socioeconomic conditions (such as most of Africa) lower; the authors propose a bias score to quantify this, and the degree of bias differs markedly across models.",
+      "caveat_en": "Evaluation is based on model-generated ratings and reflects biases in training corpora; the definition of the bias score involves the authors' normative judgments."
     },
     {
       "id": "10.48550/arXiv.2310.02207",
@@ -5887,7 +6035,9 @@
       "note": "通过分析Llama-2系列模型的内部表征发现，大语言模型学到了关于真实世界空间和时间的线性表征：在世界、美国、纽约市三个空间尺度和三个时间数据集上都能线性解码出地点的经纬度和事件的时间，这种表征对提示变化稳健并在不同实体类型间统一，还存在单独编码空间坐标的“空间神经元”。",
       "caveat": "以arXiv版注册；分析限于Llama-2系列和线性探针方法；存在线性表征不等于模型能可靠地做空间推理。",
       "cite_year": "2023",
-      "year_label": "2023"
+      "year_label": "2023",
+      "note_en": "Analyzing the internal representations of Llama-2 models reveals that LLMs learn linear representations of real-world space and time: latitude/longitude of places and times of events can be linearly decoded at three spatial scales (world, USA, New York City) and on three temporal datasets; these representations are robust to prompt changes and consistent across entity types, and there are spatial neurons that separately encode spatial coordinates.",
+      "caveat_en": "Registered as the arXiv version; analysis is limited to the Llama-2 series and linear probing; having linear representations does not mean the model can reliably perform spatial reasoning."
     },
     {
       "id": "10.48550/arXiv.1706.03762",
@@ -5946,7 +6096,9 @@
       "note": "提出Transformer：完全依靠缩放点积注意力和多头注意力建模序列中任意位置之间的依赖，抛弃循环与卷积，配合位置编码，可高度并行训练；在WMT 2014英德、英法翻译上达到当时最优且训练成本更低，成为此后几乎所有语言模型、视觉Transformer和遥感/地理基础模型的底层架构。",
       "caveat": "面向机器翻译；没有针对空间数据的特殊结构（如球面几何、多尺度），地理应用需要专门的位置编码与多模态融合。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Introduces the Transformer: it models dependencies between any positions in a sequence solely with scaled dot-product attention and multi-head attention, abandoning recurrence and convolution, and trains highly in parallel with positional encoding; it achieves state-of-the-art results on WMT 2014 English-German and English-French translation at lower training cost, becoming the underlying architecture of almost all later language models, vision Transformers, and remote-sensing/geospatial foundation models.",
+      "caveat_en": "Designed for machine translation; it has no special structure for spatial data (such as spherical geometry or multiscale), and geographic applications need dedicated location encoding and multimodal fusion."
     },
     {
       "id": "10.1287/opre.19.6.1363",
@@ -6036,7 +6188,9 @@
       "note": "把应急设施（如消防站）的选址表述为等成本的集合覆盖问题：每个需求点必须被某个设施在规定时间或距离内“覆盖”，目标是设施数量最少；用线性规划求解，出现分数解时加入单一割约束，从而证明运筹学方法可以直接支撑公共服务设施的规划决策。",
       "caveat": "假设覆盖半径固定、需求点与候选点已知、出行时间确定；不考虑排队、容量与随机需求，覆盖标准本身是政策选择。",
       "cite_year": "1971",
-      "year_label": "1971"
+      "year_label": "1971",
+      "note_en": "Formulates emergency facility (such as fire station) siting as an equal-cost set covering problem: every demand point must be covered by some facility within a specified time or distance, and the objective is to minimize the number of facilities; solving by linear programming with a single cut constraint when fractional solutions appear demonstrates that operations research methods can directly support planning decisions for public service facilities.",
+      "caveat_en": "Assumes a fixed coverage radius, known demand and candidate points, and deterministic travel times; ignores queuing, capacity, and stochastic demand, and the coverage standard itself is a policy choice."
     },
     {
       "id": "10.1007/BF01942293",
@@ -6086,7 +6240,9 @@
       "note": "提出最大覆盖选址问题（MCLP）：在设施数量（预算）给定的前提下，选择设施位置使规定距离内被覆盖的需求最大化；当资源不足以覆盖全部需求时，这是比集合覆盖更现实的模型，并给出了线性规划松弛与启发式求解方法，成为医疗、应急与公共服务选址的标准工具。",
       "caveat": "需求集中于点、服务距离固定、无容量约束；目标只计“被覆盖”而忽略覆盖内的服务质量差异。要点据通识，未核全文。",
       "cite_year": "1974",
-      "year_label": "1974"
+      "year_label": "1974",
+      "note_en": "Proposes the maximal covering location problem (MCLP): given a fixed number of facilities (budget), choose facility locations to maximize demand covered within a specified distance; when resources cannot cover all demand this is more realistic than set covering, and the paper gives linear programming relaxation and heuristic solution methods; it became a standard tool for siting health, emergency, and public services.",
+      "caveat_en": "Demand is concentrated at points, service distance is fixed, and there are no capacity constraints; the objective counts only coverage and ignores differences in service quality within coverage. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/S0377-2217(98)00186-6",
@@ -6136,7 +6292,9 @@
       "note": "系统综述战略层面的设施选址模型：按目标分为中位问题（最小化总/平均距离）、中心问题（最小化最大距离）和覆盖问题，再按是否有容量约束、是否考虑动态/随机/竞争环境分类，并讨论精确算法、启发式方法与实际问题之间的差距。",
       "caveat": "1998年的综述，不涉及此后基于机器学习和大数据的选址方法。要点据通识，未核全文。",
       "cite_year": "1998",
-      "year_label": "1998"
+      "year_label": "1998",
+      "note_en": "Systematically reviews strategic facility location models: by objective they are divided into median problems (minimize total/average distance), center problems (minimize maximum distance), and covering problems, then classified by whether capacity constraints exist and whether dynamic/stochastic/competitive environments are considered; it discusses the gap between exact algorithms, heuristics, and practical problems.",
+      "caveat_en": "A 1998 review that does not cover later machine-learning and big-data-based location methods. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1080/13658810600661508",
@@ -6184,7 +6342,9 @@
       "year_label": "2006",
       "override": {
         "title": "GIS-based multicriteria decision analysis: A survey of the literature"
-      }
+      },
+      "note_en": "Reviews the literature combining GIS with multicriteria decision analysis (MCDA): GIS-MCDA converts raster/vector layers into decision criteria and synthesizes them through standardization, weighting (e.g., AHP), and aggregation rules (weighted linear combination, ordered weighted averaging, outranking, etc.) into comprehensive evaluation or suitability maps, widely used for land suitability, siting, and planning; method choice and weights involve subjectivity.",
+      "caveat_en": "A review; there is no 'correct' set of weights and decision rules, and results require sensitivity analysis."
     },
     {
       "id": "10.1016/j.rse.2017.06.031",
@@ -6287,7 +6447,9 @@
       "year_label": "2017",
       "override": {
         "title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone"
-      }
+      },
+      "note_en": "Introduces Google Earth Engine: it combines petabytes of public satellite imagery and geospatial datasets with Google's parallel computing capability, letting users perform global-scale spatiotemporal analysis (such as forest change, surface water dynamics, crop classification) in a browser via JavaScript/Python interfaces, greatly lowering the barrier to planetary-scale analysis.",
+      "caveat_en": "A platform paper that does not address specific model methods; it depends on a commercial cloud platform ecosystem and data licensing, and long-term reproducibility needs attention."
     },
     {
       "id": "10.1371/journal.pone.0107042",
@@ -6374,7 +6536,9 @@
       "note": "提出用随机森林把人口普查单元的总人口拆分到约100米网格的方法：以普查单元为训练样本，用夜间灯光、土地覆盖、建筑物、水体等协变量估计每个像元的相对人口权重，再按普查总数约束分配；经留出普查单元检验，精度优于传统的面积加权和城市生长模型等分区方法，成为WorldPop全球人口格网的基础方法。",
       "caveat": "精度受普查数据质量和协变量分辨率限制；结果是不确定性较大的估计值，不能当作计数。",
       "cite_year": "2015",
-      "year_label": "2015"
+      "year_label": "2015",
+      "note_en": "Proposes using random forests to disaggregate census-unit total population to about 100 m grid cells: census units serve as training samples, covariates such as nighttime lights, land cover, buildings, and water estimate each pixel's relative population weight, which is then allocated subject to census totals; tested on held-out census units, it outperforms traditional areal weighting and urban growth models, and became the basis of WorldPop global population grids.",
+      "caveat_en": "Accuracy is limited by census data quality and covariate resolution; results are estimates with substantial uncertainty and should not be treated as counts."
     },
     {
       "id": "10.1126/science.aaf7894",
@@ -6508,7 +6672,9 @@
       "note": "展示如何用白天的高分辨率卫星影像加少量调查数据预测当地的经济消费与资产：先以夜间灯光作为中间标签训练卷积神经网络提取影像特征，再用调查数据训练回归，并在国家之间迁移；在非洲五个国家，该方法解释的消费变异远高于单独使用夜间灯光。",
       "caveat": "预测的是调查年份的家庭消费/财富指标，不是GDP；精度受调查样本和影像分辨率限制；不能解释为因果。",
       "cite_year": "2016",
-      "year_label": "2016"
+      "year_label": "2016",
+      "note_en": "Shows how daytime high-resolution satellite imagery plus a small amount of survey data can predict local economic consumption and assets: a convolutional neural network is first trained with nighttime lights as an intermediate label to extract image features, then a regression is trained on survey data and transferred across countries; in five African countries the method explains far more variation in consumption than nighttime lights alone.",
+      "caveat_en": "It predicts household consumption/wealth indicators in survey years, not GDP; accuracy is limited by survey samples and image resolution; it is not causal."
     },
     {
       "id": "10.1126/science.abe8628",
@@ -6618,7 +6784,9 @@
       "year_label": "2021",
       "override": {
         "page": "eabe8628"
-      }
+      },
+      "note_en": "Reviews the applications and promise of combining satellite imagery with machine learning for sustainable development: indicators learned from imagery (crop yields, poverty, population, environmental quality) can supplement scarce ground data at low cost, reproducibly, and with global coverage for studying and managing the Sustainable Development Goals; the authors discuss challenges of measurement error, label scarcity, cross-region generalization, and fairness, and call for careful evaluation and open data.",
+      "caveat_en": "A review/outlook; many applications are still at the research stage and remain distant from policy use."
     },
     {
       "id": "10.1073/pnas.1700035114",
@@ -6765,7 +6933,9 @@
       "year_label": "2017",
       "override": {
         "title": "Using deep learning and Google Street View to estimate the demographic makeup of neighborhoods across the United States"
-      }
+      },
+      "note_en": "Uses deep learning to detect cars (model, year, make) in 50 million Google Street View images, then infers neighborhood socioeconomic attributes from associations between car distribution and resident characteristics: for example, if a city has more sedans than pickup trucks, it votes Democratic in the next election with about 88% probability; the method can accurately estimate neighborhood income, race, education, and voting patterns.",
+      "caveat_en": "Reflects association patterns in US cities; car-people associations may not hold in other countries and periods; it is an ecological correlation and cannot be pushed to individuals."
     },
     {
       "id": "10.1073/pnas.1619003114",
@@ -6892,7 +7062,9 @@
       "note": "开发计算机视觉方法，用深度学习按外观质量给街景图像打分，量化美国五个城市社区物理环境随时间的变化；发现教育水平和人口密度能预测社区的改善，初始外观较好的社区改善更多（符合“临界点”理论），靠近市中心和宜人社区的社区改善更多（符合“入侵”理论）。",
       "caveat": "基于美国城市和特定时间窗的街景数据；打分模型反映的是外观印象，与真实投资和居住质量不完全一致。",
       "cite_year": "2017",
-      "year_label": "2017"
+      "year_label": "2017",
+      "note_en": "Develops a computer vision method that scores street-view images for perceived appearance quality with deep learning, quantifying change over time in the physical environment of neighborhoods in five US cities; it finds education level and population density predict neighborhood improvement, initially better-looking neighborhoods improve more (consistent with tipping point theory), and neighborhoods near downtowns and amenity-rich areas improve more (consistent with invasion theory).",
+      "caveat_en": "Based on street-view data from US cities over a specific time window; the scoring model reflects perceived appearance and does not fully match actual investment or living quality."
     },
     {
       "id": "10.1142/s0218488502001648",
@@ -6938,7 +7110,9 @@
       "override": {
         "title": "k-anonymity: A model for protecting privacy",
         "issue": "5"
-      }
+      },
+      "note_en": "Proposes the k-anonymity model: through generalization and suppression, every record in a dataset is made identical to at least k-1 other records on quasi-identifiers (such as ZIP code, birth date, gender), so individuals cannot be uniquely identified; the paper gives a formal definition of k-anonymous tables, algorithms for achieving it, and criteria for judging whether a generalization is minimal.",
+      "caveat_en": "k-anonymity does not prevent homogeneity attacks or background-knowledge attacks (later extended by l-diversity, t-closeness, etc.); it is largely inapplicable to high-dimensional, sparse trajectory data."
     },
     {
       "id": "10.1038/srep01376",
@@ -7015,7 +7189,9 @@
       "year_label": "2013",
       "override": {
         "page": "1376"
-      }
+      },
+      "note_en": "Analyzes mobility metadata from 1.5 million anonymized mobile phone users and finds human trajectories are highly unique: only four spatiotemporal points (at hourly resolution) uniquely characterize 95% of individuals; because of trajectory regularity, conventional anonymization such as coordinate coarsening or hashing does not effectively reduce re-identification risk, so mobility datasets need new privacy frameworks rather than simple de-identification.",
+      "caveat_en": "Based on mobile phone data from a single country; the four-points result depends on the spatiotemporal resolution of the dataset."
     },
     {
       "id": "10.1038/s41467-019-10933-3",
@@ -7082,7 +7258,9 @@
       "year_label": "2019",
       "override": {
         "page": "3069"
-      }
+      },
+      "note_en": "Uses generative models to estimate the success rate of re-identifying individuals in incomplete datasets containing demographic attributes: with US population data, only 15 demographic attributes uniquely re-identify 99.98% of Americans; even when data are severely incomplete (many missing values), re-identification risk remains high, showing that anonymization assumptions based on the data being sparse enough do not hold.",
+      "caveat_en": "Concerns quasi-identifiers in demographic data, not trajectories or location data; conclusions depend on the population distribution of attributes."
     },
     {
       "id": "10.1145/2508859.2516735",
@@ -7159,7 +7337,9 @@
       "year_label": "2013",
       "override": {
         "container": "Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security (CCS '13)"
-      }
+      },
+      "note_en": "Proposes geo-indistinguishability: it generalizes differential privacy to metric spaces by requiring that the ratio of probabilities of the same output at any two locations be bounded by their distance - any location near a point is indistinguishable, protecting precise location without sacrificing coarse-area information; the paper gives a location perturbation mechanism satisfying the property and its application to location-based services.",
+      "caveat_en": "Protects the privacy of location itself, and choosing the privacy parameter and scale trades off utility; it does not address the temporal dimension or composition leakage across repeated queries. This is the ACM CCS 2013 version record."
     },
     {
       "id": "10.1561/0400000042",
@@ -7226,7 +7406,9 @@
       "year_label": "2014",
       "override": {
         "issue": "3–4"
-      }
+      },
+      "note_en": "An authoritative introduction to differential privacy: adding random noise to outputs calibrated to query sensitivity makes the presence or absence of any individual in a dataset barely change the output distribution, providing provable and composable privacy guarantees (ε-differential privacy and (ε, δ)-differential privacy); it systematically covers the Laplace mechanism, exponential mechanism, composition theorems, and machine learning under differential privacy.",
+      "caveat_en": "A theoretical textbook; the trade-off between the privacy budget ε and utility must be set for each application, and it gives no location-data-specific treatment."
     },
     {
       "id": "10.1111/tgis.12305",
@@ -7286,7 +7468,9 @@
       "note": "宣言式文章，主张地理隐私应成为GIScience的核心议题：位置数据高度敏感且难以真正匿名化，而法律保护和行业实践都跟不上；作者呼吁研究者重视位置数据的采集、共享和使用中的伦理，把隐私保护纳入GIS教育与系统设计。",
       "caveat": "观点性文章，不提供具体的技术方案；要点据通识，未核全文。",
       "cite_year": "2018",
-      "year_label": "2018"
+      "year_label": "2018",
+      "note_en": "A manifesto-style article arguing that geographic privacy should be a core issue of GIScience: location data are highly sensitive and hard to truly anonymize, while legal protection and industry practice lag behind; the authors call on researchers to attend to the ethics of collecting, sharing, and using location data and to build privacy protection into GIS education and system design.",
+      "caveat_en": "An opinion article with no concrete technical solutions; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "crampton-2006-introduction-critical",
@@ -7320,7 +7504,9 @@
       "note": "批判制图学导论：地图从来不是中性的工具，而是嵌入权力关系的社会产物，既反映又生产关于空间的知识；文章梳理了批判制图学的思想来源，主张研究谁在制图、为谁制图、地图如何被使用，以及GIS与制图同军事、监视和资本的关系。",
       "caveat": "立场性综述，不涉及具体技术方案；要点据通识，未核全文。",
       "cite_year": "2006",
-      "year_label": "2006"
+      "year_label": "2006",
+      "note_en": "An introduction to critical cartography: maps are never neutral tools but social products embedded in power relations that both reflect and produce knowledge about space; the article traces the intellectual sources of critical cartography and argues for studying who maps, for whom, how maps are used, and how GIS and mapping relate to the military, surveillance, and capital.",
+      "caveat_en": "A position-driven review with no concrete technical solutions; points draw on general knowledge, not a full-text check."
     },
     {
       "id": "1995-ground-truth-social",
@@ -7351,7 +7537,9 @@
       "caveat": "1995年文集，针对的是当时的GIS技术；不能直接用来评价当代GeoAI模型，需要转译。",
       "cite_year": "1995",
       "year_label": "1995",
-      "cite_as": "Pickles"
+      "cite_as": "Pickles",
+      "note_en": "A foundational edited volume of critical GIS: it examines GIS from the perspectives of social theory, ethics, and epistemology, arguing that GIS is not a neutral tool but a technology embedded in specific social, political, and economic contexts; chapters discuss how GIS's objectification, boundaries, and categorization shape understanding of the world, and GIS's role in the military, capital, and governance. It laid the groundwork for later critical GIS, participatory GIS, and GIS ethics research.",
+      "caveat_en": "A 1995 collection aimed at the GIS technology of its time; it cannot be applied directly to contemporary GeoAI models without translation."
     },
     {
       "id": "10.1111/1467-8306.00309",
@@ -7389,7 +7577,9 @@
       "note": "提出“女性主义可视化”：回应女性主义对GIS的批判，主张不必放弃GIS，而可以把它用于表达个体的、日常的、具身的空间经验；文章用三维GIS可视化个体活动空间（结合活动日志与情绪）的案例，说明GIS既能服务权力，也能成为呈现边缘群体经验的工具。",
       "caveat": "方法论文章，案例规模有限；不能推广为对所有GIS实践的辩护。",
       "cite_year": "2002",
-      "year_label": "2002"
+      "year_label": "2002",
+      "note_en": "Proposes feminist visualization: responding to feminist critiques of GIS, it argues that GIS need not be abandoned but can be used to express individual, everyday, embodied spatial experiences; a case using 3D GIS to visualize individual activity spaces (combining activity diaries and emotions) shows that GIS can serve power and also become a tool for representing marginalized groups' experiences.",
+      "caveat_en": "A methodological article with a limited case; it cannot be generalized into a defense of all GIS practice."
     },
     {
       "id": "10.1111/j.1467-8306.2006.00702.x",
@@ -7427,7 +7617,9 @@
       "note": "综述公众参与GIS（PPGIS）的文献并提出分析框架：PPGIS试图把GIS从专家工具变为公众参与空间决策的工具；Sieber指出PPGIS既有政府主导的制度化参与，也有自下而上的草根实践，并梳理了其中的张力——参与由谁定义、谁被排除在外、技术与知识的不对等，以及参与是否真正影响决策。",
       "caveat": "2006年的综述，早于众包与社交媒体时代的VGI；框架是描述性的，不提供参与效果评估的方法。",
       "cite_year": "2006",
-      "year_label": "2006"
+      "year_label": "2006",
+      "note_en": "Reviews the public participation GIS (PPGIS) literature and proposes an analytical framework: PPGIS seeks to turn GIS from an expert tool into a tool for public participation in spatial decision-making; Sieber notes that PPGIS includes both government-led institutionalized participation and bottom-up grassroots practice, and traces tensions over who defines participation, who is excluded, asymmetries in technology and knowledge, and whether participation actually influences decisions.",
+      "caveat_en": "A 2006 review predating crowdsourcing and social-media-era VGI; the framework is descriptive and offers no method for evaluating participation outcomes."
     },
     {
       "id": "heuvelink-1998-error-propagation",
@@ -7457,7 +7649,9 @@
       "note": "系统论述GIS与环境建模中的误差传播：输入数据的不确定性可以用（随机场形式的）误差模型刻画，经过空间操作和模型运算后传递到输出，可用泰勒级数近似或蒙特卡洛模拟来量化；结果对模型运算的非线性和输入误差的空间自相关结构高度敏感。",
       "caveat": "1998年专著，侧重连续型数值误差与确定性环境模型；不涉及分类不确定性、深度学习模型或更新的时空误差方法。",
       "cite_year": "1998",
-      "year_label": "1998"
+      "year_label": "1998",
+      "note_en": "Systematically discusses error propagation in GIS and environmental modeling: uncertainty in input data can be represented by error models (in the form of random fields) and propagated to outputs through spatial operations and model computations, quantified by Taylor-series approximation or Monte Carlo simulation; results are highly sensitive to the nonlinearity of model operations and the spatial autocorrelation structure of input errors.",
+      "caveat_en": "A 1998 monograph focused on continuous numerical errors and deterministic environmental models; it does not cover classification uncertainty, deep learning models, or newer spatiotemporal error methods."
     },
     {
       "id": "10.2307/2332142",
@@ -7499,7 +7693,9 @@
         "page": "17-23"
       },
       "cite_year": "1950",
-      "year_label": "1950"
+      "year_label": "1950",
+      "note_en": "Introduces Moran's I: by standardizing the product of a variable's value and its spatially weighted neighbors' values, it gives an overall measure of whether nearby values are similar, with expectation and variance under the null hypothesis, becoming the standard statistic for testing spatial autocorrelation.",
+      "caveat_en": "Requires a predefined spatial weight matrix, and results are sensitive to weight definition and scale; it is a descriptive/test statistic and does not explain the causes of spatial dependence."
     },
     {
       "id": "10.1111/j.1365-2656.2008.01390.x",
@@ -7561,7 +7757,9 @@
       "note": "把梯度提升树作为生态学的通用方法介绍：用逐步拟合残差的小树集成拟合复杂的非线性关系，用交叉验证确定树数、学习率与树深，并给出变量重要性、偏依赖图等解释工具，与随机森林、GAM 做了比较。",
       "caveat": "生态学教程性质；不讨论空间自相关与空间交叉验证。要点据通识，未核全文。",
       "cite_year": "2008",
-      "year_label": "2008"
+      "year_label": "2008",
+      "note_en": "Introduces gradient boosted trees as a general method for ecology: an ensemble of small trees fitted sequentially to residuals captures complex nonlinear relationships, cross-validation sets the number of trees, learning rate, and tree depth, and interpretation tools such as variable importance and partial dependence plots are provided; compared with random forests and GAMs.",
+      "caveat_en": "An ecology tutorial; it does not discuss spatial autocorrelation or spatial cross-validation. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/jbi.12227",
@@ -7629,7 +7827,9 @@
       "override": {
         "title": "Making better Maxent models of species distributions: Complexity, overfitting and evaluation",
         "year": 2014
-      }
+      },
+      "note_en": "Uses simulated and real species distribution data to compare Maxent complexity settings: default settings tend to overfit (especially with few samples and many variables), degrading prediction when transferred to new regions or periods; tuning should reduce model complexity and evaluation should use independent data, not only within-training-region AUC.",
+      "caveat_en": "Set in species distribution modeling; extension to other spatial prediction tasks requires caution. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1538-4632.1992.tb00261.x",
@@ -7679,7 +7879,9 @@
       "note": "提出 Gi 与 Gi* 统计量：对每个位置检验其邻域内的取值是否显著高于或低于全局均值，从而定位热点与冷点；与 Moran's I 这类全局统计量互补，是热点分析的标准工具。",
       "caveat": "需要设定距离阈值与空间权重；局部统计量之间相互相关，显著性要谨慎解释。",
       "cite_year": "1992",
-      "year_label": "1992"
+      "year_label": "1992",
+      "note_en": "Proposes the Gi and Gi* statistics: for each location they test whether values in its neighborhood are significantly higher or lower than the global mean, thereby locating hot spots and cold spots; complementary to global statistics such as Moran's I, they are a standard tool for hot spot analysis.",
+      "caveat_en": "Requires a distance threshold and spatial weights; local statistics are correlated with one another, so significance must be interpreted cautiously."
     },
     {
       "id": "10.1016/0034-4257(91)90048-b",
@@ -7717,7 +7919,9 @@
       "note": "综述遥感分类结果的精度评估：主张用概率抽样的参考数据构建误差矩阵，报告总体精度、生产者精度与用户精度，并用 Kappa 一类指标考虑偶然一致性；精度评估必须与分类目的相匹配。",
       "caveat": "1991 年的综述；抽样与面积估计方法后来被 Olofsson 等修正。要点据通识，未核全文。",
       "cite_year": "1991",
-      "year_label": "1991"
+      "year_label": "1991",
+      "note_en": "Reviews accuracy assessment of remote-sensing classification: it advocates using probability-sampled reference data to build an error matrix, reporting overall, producer's, and user's accuracy, and using measures such as Kappa to account for chance agreement; accuracy assessment must match the purpose of the classification.",
+      "caveat_en": "A 1991 review; sampling and area estimation methods were later revised by Olofsson and others. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.2307/2986645",
@@ -7758,7 +7962,9 @@
       "year_label": "1954",
       "override": {
         "page": "115-145"
-      }
+      },
+      "note_en": "Proposes Geary's C: it measures spatial autocorrelation by the weighted average of squared differences between values at neighboring locations, with values below 1 indicating positive and above 1 negative autocorrelation; complementary to Moran's I, it is more sensitive to local differences.",
+      "caveat_en": "A global statistic that depends on the definition of spatial weights; it describes association only and does not explain causes. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1201/9781420064254",
@@ -7808,7 +8014,9 @@
       "note": "空间计量经济学的系统教材：从空间权重矩阵出发介绍空间滞后、空间误差与空间杜宾模型的设定与估计，强调系数要分解为直接效应与间接（溢出）效应来解释，不能按普通回归的方式读。",
       "caveat": "教材；以截面数据为主。要点据通识，未核全文。",
       "cite_year": "2009",
-      "year_label": "2009"
+      "year_label": "2009",
+      "note_en": "A systematic spatial econometrics textbook: starting from spatial weight matrices, it introduces specification and estimation of spatial lag, spatial error, and spatial Durbin models, emphasizing that coefficients must be decomposed into direct and indirect (spillover) effects rather than read as in ordinary regression.",
+      "caveat_en": "A textbook focused mainly on cross-sectional data. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1467-9671.2010.01203.x",
@@ -7858,7 +8066,9 @@
       "note": "以法国 OSM 数据为例做外在质量评估：与官方数据对比，考察完整性、位置精度、属性精度、逻辑一致性等维度，发现 OSM 几何精度尚可，但完整性因地区与要素类型差异很大，属性质量参差。",
       "caveat": "针对 2009–2010 年前后的法国数据与当时的 OSM。要点据通识，未核全文。",
       "cite_year": "2010",
-      "year_label": "2010"
+      "year_label": "2010",
+      "note_en": "An extrinsic quality assessment using French OSM data: compared with official data, it examines completeness, positional accuracy, attribute accuracy, and logical consistency, finding that OSM geometry is reasonably accurate but completeness varies greatly by region and feature type, and attribute quality is uneven.",
+      "caveat_en": "Concerns French data around 2009-2010 and OSM of that time. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1538-4632.2005.00575.x",
@@ -7899,7 +8109,9 @@
       "year_label": "2005",
       "override": {
         "year": 2005
-      }
+      },
+      "note_en": "Provides a measure-theoretic foundation for time geography: it formalizes space-time prisms, feasible paths, and reachable opportunities as formal objects and discusses how they are defined and computed in continuous and discrete, planar and network settings, offering a unified framework for individual-level space-time accessibility analysis.",
+      "caveat_en": "A theoretical article with no concrete software implementation. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1038/nature06958",
@@ -7961,7 +8173,9 @@
       "note": "分析十万匿名手机用户半年的记录，发现个体移动距离服从截断的幂律、个体之间高度异质，并可由带探索倾向与偏好返回的随机模型再现；人类移动因此比随机游走更可预测。",
       "caveat": "基于单一运营商的手机数据，距离按基站位置估算。",
       "cite_year": "2008",
-      "year_label": "2008"
+      "year_label": "2008",
+      "note_en": "Analyzes six months of records from 100,000 anonymized mobile phone users and finds individual travel distances follow a truncated power law with strong heterogeneity across individuals, reproducible by a random model with exploration tendency and preferential return; human mobility is therefore more predictable than a random walk.",
+      "caveat_en": "Based on mobile phone data from a single operator, with distances estimated from cellular tower locations."
     },
     {
       "id": "10.1287/opre.12.3.450",
@@ -8003,7 +8217,9 @@
       "note": "提出网络选址的两条基本定理：使加权距离之和最小（p-中位）或最大距离最小（p-中心）的最优解总能在网络节点上找到，从而把连续的选址问题化为离散的组合问题。",
       "caveat": "假设需求与路径确定、网络已知；不含容量约束与随机需求。要点据通识，未核全文。",
       "cite_year": "1964",
-      "year_label": "1964"
+      "year_label": "1964",
+      "note_en": "Proposes two basic theorems of network location: optimal solutions minimizing the sum of weighted distances (p-median) or the maximum distance (p-center) can always be found at network nodes, reducing continuous location problems to discrete combinatorial ones.",
+      "caveat_en": "Assumes deterministic demand and routes and a known network; excludes capacity constraints and stochastic demand. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.24963/ijcai.2019/264",
@@ -8109,7 +8325,9 @@
       "note": "把图卷积与一维扩张因果卷积结合用于交通预测：用自适应邻接矩阵让模型自己学习节点间的隐含依赖，不依赖预先给定的图，并用扩张卷积捕捉长时依赖。",
       "caveat": "以北京与加州 PeMS 交通数据评测；学到的邻接矩阵可解释性有限。要点据通识，未核全文。",
       "cite_year": "2019",
-      "year_label": "2019"
+      "year_label": "2019",
+      "note_en": "Combines graph convolution with one-dimensional dilated causal convolution for traffic forecasting: an adaptive adjacency matrix lets the model learn latent inter-node dependencies without a predefined graph, and dilated convolution captures long-range temporal dependencies.",
+      "caveat_en": "Evaluated on Beijing and California PeMS traffic data; the learned adjacency matrix has limited interpretability. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1467-9671.2006.01023.x",
@@ -8147,7 +8365,9 @@
       "note": "梳理参与式 GIS 的三个批判性议题：参与由谁定义、如何被结构化，技术门槛与知识不对等如何影响参与，以及 PGIS 如何被用来强化或挑战既有的权力关系；主张把 PGIS 放回政治与制度情境中考察。",
       "caveat": "综述止于 2000 年代中期；Web 2.0 与移动端之后的参与式制图未涉及。要点据通识，未核全文。",
       "cite_year": "2006",
-      "year_label": "2006"
+      "year_label": "2006",
+      "note_en": "Articulates three critical issues in participatory GIS: who defines and how participation is structured, how technological barriers and knowledge asymmetries affect participation, and how PGIS is used to reinforce or challenge existing power relations; it argues for examining PGIS within political and institutional contexts.",
+      "caveat_en": "The review ends in the mid-2000s and does not cover participatory mapping after Web 2.0 and mobile. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.geomorph.2010.10.004",
@@ -8185,7 +8405,9 @@
       "note": "综述 GIS 中尺度的多重含义（制图比例、粒度、范围、分辨率）及其在数据获取、存储、分析与显示中的表现；尺度既是数据固有的性质也是分析时的选择，并与 MAUP 直接相关。",
       "caveat": "综述性质；不提供尺度选择的统一标准。要点据通识，未核全文。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Reviews the multiple meanings of scale in GIS (cartographic scale, grain, extent, resolution) and how they manifest in data acquisition, storage, analysis, and display; scale is both an intrinsic property of data and a choice in analysis, and is directly related to MAUP.",
+      "caveat_en": "A review; it offers no unified standard for selecting scale. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.48550/arXiv.2005.14165",
@@ -8336,7 +8558,9 @@
       "note": "展示超大规模语言模型无需微调即可通过上下文学习完成翻译、问答、填空等任务，性能随规模持续提升，部分任务上接近微调模型；确立了“规模带来通用少样本能力”的范式。",
       "caveat": "复杂推理任务上仍然较弱；模型未开源，结果难以独立复现。要点据通识，未核全文。",
       "cite_year": "2020",
-      "year_label": "2020"
+      "year_label": "2020",
+      "note_en": "Shows that very large language models can perform translation, question answering, and fill-in-the-blank tasks through in-context learning without fine-tuning, with performance improving steadily with scale and approaching fine-tuned models on some tasks; it established the paradigm that scale brings general few-shot ability.",
+      "caveat_en": "Still weak on complex reasoning tasks; the model is not open-source, making independent reproduction difficult. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/0047-2727(93)90036-s",
@@ -8399,7 +8623,9 @@
       "note": "用美国各州的数据发现一个州政府的支出会显著影响邻近州的支出，即使控制了收入、人口等共同因素；这是“结果相互依赖”（策略性交互）的经典经验证据，促使空间计量把邻居的结果直接放进模型。",
       "caveat": "以美国州级财政数据为例；作者用空间权重刻画“邻近”，权重的选择会影响估计。要点据通识，未核全文。",
       "cite_year": "1993",
-      "year_label": "1993"
+      "year_label": "1993",
+      "note_en": "Using US state data, finds that one state government's spending significantly affects neighboring states' spending even after controlling for common factors such as income and population; this is classic empirical evidence of interdependent outcomes (strategic interaction) and prompted spatial econometrics to put neighbors' outcomes directly into models.",
+      "caveat_en": "Uses US state fiscal data; the authors use spatial weights to represent neighbors, and weight choice affects estimates. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1111/j.1467-9787.2012.00760.x",
@@ -8452,7 +8678,9 @@
       "year_label": "2012",
       "override": {
         "title": "Mostly pointless spatial econometrics?"
-      }
+      },
+      "note_en": "A sharp critique of spatial econometrics: in spatial lag models, a neighbor's outcome affecting one's own lacks a credible identification strategy in most applications, spatial weight matrices are arbitrary, and reported indirect effects often have no policy meaning; it argues for conventional econometric methods with clear identification, treating spatial correlation as a pattern to be explained rather than something to model mechanically.",
+      "caveat_en": "A position/debate article aimed at spatial lag specifications in applied microeconometrics, not a rejection of descriptive analysis of spatial data. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1016/j.jvlc.2011.02.003",
@@ -8550,7 +8778,9 @@
       "note": "给出分析移动数据的通用框架和分类法：从分析问题（如典型模式、异常、相互作用、扩散）出发，而不是从技术出发，把现有方法归入不同的问题类别；提醒研究者先问要回答什么问题，再选聚类、分类或可视化方法。",
       "caveat": "框架性综述，不涉及深度学习方法。要点据通识，未核全文。",
       "cite_year": "2011",
-      "year_label": "2011"
+      "year_label": "2011",
+      "note_en": "Provides a general framework and taxonomy for analyzing movement data: it starts from analytical questions (such as typical patterns, anomalies, interactions, and diffusion) rather than from techniques, and assigns existing methods to problem categories; it reminds researchers to ask what question they want to answer before choosing clustering, classification, or visualization methods.",
+      "caveat_en": "A framing review with no deep learning methods. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1057/palgrave.ivs.9500182",
@@ -8622,7 +8852,9 @@
         "doi": "10.1057/palgrave.ivs.9500182"
       },
       "note": "从移动分析的实际问题出发提出移动模式的分类法：按移动对象自身的行为（单个对象在局部或全局范围内的移动、多个对象同时移动等）组织成层级分类，作为讨论和比较移动分析方法时的共同词汇。",
-      "caveat": "概念性分类，不涉及具体的挖掘算法。要点据通识，未核全文。"
+      "caveat": "概念性分类，不涉及具体的挖掘算法。要点据通识，未核全文。",
+      "note_en": "Proposes a taxonomy of movement patterns starting from practical problems in movement analysis: it organizes patterns hierarchically by the behavior of the moving object itself (a single object moving locally or globally, multiple objects moving simultaneously, etc.), offering a shared vocabulary for discussing and comparing movement analysis methods.",
+      "caveat_en": "A conceptual classification with no specific mining algorithms. Points draw on general knowledge, not a full-text check."
     },
     {
       "id": "10.1007/978-3-319-08180-9_14",
@@ -8670,7 +8902,9 @@
         "doi": "10.1007/978-3-319-08180-9_14"
       },
       "note": "首次评估中国 OSM 数据质量：以百度地图为参照比较完整性与位置精度，2011–2013 年间全国超过 94% 的区域是要素很少或没有的“不完整区域”，北京、上海最完整；约 71% 的 OSM 数据比百度简略，平均约 66% 的数据准确。",
-      "caveat": "数据为 2011–2013 年，此后中国 OSM 已有增长；参照是百度数据而非权威测绘数据；不能把 94% 当今天的现状。"
+      "caveat": "数据为 2011–2013 年，此后中国 OSM 已有增长；参照是百度数据而非权威测绘数据；不能把 94% 当今天的现状。",
+      "note_en": "The first assessment of OSM data quality in China: comparing completeness and positional accuracy against Baidu Maps, it finds that from 2011 to 2013 more than 94% of the country was incomplete with few or no features, with Beijing and Shanghai most complete; about 71% of OSM data were simpler than Baidu, and on average about 66% of data were accurate.",
+      "caveat_en": "Data are from 2011-2013 and Chinese OSM has grown since; the reference is Baidu data rather than authoritative survey data; 94% should not be read as current status."
     },
     {
       "id": "10.1016/j.jum.2015.10.001",
@@ -8754,7 +8988,9 @@
         "doi": "10.1016/j.jum.2015.10.001"
       },
       "note": "用 2014 年 5 月中国 OSM 路网分析 340 个地级市的道路密度与类型多样性：东部整体较高、中部差异明显、西部路网密度低；道路多样性的空间格局在沿边、沿海与核心内陆城市较高，并讨论了 OSM 信息采集机制。",
-      "caveat": "只反映 2014 年 5 月的 OSM 路网；分析的是密度与类型多样性，不是与权威路网的完整性对比。"
+      "caveat": "只反映 2014 年 5 月的 OSM 路网；分析的是密度与类型多样性，不是与权威路网的完整性对比。",
+      "note_en": "Analyzes road density and type diversity of 340 prefecture-level cities using China's OSM road network in May 2014: density is generally higher in the east, varies markedly in the center, and is low in the west; diversity is higher in border, coastal, and core inland cities; the paper also discusses OSM's information collection mechanisms.",
+      "caveat_en": "Reflects only the May 2014 OSM road network; it analyzes density and type diversity, not completeness relative to authoritative road networks."
     },
     {
       "id": "10.1080/10095020.2024.2356238",
@@ -8885,7 +9121,9 @@
         "doi": "10.1080/10095020.2024.2356238"
       },
       "note": "用 EWM-TOPSIS 评估 2014–2020 年中国多尺度 OSM 数据质量：全国尺度质量先升后降再趋稳，省、市尺度差异显著并受人口与地理环境影响；评价指标含路网长度完整性、道路名称属性完整度、POI 名称属性完整度、POI 更新频率等。",
-      "caveat": "评价指标与权重是作者构建的；数据到 2020 年为止，不保证今天仍相同。"
+      "caveat": "评价指标与权重是作者构建的；数据到 2020 年为止，不保证今天仍相同。",
+      "note_en": "Uses EWM-TOPSIS to evaluate the quality of Chinese OSM data at multiple scales from 2014 to 2020: nationwide quality first rose, then fell, and then stabilized; provincial and city scales differ significantly and are influenced by population and geography; indicators include road-length completeness, road-name attribute completeness, POI-name attribute completeness, and POI update frequency.",
+      "caveat_en": "Indicators and weights are constructed by the authors; data end in 2020 and may not still hold today."
     },
     {
       "id": "10.1038/s41586-019-0912-1",
@@ -8992,7 +9230,9 @@
         "doi": "10.1038/s41586-019-0912-1"
       },
       "note": "综述/观点文章：深度学习能从地球系统海量数据中学习复杂关系，但黑箱模型缺乏可解释性、难以保证物理一致性与外推；主张把过程模型与深度学习结合（混合建模），并讨论数据质量、不确定性、因果与可解释性等挑战。",
-      "caveat": "综述/观点性文章，提出议程而非系统方法比较；不能用来证明某一具体混合模型更好；面向地球系统科学，不覆盖社会与城市地理数据。"
+      "caveat": "综述/观点性文章，提出议程而非系统方法比较；不能用来证明某一具体混合模型更好；面向地球系统科学，不覆盖社会与城市地理数据。",
+      "note_en": "A review/perspective article: deep learning can learn complex relationships from massive Earth-system data, but black-box models lack interpretability and struggle to guarantee physical consistency and extrapolation; it argues for combining process models with deep learning (hybrid modeling) and discusses challenges of data quality, uncertainty, causality, and interpretability.",
+      "caveat_en": "A review/perspective article that proposes an agenda rather than a systematic method comparison; it cannot prove a specific hybrid model is better; it addresses Earth-system science and does not cover social or urban geographic data."
     },
     {
       "id": "10.1109/tkde.2018.2861006",
@@ -9080,7 +9320,22 @@
         "doi": "10.1109/tkde.2018.2861006"
       },
       "note": "综述：介绍地球科学数据的常见类型与特性，以及这些特性为什么给机器学习带来新挑战（时空结构、尺度与异质性、数据稀缺与噪声等），并梳理地球科学问题的常见类别、跨领域研究主题以及机器学习与地球科学深度合作的必要性。",
-      "caveat": "综述/议程性文章，面向机器学习社群介绍地球科学问题；不是系统综述，不提供统一基准或方法排名；不能直接当作某一具体方法优劣的证据。"
+      "caveat": "综述/议程性文章，面向机器学习社群介绍地球科学问题；不是系统综述，不提供统一基准或方法排名；不能直接当作某一具体方法优劣的证据。",
+      "note_en": "A review: it introduces common types and properties of geoscience data and why these properties pose new challenges for machine learning (spatiotemporal structure, scale and heterogeneity, data scarcity and noise, etc.), and surveys common categories of geoscience problems, cross-disciplinary research topics, and the need for deep collaboration between machine learning and geoscience.",
+      "caveat_en": "A review/agenda article introducing geoscience problems to the machine-learning community; it is not a systematic review and provides no unified benchmark or method ranking; it cannot be taken directly as evidence for the superiority of a specific method."
     }
-  ]
+  ],
+  "themes_en": {
+    "GIScience 与空间思维": "GIScience and spatial thinking",
+    "空间统计与不确定性": "Spatial statistics and uncertainty",
+    "空间机器学习": "Spatial machine learning",
+    "遥感与地理基础模型": "Remote sensing and geospatial foundation models",
+    "时空预测与城市计算": "Spatiotemporal prediction and urban computing",
+    "移动性与轨迹": "Mobility and trajectories",
+    "众源地理数据与知识": "Volunteered geographic information and knowledge",
+    "地理大模型与推理": "Geospatial LLMs and reasoning",
+    "应用与实务": "Applications and practice",
+    "伦理、隐私与批判 GIS": "Ethics, privacy, and critical GIS",
+    "研究范式综述": "Research paradigms: reviews"
+  }
 }
